@@ -1,0 +1,792 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ==========================================================================
+     SOCIAL JUSTICE & LEGAL RIGHTS FORUM — "CIVIC PRESS & FIELD DOSSIER"
+     Emotional Direction: Steadfast Human Solidarity
+     60% Warm Hand-Milled Cotton Paper (#F4EFE4)
+     30% Deep Courtroom Pine (#1B3D3A) & Linen Surfaces (#FBF8F1 / #EAE2D3)
+     10% Burnt Sienna Wax-Stamp Accent (#AE4328) & Ochre Highlight (#F3E4C2)
+
+     VERIFIED WCAG 2.1 CONTRAST RATIOS
+     Light Mode:
+       - Text (#1D221F) on Background (#F4EFE4)          : 14.08:1 (AAA)
+       - Text (#1D221F) on Surface (#FBF8F1)             : 15.22:1 (AAA)
+       - Muted (#4F5752) on Background (#F4EFE4)         :  6.50:1 (AA)
+       - Muted (#4F5752) on Subtle (#EAE2D3)             :  5.79:1 (AA)
+       - Pine Primary (#1B3D3A) on Background (#F4EFE4)  : 10.32:1 (AAA)
+       - Surface (#FBF8F1) on Pine Primary (#1B3D3A)     : 11.15:1 (AAA)
+       - Surface (#FBF8F1) on Sienna Accent (#AE4328)    :  5.45:1 (AA)
+       - Sienna Accent (#AE4328) vs Background (#F4EFE4) :  5.04:1 (AA UI)
+       - Sienna Text (#96361E) on Background (#F4EFE4)   :  6.44:1 (AA)
+       - Ochre Ink (#5C3D0C) on Pinned Note (#F3E4C2)    :  7.84:1 (AAA)
+     Dark Mode:
+       - Chalk Ink (#F2EDE2) on Inkboard (#161A18)       : 15.05:1 (AAA)
+       - Chalk Ink (#F2EDE2) on Dark Linen (#1F2522)     : 13.36:1 (AAA)
+       - Muted (#B1B8B2) on Inkboard (#161A18)           :  8.68:1 (AAA)
+       - Pale Pine (#7FB5AE) on Inkboard (#161A18)       :  7.63:1 (AAA)
+       - Ink (#121816) on Pale Pine (#7FB5AE)            :  7.81:1 (AAA)
+       - Ink (#121816) on Clay Accent (#E08265)          :  6.46:1 (AA)
+       - Clay Accent (#E08265) vs Inkboard (#161A18)     :  6.32:1 (AA UI)
+       - Clay Text (#EA9378) on Inkboard (#161A18)       :  7.48:1 (AAA)
+       - Ochre Ink (#E8C37A) on Dark Note (#2E2719)      :  8.81:1 (AAA)
+     ========================================================================== */
+
+  :root {
+    /* Primary Neutral Paper & Lampblack Ink Scale (warm-tinted, zero #000/#FFF) */
+    --paper-surface: 42 56% 96%;     /* #FBF8F1 — archival card paper */
+    --paper-bg: 41 44% 93%;          /* #F4EFE4 — warm hand-milled cotton paper */
+    --paper-subtle: 39 34% 87%;      /* #EAE2D3 — recessed ledger band */
+    --paper-border: 40 24% 78%;      /* #D4CBB9 — linen hairline rule */
+    --paper-border-strong: 38 19% 65%; /* #B5A994 — etched card border */
+    --ink-muted: 143 5% 33%;         /* #4F5752 — graphite pencil annotation */
+    --ink-primary: 144 8% 12%;       /* #1D221F — lampblack charcoal ink */
+
+    /* Supporting Institutional Color: Deep Courtroom Pine (30% share) */
+    --pine-50: 171 25% 94%;
+    --pine-100: 172 24% 86%;
+    --pine-200: 172 24% 72%;
+    --pine-300: 172 27% 60%;         /* #7FB5AE */
+    --pine-400: 173 28% 45%;
+    --pine-500: 174 34% 33%;
+    --pine-600: 174 38% 24%;
+    --pine-700: 175 39% 17%;         /* #1B3D3A */
+    --pine-800: 174 41% 13%;         /* #132D2A */
+    --pine-900: 174 42% 9%;
+
+    /* Primary Warm Handmade Accent: Burnt Sienna Wax-Stamp (10% share) */
+    --sienna-50: 16 62% 95%;
+    --sienna-100: 15 58% 89%;
+    --sienna-200: 14 55% 78%;
+    --sienna-300: 14 64% 64%;        /* #E08265 */
+    --sienna-400: 13 58% 52%;
+    --sienna-500: 12 63% 42%;        /* #AE4328 — primary warm accent */
+    --sienna-600: 12 66% 35%;        /* #96361E — hover & accent-as-text */
+    --sienna-700: 12 67% 28%;        /* #782A16 — pressed */
+    --sienna-800: 12 68% 21%;
+    --sienna-900: 12 68% 15%;
+
+    /* Highlight: Warm Ochre Pinned Note & Masking Tape */
+    --highlight-bg: 42 66% 86%;      /* #F3E4C2 */
+    --highlight-ink: 37 77% 20%;     /* #5C3D0C */
+    --highlight-stroke: 37 69% 42%;  /* #B67C22 */
+    --tape-bg: 43 58% 83% / 0.82;
+
+    /* Semantic Status Colors (harmonized & distinct from sienna/ochre) */
+    --semantic-success-bg: 148 36% 90%;
+    --semantic-success-fg: 152 50% 24%;
+    --semantic-warning-bg: 44 58% 89%;
+    --semantic-warning-fg: 41 85% 24%;
+    --semantic-error-bg: 348 58% 93%;
+    --semantic-error-fg: 348 70% 36%;
+    --semantic-info-bg: 205 46% 91%;
+    --semantic-info-fg: 205 60% 30%;
+
+    /* Typography Stacks (Display: Fraunces, Body: Plus Jakarta Sans, Short Labels: Caveat) */
+    --font-serif-stack: var(--font-display), Georgia, "Times New Roman", serif;
+    --font-sans-stack: var(--font-sans), system-ui, -apple-system, sans-serif;
+    --font-hand-stack: var(--font-hand), cursive;
+
+    /* Modular Fluid Type Scale (1.25 ratio, generous line-height) */
+    --text-overline: 0.75rem;
+    --text-caption: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+    --text-button: clamp(0.9375rem, 0.91rem + 0.12vw, 1rem);
+    --text-body: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+    --text-lead: clamp(1.125rem, 1.05rem + 0.32vw, 1.28125rem);
+    --text-quote: clamp(1.2rem, 1.08rem + 0.52vw, 1.45rem);
+    --text-hand-note: clamp(1.125rem, 1.04rem + 0.35vw, 1.35rem);
+
+    --text-h6: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+    --text-h5: clamp(1.1875rem, 1.12rem + 0.28vw, 1.3125rem);
+    --text-h4: clamp(1.375rem, 1.26rem + 0.45vw, 1.5625rem);
+    --text-h3: clamp(1.625rem, 1.46rem + 0.72vw, 1.95rem);
+    --text-h2: clamp(1.95rem, 1.7rem + 1.12vw, 2.48rem);
+    --text-h1: clamp(2.35rem, 1.9rem + 1.9vw, 3.15rem);
+
+    --leading-body: 1.68;
+    --leading-heading: 1.14;
+    --tracking-display: -0.02em;
+    --tracking-overline: 0.08em;
+    --measure-prose: 65ch;
+
+    /* Handmade Organic Radii & Press Offset Shadows */
+    --radius-sm: 6px 8px 7px 5px / 5px 7px 6px 8px;
+    --radius-md: 10px 14px 11px 13px / 13px 11px 14px 10px;
+    --radius-lg: 14px 20px 12px 18px / 18px 12px 20px 14px;
+    --radius-image: 12px 18px 14px 16px / 16px 14px 18px 12px;
+
+    --shadow-card: 4px 4px 0 hsl(12 63% 42% / 0.14);
+    --shadow-card-hover: 6px 6px 0 hsl(12 63% 42% / 0.24);
+    --shadow-stamp-accent: 4px 4px 0 hsl(12 63% 42% / 0.9);
+    --shadow-stamp-pine: 4px 4px 0 hsl(175 39% 17% / 0.9);
+    --shadow-press-down: 1px 1px 0 hsl(175 39% 17% / 0.9);
+    --shadow-image: 6px 6px 0 hsl(175 39% 17% / 0.16);
+    --shadow-elevated: 8px 8px 0 hsl(144 8% 12% / 0.14);
+
+    /* Crafted Motion Language */
+    --motion-hover: 140ms;
+    --motion-reveal: 220ms;
+    --motion-signature: 480ms;
+    --motion-screen: 140ms;
+    --duration-fast: 140ms;
+    --duration-base: 220ms;
+    --duration-slow: 320ms;
+    --duration-reveal: 220ms;
+    --ease-arrive: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-transition: cubic-bezier(0.45, 0, 0.55, 1);
+    --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Semantic Surface & Role Mapping (Light Mode) */
+    --background: var(--paper-bg);
+    --foreground: var(--ink-primary);
+
+    --surface-subtle: var(--paper-subtle);
+    --surface-elevated: var(--paper-surface);
+    --surface-image-placeholder: var(--paper-subtle);
+
+    --card: var(--paper-surface);
+    --card-foreground: var(--ink-primary);
+
+    --popover: var(--paper-surface);
+    --popover-foreground: var(--ink-primary);
+
+    --primary: var(--pine-700);
+    --primary-hover: var(--pine-800);
+    --primary-foreground: var(--paper-surface);
+
+    --secondary: var(--paper-subtle);
+    --secondary-foreground: var(--ink-primary);
+    --secondary-brand: var(--pine-600);
+    --secondary-brand-subtle: var(--pine-50);
+
+    --muted: var(--paper-subtle);
+    --muted-foreground: var(--ink-muted);
+
+    --accent: var(--sienna-50);
+    --accent-foreground: var(--sienna-600);
+
+    --cta: var(--sienna-500);
+    --cta-hover: var(--sienna-600);
+    --cta-active: var(--sienna-700);
+    --cta-foreground: var(--paper-surface);
+    --cta-text: var(--sienna-600);
+    --cta-subtle: var(--sienna-50);
+
+    --highlight: var(--highlight-bg);
+    --highlight-foreground: var(--highlight-ink);
+
+    --disabled-bg: 39 24% 87%;
+    --disabled-fg: 143 6% 36%;
+
+    --destructive: var(--semantic-error-fg);
+    --destructive-foreground: var(--paper-surface);
+    --destructive-subtle: var(--semantic-error-bg);
+
+    --success: var(--semantic-success-fg);
+    --success-foreground: var(--paper-surface);
+    --success-subtle: var(--semantic-success-bg);
+
+    --warning: var(--semantic-warning-fg);
+    --warning-foreground: var(--paper-surface);
+    --warning-subtle: var(--semantic-warning-bg);
+
+    --info: var(--semantic-info-fg);
+    --info-foreground: var(--paper-surface);
+    --info-subtle: var(--semantic-info-bg);
+
+    --border: var(--paper-border);
+    --border-strong: var(--paper-border-strong);
+    --input: var(--paper-border-strong);
+    --ring: var(--pine-800);
+
+    --chart-1: var(--pine-700);
+    --chart-2: var(--sienna-500);
+    --chart-3: var(--highlight-stroke);
+    --chart-4: var(--pine-400);
+    --chart-5: var(--ink-muted);
+
+    --sidebar-background: var(--paper-subtle);
+    --sidebar-foreground: var(--ink-primary);
+    --sidebar-primary: var(--pine-700);
+    --sidebar-primary-foreground: var(--paper-surface);
+    --sidebar-accent: var(--paper-border);
+    --sidebar-accent-foreground: var(--ink-primary);
+    --sidebar-border: var(--paper-border);
+    --sidebar-ring: var(--pine-800);
+
+    --radius: 12px;
+
+    /* Component Tokens */
+    --navbar-bg: 41 44% 93% / 0.98;
+    --navbar-border: var(--paper-border);
+    --footer-bg: var(--paper-subtle);
+    --footer-border: var(--paper-border);
+
+    --hero-surface: var(--pine-900);
+    --hero-foreground: var(--paper-surface);
+    --hero-scrim-from: 174 34% 8% / 0.88;
+    --hero-scrim-via: 174 28% 12% / 0.64;
+    --hero-scrim-to: 35 28% 14% / 0.24;
+
+    --photo-filter: contrast(1.03) saturate(0.92) sepia(0.08);
+    --photo-veil: 34 40% 42% / 0.05;
+
+    --grain-opacity: 0.055;
+  }
+
+  /* ==========================================================================
+     DARK MODE — Inkboard Slate-Charcoal & Warm Chalk Paper
+     ========================================================================== */
+  .dark {
+    --background: 150 8% 9%;          /* #161A18 */
+    --foreground: 41 36% 92%;         /* #F2EDE2 */
+
+    --surface-subtle: 156 8% 12%;     /* #1B201E */
+    --surface-elevated: 150 9% 13%;   /* #1F2522 */
+    --surface-image-placeholder: 150 8% 18%;
+
+    --card: 150 9% 13%;               /* #1F2522 */
+    --card-foreground: 41 36% 92%;
+
+    --popover: 150 9% 13%;
+    --popover-foreground: 41 36% 92%;
+
+    --primary: 172 27% 60%;           /* #7FB5AE */
+    --primary-hover: 172 30% 68%;
+    --primary-foreground: 160 14% 8%; /* #121816 */
+
+    --secondary: 150 8% 18%;
+    --secondary-foreground: 41 36% 92%;
+    --secondary-brand: 172 27% 60%;
+    --secondary-brand-subtle: 174 24% 17%;
+
+    --muted: 150 8% 18%;
+    --muted-foreground: 129 6% 71%;   /* #B1B8B2 */
+
+    --accent: 14 30% 18%;
+    --accent-foreground: 14 74% 70%;  /* #EA9378 */
+
+    --cta: 14 66% 64%;                /* #E08265 */
+    --cta-hover: 14 74% 71%;          /* #EC987D */
+    --cta-active: 14 58% 57%;
+    --cta-foreground: 160 14% 8%;     /* #121816 */
+    --cta-text: 14 74% 70%;           /* #EA9378 */
+    --cta-subtle: 14 30% 18%;
+
+    --highlight: 40 30% 14%;          /* #2E2719 */
+    --highlight-foreground: 40 70% 69%; /* #E8C37A */
+    --highlight-stroke: 40 66% 60%;
+    --tape-bg: 40 36% 30% / 0.72;
+
+    --disabled-bg: 150 8% 15%;
+    --disabled-fg: 129 6% 62%;
+
+    --destructive: 348 80% 72%;
+    --destructive-foreground: 160 14% 8%;
+    --destructive-subtle: 348 36% 18%;
+
+    --success: 150 48% 60%;
+    --success-foreground: 160 14% 8%;
+    --success-subtle: 150 32% 16%;
+
+    --warning: 44 68% 60%;
+    --warning-foreground: 160 14% 8%;
+    --warning-subtle: 44 34% 16%;
+
+    --info: 205 68% 68%;
+    --info-foreground: 160 14% 8%;
+    --info-subtle: 205 36% 18%;
+
+    --border: 147 8% 22%;             /* #343D38 */
+    --border-strong: 147 8% 32%;
+    --input: 147 8% 28%;
+    --ring: 172 44% 72%;
+
+    --chart-1: 172 27% 60%;
+    --chart-2: 14 66% 64%;
+    --chart-3: 40 66% 60%;
+    --chart-4: 172 22% 76%;
+    --chart-5: 129 6% 66%;
+
+    --sidebar-background: 156 8% 12%;
+    --sidebar-foreground: 41 36% 92%;
+    --sidebar-primary: 172 27% 60%;
+    --sidebar-primary-foreground: 160 14% 8%;
+    --sidebar-accent: 150 9% 18%;
+    --sidebar-accent-foreground: 41 36% 92%;
+    --sidebar-border: 147 8% 22%;
+    --sidebar-ring: 172 44% 72%;
+
+    --navbar-bg: 150 8% 9% / 0.98;
+    --navbar-border: 147 8% 22%;
+    --footer-bg: 156 8% 12%;
+    --footer-border: 147 8% 22%;
+
+    --shadow-card: 4px 4px 0 hsl(14 66% 64% / 0.22);
+    --shadow-card-hover: 6px 6px 0 hsl(14 66% 64% / 0.34);
+    --shadow-stamp-accent: 4px 4px 0 hsl(14 66% 64% / 0.85);
+    --shadow-stamp-pine: 4px 4px 0 hsl(172 27% 60% / 0.6);
+    --shadow-press-down: 1px 1px 0 hsl(172 27% 60% / 0.6);
+    --shadow-image: 6px 6px 0 hsl(14 66% 64% / 0.24);
+    --shadow-elevated: 8px 8px 0 hsl(0 0% 0% / 0.45);
+
+    --hero-surface: 150 8% 9%;
+    --hero-foreground: 41 36% 92%;
+    --hero-scrim-from: 150 10% 6% / 0.92;
+    --hero-scrim-via: 150 10% 9% / 0.72;
+    --hero-scrim-to: 150 10% 12% / 0.34;
+
+    --photo-filter: contrast(1.02) saturate(0.9) brightness(0.92) sepia(0.06);
+    --photo-veil: 26 30% 30% / 0.06;
+
+    --grain-opacity: 0.06;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans-stack);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .dark body {
+    letter-spacing: 0.008em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-serif-stack);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-display);
+    text-wrap: balance;
+  }
+
+  /* Always-visible focus indicator with high contrast on light, dark, and accent surfaces */
+  :focus-visible {
+    outline: 2.5px solid hsl(var(--ring));
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px hsl(var(--background));
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  textarea:disabled,
+  [aria-disabled="true"] {
+    background-color: hsl(var(--disabled-bg));
+    color: hsl(var(--disabled-fg));
+    cursor: not-allowed;
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   HANDMADE TEXTURE, SHAPES, TILT, PRESS & STROKE KEYFRAMES
+   ========================================================================== */
+@keyframes page-settle {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes navbar-drop {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, -8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes stamp-press-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.08) rotate(-4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-2deg);
+  }
+}
+
+@layer utilities {
+  /* Lightweight subtle paper surface (no fixed full-screen SVG filter compositing) */
+  .paper-grain {
+    position: relative;
+  }
+
+  /* Consistent screen transition under 400ms */
+  .page-transition-enter {
+    animation: page-settle var(--motion-screen) var(--ease-arrive) both;
+  }
+
+  .navbar-enter {
+    animation: navbar-drop 380ms var(--ease-arrive) both;
+  }
+
+  .stamp-enter {
+    animation: stamp-press-in 480ms var(--ease-arrive) both;
+  }
+
+  /* Organic irregular handmade cards, buttons, inputs, and photos */
+  .craft-card {
+    border-radius: var(--radius-lg);
+    border: 1.5px solid hsl(var(--border-strong));
+    background-color: hsl(var(--card));
+    box-shadow: var(--shadow-card);
+    transition: transform var(--motion-hover) var(--ease-arrive),
+      box-shadow var(--motion-hover) var(--ease-arrive),
+      border-color var(--motion-hover) var(--ease-transition);
+  }
+
+  .craft-card-featured {
+    border-radius: var(--radius-lg);
+    border: 1.5px solid hsl(var(--primary));
+    background-color: hsl(var(--card));
+    box-shadow: var(--shadow-stamp-accent);
+    transition: transform var(--motion-hover) var(--ease-arrive),
+      box-shadow var(--motion-hover) var(--ease-arrive);
+  }
+
+  .craft-button {
+    border-radius: var(--radius-md);
+    border: 1.5px solid hsl(var(--primary));
+    box-shadow: var(--shadow-stamp-pine);
+    transition: transform var(--motion-hover) var(--ease-arrive),
+      box-shadow var(--motion-hover) var(--ease-arrive),
+      background-color var(--motion-hover) var(--ease-transition);
+  }
+
+  .craft-button:active:not(:disabled) {
+    transform: translate3d(2px, 2px, 0);
+    box-shadow: var(--shadow-press-down);
+  }
+
+  .craft-button-outline {
+    border-radius: var(--radius-md);
+    border: 1.5px solid hsl(var(--border-strong));
+    box-shadow: 3px 3px 0 hsl(var(--border));
+    transition: transform var(--motion-hover) var(--ease-arrive),
+      box-shadow var(--motion-hover) var(--ease-arrive),
+      background-color var(--motion-hover) var(--ease-transition);
+  }
+
+  .craft-button-outline:active:not(:disabled) {
+    transform: translate3d(2px, 2px, 0);
+    box-shadow: 1px 1px 0 hsl(var(--border));
+  }
+
+  .craft-note {
+    border-radius: 10px 15px 12px 14px / 14px 10px 15px 11px;
+    background-color: hsl(var(--highlight));
+    color: hsl(var(--highlight-foreground));
+    border: 1.5px dashed hsl(var(--highlight-stroke) / 0.55);
+    box-shadow: 3px 3px 0 hsl(var(--highlight-stroke) / 0.22);
+    transform: rotate(-1.2deg);
+    transition: transform var(--motion-hover) var(--ease-arrive);
+  }
+
+  .craft-stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 8px 12px 9px 11px / 11px 8px 12px 9px;
+    border: 1.5px dashed hsl(var(--cta));
+    color: hsl(var(--cta-text));
+    background-color: hsl(var(--cta-subtle));
+    transform: rotate(-2deg);
+    box-shadow: 2px 2px 0 hsl(var(--cta) / 0.2);
+  }
+
+  .craft-tape {
+    position: absolute;
+    height: 1.5rem;
+    width: 5.5rem;
+    background-color: hsl(var(--tape-bg));
+    border-left: 1px dashed hsl(var(--border-strong) / 0.55);
+    border-right: 1px dashed hsl(var(--border-strong) / 0.55);
+    box-shadow: 0 2px 4px hsl(144 8% 12% / 0.08);
+    pointer-events: none;
+    z-index: 15;
+  }
+
+  /* Intentional gentle card tilts (never sloppy) */
+  .craft-tilt-left {
+    transform: rotate(-1.1deg);
+  }
+
+  .craft-tilt-right {
+    transform: rotate(1.1deg);
+  }
+
+  /* Typography Utility Classes */
+  .font-hand {
+    font-family: var(--font-hand-stack);
+  }
+
+  .type-hand {
+    font-family: var(--font-hand-stack);
+    font-size: var(--text-hand-note);
+    line-height: 1.25;
+    font-weight: 600;
+  }
+
+  .type-h1 {
+    font-family: var(--font-serif-stack);
+    font-size: var(--text-h1);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    font-weight: 600;
+  }
+
+  .type-h2 {
+    font-family: var(--font-serif-stack);
+    font-size: var(--text-h2);
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+
+  .type-h3 {
+    font-family: var(--font-serif-stack);
+    font-size: var(--text-h3);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+  }
+
+  .type-h4 {
+    font-family: var(--font-serif-stack);
+    font-size: var(--text-h4);
+    line-height: 1.22;
+    font-weight: 600;
+  }
+
+  .type-lead {
+    font-size: var(--text-lead);
+    line-height: 1.62;
+  }
+
+  .type-body {
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+  }
+
+  .type-quote {
+    font-family: var(--font-serif-stack);
+    font-style: italic;
+    font-size: var(--text-quote);
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+  }
+
+  .type-overline {
+    font-family: var(--font-sans-stack);
+    font-size: var(--text-overline);
+    font-weight: 600;
+    letter-spacing: var(--tracking-overline);
+    text-transform: uppercase;
+  }
+
+  .type-caption {
+    font-size: var(--text-caption);
+    line-height: 1.5;
+  }
+
+  .prose-measure {
+    max-width: var(--measure-prose);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .tabular-figures {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1, "lnum" 1;
+  }
+
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground focus:shadow-elevated;
+  }
+
+  .surface-navbar {
+    background-color: hsl(var(--navbar-bg));
+    border-color: hsl(var(--navbar-border));
+  }
+
+  .surface-footer {
+    background-color: hsl(var(--footer-bg));
+    border-color: hsl(var(--footer-border));
+  }
+
+  .hero-scrim {
+    background-image: linear-gradient(
+      115deg,
+      hsl(var(--hero-scrim-from)) 0%,
+      hsl(var(--hero-scrim-via)) 52%,
+      hsl(var(--hero-scrim-to)) 100%
+    );
+  }
+
+  /* Cohesive archival photographic treatment */
+  .photo-frame {
+    border-radius: var(--radius-image);
+    box-shadow: var(--shadow-image);
+    background-color: hsl(var(--surface-image-placeholder));
+  }
+
+  .photo-grade {
+    filter: var(--photo-filter);
+    transition: transform 420ms var(--ease-arrive),
+      filter var(--motion-hover) var(--ease-transition);
+  }
+
+  .photo-veil::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: hsl(var(--photo-veil));
+    pointer-events: none;
+  }
+
+  /* No-JS safe progressive scroll reveal classes (16–24px movement) */
+  .reveal-base {
+    transition: opacity var(--motion-reveal) var(--ease-arrive),
+      transform var(--motion-reveal) var(--ease-arrive);
+  }
+
+  .reveal-hidden {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+
+  .reveal-image-hidden {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.985);
+  }
+
+  .reveal-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  /* Hand-drawn SVG path draw-in */
+  .hand-stroke {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke-dashoffset var(--stroke-duration, 980ms) var(--ease-arrive);
+  }
+}
+
+/* Pointer-only hover & tilt effects (@media (hover: hover)) */
+@media (hover: hover) {
+  .craft-card:hover {
+    transform: translate3d(-1px, -3px, 0);
+    box-shadow: var(--shadow-card-hover);
+    border-color: hsl(var(--primary) / 0.65);
+  }
+
+  .craft-card-featured:hover {
+    transform: translate3d(-1px, -3px, 0);
+    box-shadow: 6px 6px 0 hsl(var(--cta));
+  }
+
+  .craft-button:hover:not(:disabled) {
+    transform: translate3d(-1px, -2px, 0);
+    box-shadow: 5px 5px 0 hsl(var(--primary));
+  }
+
+  .craft-button-outline:hover:not(:disabled) {
+    transform: translate3d(-1px, -2px, 0);
+    box-shadow: 4px 4px 0 hsl(var(--cta) / 0.35);
+  }
+
+  .craft-tilt-left:hover,
+  .craft-tilt-right:hover {
+    transform: rotate(0deg) translate3d(0, -3px, 0);
+  }
+
+  .craft-note:hover {
+    transform: rotate(0deg) translate3d(0, -2px, 0);
+  }
+
+  .craft-stamp-hover:hover {
+    transform: rotate(0deg) scale(1.04);
+  }
+}
+
+/* Strict prefers-reduced-motion compliance: keep design, replace motion with static/fade */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .page-transition-enter,
+  .navbar-enter,
+  .stamp-enter {
+    animation: none !important;
+  }
+
+  .reveal-hidden,
+  .reveal-image-hidden {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .craft-card:hover,
+  .craft-card-featured:hover,
+  .craft-button:hover,
+  .craft-button:active,
+  .craft-button-outline:hover,
+  .craft-button-outline:active,
+  .craft-tilt-left:hover,
+  .craft-tilt-right:hover,
+  .craft-note:hover,
+  .craft-stamp-hover:hover {
+    transform: none !important;
+  }
+
+  .hand-stroke {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
