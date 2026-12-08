@@ -18,6 +18,7 @@ interface SmtpConfig {
   fromName: string
   fromEmail: string
   adminEmail: string
+  ccEmail?: string
 }
 
 export interface ContactEmailPayload {
@@ -103,6 +104,10 @@ function getSmtpConfig(): SmtpConfig {
   const adminEmail = !isUnconfiguredValue(process.env.SMTP_ADMIN_EMAIL)
     ? process.env.SMTP_ADMIN_EMAIL!.trim()
     : user!
+  const rawCc = process.env.SMTP_CC_EMAIL?.trim()
+  const ccEmail = !isUnconfiguredValue(rawCc) && rawCc!.toLowerCase() !== adminEmail.toLowerCase()
+    ? rawCc!
+    : undefined
 
   return {
     host: host!,
@@ -113,6 +118,7 @@ function getSmtpConfig(): SmtpConfig {
     fromName,
     fromEmail,
     adminEmail,
+    ccEmail,
   }
 }
 
@@ -574,6 +580,9 @@ async function sendDualEmails({
   })
 
   const fromAddress = `"${config.fromName.replace(/"/g, "")}" <${config.fromEmail}>`
+  const userReplyTo = config.ccEmail
+    ? `${config.adminEmail}, ${config.ccEmail}`
+    : config.adminEmail
   const inlineLogoAttachment = logoBuffer
     ? [
         {
@@ -590,6 +599,7 @@ async function sendDualEmails({
     transporter.sendMail({
       from: fromAddress,
       to: config.adminEmail,
+      ...(config.ccEmail ? { cc: config.ccEmail } : {}),
       replyTo: adminReplyTo,
       subject: adminSubject,
       text: adminText,
@@ -599,7 +609,7 @@ async function sendDualEmails({
     transporter.sendMail({
       from: fromAddress,
       to: userTo,
-      replyTo: config.adminEmail,
+      replyTo: userReplyTo,
       subject: userSubject,
       text: userText,
       html: userHtml,
