@@ -13,7 +13,7 @@ export function AppShell({
   footer?: React.ReactNode
 }) {
   const pathname = usePathname() || "/"
-  const isAdminDashboard = pathname.startsWith("/admin/dashboard")
+  const isAdminDashboard = pathname.startsWith("/naresh/dashboard")
 
   if (isAdminDashboard) {
     return (

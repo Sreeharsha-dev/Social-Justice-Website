@@ -229,15 +229,6 @@ export default function Navbar() {
                       Donate Now
                     </Link>
                   </Button>
-                  <Button
-                    asChild
-                    variant="outline"
-                    className="w-full min-h-[44px] craft-button-outline bg-card border-border-strong"
-                  >
-                    <Link href="/admin" onClick={() => setIsOpen(false)}>
-                      Admin Portal
-                    </Link>
-                  </Button>
                 </div>
               </SheetContent>
             </Sheet>

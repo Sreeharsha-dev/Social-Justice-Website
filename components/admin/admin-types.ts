@@ -1,4 +1,4 @@
-export const ADMIN_SESSION_KEY = "sjf_admin_session"
+export const ADMIN_SESSION_KEY = "sjf_naresh_session"
 
 export interface AdminSession {
   token: string

@@ -168,7 +168,7 @@ export default function AdminDashboard() {
   useEffect(() => {
     const activeSession = getAdminSession()
     if (!activeSession) {
-      router.replace("/admin")
+      router.replace("/naresh")
       return
     }
     setSession(activeSession)
@@ -225,7 +225,7 @@ export default function AdminDashboard() {
       title: "Signed Out",
       description: "Your admin session has been closed.",
     })
-    router.push("/admin")
+    router.push("/naresh")
   }
 
   const unreadCount = messages.filter((m) => !m.read).length

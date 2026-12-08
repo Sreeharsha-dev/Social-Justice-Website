@@ -1,24 +1,25 @@
+import { randomUUID } from "node:crypto"
 import { NextResponse } from "next/server"
 
 // POST: Authenticate admin user
 export async function POST(request: Request) {
   try {
-    const { email, password } = await request.json()
+    const body = await request.json()
+    const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : ""
+    const password = typeof body?.password === "string" ? body.password : ""
 
-    // In a real application, you would validate credentials against your database
-    // and use a proper authentication system like NextAuth.js
+    const expectedEmail = (process.env.ADMIN_EMAIL || "nareshroy4u@gmail.com").trim().toLowerCase()
+    const expectedPassword = process.env.ADMIN_PASSWORD || "Naresh@2027"
 
-    // This is a simple example for demonstration purposes only
-    if (email === "admin@example.com" && password === "password") {
+    if (email === expectedEmail && password === expectedPassword) {
       return NextResponse.json({
         success: true,
         user: {
           id: "1",
-          email: "admin@example.com",
-          name: "Admin User",
+          email: expectedEmail,
+          name: "Naresh Babu Reddycherla",
         },
-        // In a real app, you would generate a JWT token or session
-        token: "mock-jwt-token",
+        token: randomUUID(),
       })
     }
 

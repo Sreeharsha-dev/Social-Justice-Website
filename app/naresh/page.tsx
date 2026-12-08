@@ -27,7 +27,7 @@ export default function AdminPage() {
   useEffect(() => {
     const existing = getAdminSession()
     if (existing) {
-      router.replace("/admin/dashboard")
+      router.replace("/naresh/dashboard")
     }
   }, [router])
 
@@ -83,7 +83,7 @@ export default function AdminPage() {
         title: "Login Successful",
         description: "Redirecting to admin dashboard...",
       })
-      router.push("/admin/dashboard")
+      router.push("/naresh/dashboard")
     } catch {
       const message = "Unable to reach the authentication service. Please try again."
       setErrorMessage(message)
@@ -141,7 +141,7 @@ export default function AdminPage() {
                     autoComplete="email"
                     value={credentials.email}
                     onChange={handleChange}
-                    placeholder="admin@example.com"
+                    placeholder="Enter your email address"
                     className="min-h-[44px] pl-10 bg-background border-border-strong rounded-organic-sm"
                     required
                   />
@@ -185,13 +185,6 @@ export default function AdminPage() {
                 {isLoggingIn ? "Signing in..." : "Sign In"}
               </Button>
             </form>
-
-            <div className="mt-6 pt-5 border-t border-dashed border-border-strong/60 text-center">
-              <p className="text-xs text-muted-foreground">
-                Demo credentials: <span className="font-mono text-foreground">admin@example.com</span> /{" "}
-                <span className="font-mono text-foreground">password</span>
-              </p>
-            </div>
           </div>
         </div>
 

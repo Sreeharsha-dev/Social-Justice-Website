@@ -18,7 +18,6 @@ const serviceLinks = [
   { href: "/services/community-outreach", label: "Community Outreach" },
   { href: "/careers?type=volunteer", label: "Volunteer Opportunities" },
   { href: "/donate", label: "Make a Donation" },
-  { href: "/admin", label: "Admin Portal" },
 ]
 
 const socialLinks = [
