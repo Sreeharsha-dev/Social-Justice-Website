@@ -98,9 +98,10 @@ export function MessagesPanel({ messages, onChange }: MessagesPanelProps) {
   }
 
   return (
-    <div className="rounded-lg border border-border bg-card shadow-card">
-      <div className="p-5 sm:p-6 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="craft-card overflow-hidden">
+      <div className="p-5 sm:p-6 border-b border-dashed border-border-strong/70 bg-surface-subtle khadi-ruled flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
+          <p className="type-hand text-cta-text text-base mb-0.5">Public Correspondence</p>
           <h2 className="font-serif text-xl font-semibold text-card-foreground">
             Contact Form Submissions
           </h2>
@@ -109,15 +110,15 @@ export function MessagesPanel({ messages, onChange }: MessagesPanelProps) {
           </p>
         </div>
 
-        <div className="grid grid-cols-3 sm:inline-flex items-center gap-1 p-1 rounded-md bg-surface-subtle border border-border w-full sm:w-auto">
+        <div className="flex items-center gap-1 p-1 rounded-organic-sm bg-background border border-border-strong self-start sm:self-auto">
           {(["all", "unread", "read"] as const).map((tab) => (
             <button
               key={tab}
               type="button"
               onClick={() => setFilter(tab)}
-              className={`h-9 px-3 rounded text-xs font-medium capitalize transition-colors ${
+              className={`min-h-[36px] px-3 rounded-organic-sm text-xs font-semibold capitalize transition-colors ${
                 filter === tab
-                  ? "bg-card text-foreground shadow-card"
+                  ? "bg-highlight text-highlight-foreground border border-dashed border-highlight-stroke/60"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -127,11 +128,11 @@ export function MessagesPanel({ messages, onChange }: MessagesPanelProps) {
         </div>
       </div>
 
-      <div className="p-4 sm:p-6">
+      <div className="p-5 sm:p-6">
         {filteredMessages.length === 0 ? (
-          <div className="py-12 text-center">
-            <p className="font-serif text-lg font-medium text-foreground mb-1">No messages in this view</p>
-            <p className="text-sm text-muted-foreground">
+          <div className="craft-note py-10 px-6 text-center max-w-md mx-auto">
+            <p className="font-serif text-lg font-medium mb-1">No messages in this view</p>
+            <p className="text-sm opacity-90">
               Switch filters or check back once new contact submissions arrive.
             </p>
           </div>
@@ -140,74 +141,67 @@ export function MessagesPanel({ messages, onChange }: MessagesPanelProps) {
             {filteredMessages.map((msg) => (
               <article
                 key={msg.id}
-                className="rounded-lg border border-border bg-background p-4 sm:p-5 space-y-3"
+                className="craft-card bg-background p-5 space-y-3"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <h3 className="font-serif text-lg font-semibold text-foreground truncate">{msg.name}</h3>
-                    <span
-                      className={`text-xs px-2 py-0.5 rounded-sm shrink-0 ${
-                        msg.read
-                          ? "bg-surface-subtle text-muted-foreground"
-                          : "bg-highlight text-highlight-foreground font-semibold"
-                      }`}
-                    >
-                      {msg.read ? "Read" : "Unread"}
-                    </span>
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground mb-1 tabular-figures">
+                      <span className={msg.read ? "text-muted-foreground" : "font-semibold text-cta-text"}>
+                        {msg.read ? "Read" : "Unread"}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>{msg.createdAt}</span>
+                    </div>
+                    <h3 className="font-serif text-lg font-semibold text-foreground">{msg.name}</h3>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground mt-1">
+                      <span className="inline-flex items-center gap-1 break-all">
+                        <Mail className="h-3.5 w-3.5 text-secondary-brand shrink-0" aria-hidden="true" />
+                        {msg.email}
+                      </span>
+                      {msg.phone && (
+                        <span className="inline-flex items-center gap-1 tabular-figures">
+                          <Phone className="h-3.5 w-3.5 text-secondary-brand shrink-0" aria-hidden="true" />
+                          {msg.phone}
+                        </span>
+                      )}
+                    </div>
                   </div>
-                  <span className="text-xs text-muted-foreground tabular-figures shrink-0">{msg.createdAt}</span>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
-                  <span className="inline-flex items-center gap-1.5 break-words min-w-0">
-                    <Mail className="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
-                    <span>{msg.email}</span>
-                  </span>
-                  {msg.phone && (
-                    <span className="inline-flex items-center gap-1.5 tabular-figures shrink-0">
-                      <Phone className="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
-                      <span>{msg.phone}</span>
-                    </span>
-                  )}
-                </div>
-
-                <div className="pt-3 border-t border-border">
-                  <p className="text-sm font-semibold text-foreground mb-1">{msg.subject}</p>
+                <div className="pt-3 border-t border-dashed border-border-strong/60">
+                  <p className="text-sm font-semibold text-foreground mb-1">Subject: {msg.subject}</p>
                   <p className="text-sm leading-relaxed text-muted-foreground">{msg.message}</p>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-border">
-                  <div className="flex flex-wrap items-center gap-2">
-                    {!msg.read && (
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        disabled={busyId === msg.id}
-                        onClick={() => handleMarkAsRead(msg)}
-                        className="h-9 px-3.5"
-                      >
-                        <Check className="h-3.5 w-3.5 mr-1.5" aria-hidden="true" />
-                        Mark as Read
-                      </Button>
-                    )}
-                    <Button type="button" variant="outline" size="sm" className="h-9 px-3.5" asChild>
-                      <a
-                        href={`mailto:${encodeURIComponent(msg.email)}?subject=${encodeURIComponent(`Re: ${msg.subject}`)}`}
-                      >
-                        <Reply className="h-3.5 w-3.5 mr-1.5" aria-hidden="true" />
-                        Reply
-                      </a>
+                <div className="flex flex-wrap items-center gap-2 pt-2">
+                  {!msg.read && (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      disabled={busyId === msg.id}
+                      onClick={() => handleMarkAsRead(msg)}
+                      className="min-h-[44px] px-3.5 craft-button-outline bg-card"
+                    >
+                      <Check className="h-3.5 w-3.5 mr-1.5" aria-hidden="true" />
+                      Mark as Read
                     </Button>
-                  </div>
-
+                  )}
+                  <Button type="button" variant="outline" size="sm" className="min-h-[44px] px-3.5 craft-button-outline bg-card" asChild>
+                    <a
+                      href={`mailto:${encodeURIComponent(msg.email)}?subject=${encodeURIComponent(`Re: ${msg.subject}`)}`}
+                    >
+                      <Reply className="h-3.5 w-3.5 mr-1.5" aria-hidden="true" />
+                      Reply
+                    </a>
+                  </Button>
                   <Button
                     type="button"
                     variant="destructive"
                     size="sm"
                     disabled={busyId === msg.id}
                     onClick={() => setDeleteTarget(msg)}
-                    className="h-9 px-3.5"
+                    className="min-h-[44px] px-3.5 rounded-organic-sm"
                   >
                     <Trash2 className="h-3.5 w-3.5 mr-1.5" aria-hidden="true" />
                     Delete
@@ -220,7 +214,7 @@ export function MessagesPanel({ messages, onChange }: MessagesPanelProps) {
       </div>
 
       <AlertDialog open={!!deleteTarget} onOpenChange={(open) => !open && setDeleteTarget(null)}>
-        <AlertDialogContent className="w-[calc(100vw-2rem)] rounded-lg bg-card border-border">
+        <AlertDialogContent className="bg-card border-2 border-border-strong rounded-organic-lg shadow-elevated">
           <AlertDialogHeader>
             <AlertDialogTitle className="font-serif">Delete Contact Message?</AlertDialogTitle>
             <AlertDialogDescription>
@@ -228,10 +222,10 @@ export function MessagesPanel({ messages, onChange }: MessagesPanelProps) {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel className="min-h-[42px]">Cancel</AlertDialogCancel>
+            <AlertDialogCancel className="min-h-[44px] craft-button-outline bg-background">Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleConfirmDelete}
-              className="min-h-[42px] bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              className="min-h-[44px] rounded-organic-sm bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
               Delete
             </AlertDialogAction>

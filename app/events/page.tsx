@@ -73,8 +73,8 @@ export default function EventsPage() {
   }
 
   return (
-    <main className="pt-16 md:pt-[78px]">
-      <header className="py-14 md:py-20 bg-surface-subtle border-b border-border">
+    <main className="min-h-screen pt-16 md:pt-[78px]">
+      <header className="py-14 md:py-20 bg-surface-subtle khadi-ruled border-b border-border">
         <div className="container mx-auto">
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-3 mb-4">
@@ -197,11 +197,11 @@ export default function EventsPage() {
 
                       <div className="space-y-1.5 type-caption text-muted-foreground mb-4">
                         <p className="flex items-center gap-2">
-                          <Clock className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+                          <Clock className="h-4 w-4 text-secondary-brand shrink-0" aria-hidden="true" />
                           <span>{event.time}</span>
                         </p>
                         <p className="flex items-start gap-2">
-                          <MapPin className="h-4 w-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                          <MapPin className="h-4 w-4 text-secondary-brand shrink-0 mt-0.5" aria-hidden="true" />
                           <span>{event.location}</span>
                         </p>
                       </div>
@@ -237,15 +237,15 @@ export default function EventsPage() {
               <DialogDescription asChild>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 type-caption text-muted-foreground tabular-figures">
                   <span className="inline-flex items-center gap-1.5">
-                    <Calendar className="h-4 w-4 text-primary" aria-hidden="true" />
+                    <Calendar className="h-4 w-4 text-secondary-brand" aria-hidden="true" />
                     {selectedEvent.date}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Clock className="h-4 w-4 text-primary" aria-hidden="true" />
+                    <Clock className="h-4 w-4 text-secondary-brand" aria-hidden="true" />
                     {selectedEvent.time}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="h-4 w-4 text-primary" aria-hidden="true" />
+                    <MapPin className="h-4 w-4 text-secondary-brand" aria-hidden="true" />
                     {selectedEvent.location}
                   </span>
                 </div>

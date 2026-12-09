@@ -228,16 +228,6 @@ export default function AdminDashboard() {
     router.push("/naresh")
   }
 
-  const unreadCount = messages.filter((m) => !m.read).length
-
-  const tabCounts: Record<string, number | undefined> = {
-    gallery: galleryItems.length,
-    events: events.length,
-    careers: careers.length,
-    statistics: statistics.length,
-    messages: unreadCount > 0 ? unreadCount : undefined,
-  }
-
   const activeNavMeta = navItems.find((item) => item.id === activeTab) ?? navItems[0]
 
   if (!authChecked) {
@@ -245,7 +235,7 @@ export default function AdminDashboard() {
       <div className="min-h-screen bg-background p-6 md:p-10">
         <div className="max-w-5xl mx-auto space-y-6">
           <Skeleton className="h-10 w-64" />
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <Skeleton className="h-28 w-full" />
             <Skeleton className="h-28 w-full" />
             <Skeleton className="h-28 w-full" />
@@ -258,126 +248,115 @@ export default function AdminDashboard() {
   }
 
   const sidebarNavContent = (
-    <nav aria-label="Admin sections" className="flex flex-col gap-1.5">
+    <nav aria-label="Admin sections" className="flex flex-col gap-1">
       {navItems.map((item) => {
         const Icon = item.icon
         const isActive = activeTab === item.id
-        const count = tabCounts[item.id]
         return (
           <button
             key={item.id}
             type="button"
-            aria-current={isActive ? "page" : undefined}
             onClick={() => {
               setActiveTab(item.id)
               setMobileNavOpen(false)
             }}
-            className={`flex min-h-[42px] w-full items-center justify-between gap-2 rounded-organic-sm px-3 text-sm font-medium transition-colors duration-fast ${
+            className={`flex min-h-[44px] w-full items-center gap-3 rounded-organic-sm px-3 text-sm font-medium transition-colors duration-fast ${
               isActive
                 ? "bg-highlight text-highlight-foreground font-semibold border border-dashed border-cta/50"
-                : "text-sidebar-foreground hover:bg-sidebar-accent/70 border border-transparent"
+                : "text-sidebar-foreground hover:bg-sidebar-accent/70"
             }`}
           >
-            <span className="flex items-center gap-3 min-w-0">
-              <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="truncate">{item.label}</span>
-            </span>
-            {typeof count === "number" && (
-              <span
-                className={`text-xs font-mono tabular-figures px-1.5 py-0.5 rounded-sm ${
-                  isActive
-                    ? "bg-card/70 text-highlight-foreground"
-                    : "bg-card text-muted-foreground border border-border"
-                }`}
-              >
-                {count}
-              </span>
-            )}
+            <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{item.label}</span>
           </button>
         )
       })}
     </nav>
   )
 
-  const sidebarFooterContent = (
-    <div className="pt-4 border-t border-dashed border-border-strong/70 space-y-2.5">
-      <div className="rounded-organic-sm border border-border bg-card px-3 py-2.5 text-xs">
-        <p className="font-semibold text-card-foreground truncate">{session?.user.name}</p>
-        <p className="text-muted-foreground truncate mt-0.5">{session?.user.email}</p>
-      </div>
-      <div className="grid grid-cols-1 gap-2">
-        <Button variant="outline" className="w-full min-h-[40px] justify-start craft-button-outline bg-card" asChild>
-          <Link href="/">
-            <ExternalLink className="h-4 w-4 mr-2 shrink-0" aria-hidden="true" />
-            View Public Site
-          </Link>
-        </Button>
-        <Button
-          type="button"
-          variant="ghost"
-          onClick={handleLogout}
-          className="w-full min-h-[40px] justify-start text-muted-foreground hover:text-destructive rounded-organic-sm"
-        >
-          <LogOut className="h-4 w-4 mr-2 shrink-0" aria-hidden="true" />
-          Sign Out
-        </Button>
-      </div>
-    </div>
-  )
-
   return (
     <div className="min-h-screen bg-background text-foreground flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex w-64 shrink-0 flex-col justify-between border-r border-border-strong bg-sidebar p-5 sticky top-0 h-screen overflow-y-auto">
+      <aside className="hidden lg:flex w-64 shrink-0 flex-col justify-between border-r border-border-strong bg-sidebar khadi-ruled p-5 sticky top-0 h-screen">
         <div>
-          <div className="pb-4 mb-4 border-b border-dashed border-border-strong/70">
+          <div className="pb-5 mb-5 border-b border-dashed border-border-strong/70">
             <p className="type-hand text-cta-text text-base">Administration</p>
-            <p className="font-serif text-lg font-semibold text-sidebar-foreground mt-0.5 leading-snug">
+            <p className="font-serif text-lg font-semibold text-sidebar-foreground mt-0.5">
               Social Justice Forum
             </p>
           </div>
           {sidebarNavContent}
         </div>
 
-        {sidebarFooterContent}
+        <div className="pt-5 border-t border-dashed border-border-strong/70 space-y-2">
+          <div className="px-3 py-2 text-xs">
+            <p className="font-medium text-sidebar-foreground truncate">{session?.user.name}</p>
+            <p className="text-muted-foreground truncate">{session?.user.email}</p>
+          </div>
+          <Button variant="outline" className="w-full min-h-[44px] justify-start craft-button-outline bg-card" asChild>
+            <Link href="/">
+              <ExternalLink className="h-4 w-4 mr-2" aria-hidden="true" />
+              View Public Site
+            </Link>
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={handleLogout}
+            className="w-full min-h-[44px] justify-start text-muted-foreground hover:text-destructive rounded-organic-sm"
+          >
+            <LogOut className="h-4 w-4 mr-2" aria-hidden="true" />
+            Sign Out
+          </Button>
+        </div>
       </aside>
 
       {/* Main Content Workspace */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 h-16 border-b border-border bg-card px-4 sm:px-6 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 h-16 border-b border-border bg-card/95 backdrop-blur px-4 sm:px-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
               <SheetTrigger asChild>
                 <Button
                   type="button"
-                  variant="outline"
+                  variant="ghost"
                   size="icon"
                   aria-label="Open admin navigation"
-                  className="lg:hidden h-10 w-10 shrink-0 rounded-organic-sm border-border-strong bg-background"
+                  className="lg:hidden min-h-[44px] min-w-[44px]"
                 >
                   <Menu className="h-5 w-5" aria-hidden="true" />
                 </Button>
               </SheetTrigger>
-              <SheetContent
-                side="left"
-                className="w-[min(85vw,300px)] bg-sidebar border-r border-border-strong p-5 flex flex-col justify-between overflow-y-auto"
-              >
+              <SheetContent side="left" className="w-[min(85vw,300px)] bg-sidebar khadi-ruled p-5 flex flex-col justify-between border-r border-border-strong">
                 <div>
-                  <SheetHeader className="text-left pb-4 mb-4 border-b border-dashed border-border-strong/70">
-                    <p className="type-hand text-cta-text text-base">Administration</p>
-                    <SheetTitle className="font-serif text-lg font-semibold text-sidebar-foreground">
-                      Social Justice Forum
-                    </SheetTitle>
+                  <SheetHeader className="text-left pb-5 mb-5 border-b border-dashed border-border-strong/70">
+                    <SheetTitle className="font-serif text-lg">Social Justice Admin</SheetTitle>
                   </SheetHeader>
                   {sidebarNavContent}
                 </div>
-                {sidebarFooterContent}
+                <div className="pt-5 border-t border-dashed border-border-strong/70 space-y-2">
+                  <Button variant="outline" className="w-full min-h-[44px] justify-start craft-button-outline bg-card" asChild>
+                    <Link href="/">
+                      <ExternalLink className="h-4 w-4 mr-2" aria-hidden="true" />
+                      View Public Site
+                    </Link>
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    onClick={handleLogout}
+                    className="w-full min-h-[44px] justify-start text-muted-foreground hover:text-destructive rounded-organic-sm"
+                  >
+                    <LogOut className="h-4 w-4 mr-2" aria-hidden="true" />
+                    Sign Out
+                  </Button>
+                </div>
               </SheetContent>
             </Sheet>
 
             <div className="flex items-center gap-2 text-sm min-w-0">
               <span className="text-muted-foreground hidden sm:inline">Admin</span>
-              <span className="text-border-strong hidden sm:inline" aria-hidden="true">
+              <span className="text-border hidden sm:inline" aria-hidden="true">
                 /
               </span>
               <h1 className="font-serif text-lg sm:text-xl font-semibold text-foreground truncate">
@@ -386,18 +365,7 @@ export default function AdminDashboard() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <Button
-              variant="outline"
-              size="sm"
-              className="hidden sm:inline-flex lg:hidden h-9 px-3 rounded-organic-sm border-border-strong bg-background text-xs"
-              asChild
-            >
-              <Link href="/">
-                <ExternalLink className="h-3.5 w-3.5 mr-1.5" aria-hidden="true" />
-                Public Site
-              </Link>
-            </Button>
+          <div className="flex items-center gap-1.5 shrink-0">
             <ThemeToggle />
             <Button
               type="button"
@@ -405,43 +373,45 @@ export default function AdminDashboard() {
               size="icon"
               aria-label="Sign out"
               onClick={handleLogout}
-              className="lg:hidden h-10 w-10 text-muted-foreground hover:text-destructive rounded-organic-sm"
+              className="lg:hidden min-h-[44px] min-w-[44px] text-muted-foreground hover:text-destructive"
             >
               <LogOut className="h-5 w-5" aria-hidden="true" />
             </Button>
           </div>
         </header>
 
-        <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
-          {activeTab === "overview" && (
-            <OverviewPanel
-              eventsCount={events.length}
-              galleryCount={galleryItems.length}
-              careersCount={careers.length}
-              messages={messages}
-              onNavigateTab={setActiveTab}
-            />
-          )}
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+          <div key={activeTab} className="page-transition-enter">
+            {activeTab === "overview" && (
+              <OverviewPanel
+                eventsCount={events.length}
+                galleryCount={galleryItems.length}
+                careersCount={careers.length}
+                messages={messages}
+                onNavigateTab={setActiveTab}
+              />
+            )}
 
-          {activeTab === "gallery" && (
-            <GalleryPanel items={galleryItems} onChange={setGalleryItems} />
-          )}
+            {activeTab === "gallery" && (
+              <GalleryPanel items={galleryItems} onChange={setGalleryItems} />
+            )}
 
-          {activeTab === "events" && (
-            <EventsPanel events={events} onChange={setEvents} />
-          )}
+            {activeTab === "events" && (
+              <EventsPanel events={events} onChange={setEvents} />
+            )}
 
-          {activeTab === "careers" && (
-            <CareersPanel careers={careers} onChange={setCareers} />
-          )}
+            {activeTab === "careers" && (
+              <CareersPanel careers={careers} onChange={setCareers} />
+            )}
 
-          {activeTab === "statistics" && (
-            <StatisticsPanel statistics={statistics} onChange={setStatistics} />
-          )}
+            {activeTab === "statistics" && (
+              <StatisticsPanel statistics={statistics} onChange={setStatistics} />
+            )}
 
-          {activeTab === "messages" && (
-            <MessagesPanel messages={messages} onChange={setMessages} />
-          )}
+            {activeTab === "messages" && (
+              <MessagesPanel messages={messages} onChange={setMessages} />
+            )}
+          </div>
         </main>
       </div>
     </div>

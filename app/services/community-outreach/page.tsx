@@ -67,8 +67,8 @@ const recentActivities = [
 
 export default function CommunityOutreachPage() {
   return (
-    <main className="pt-16 md:pt-[78px]">
-      <header className="py-14 md:py-20 bg-surface-subtle border-b border-border">
+    <main className="min-h-screen pt-16 md:pt-[78px]">
+      <header className="py-14 md:py-20 bg-surface-subtle khadi-ruled border-b border-border">
         <div className="container mx-auto">
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-3 mb-4">
@@ -138,7 +138,7 @@ export default function CommunityOutreachPage() {
         </div>
       </section>
 
-      <section className="py-16 md:py-24 bg-surface-subtle border-b border-border">
+      <section className="py-16 md:py-24 bg-surface-subtle khadi-ruled border-b border-border">
         <div className="container mx-auto">
           <Reveal durationMs={410} className="max-w-2xl mb-10">
             <p className="type-overline text-cta-text mb-2">
@@ -236,7 +236,7 @@ export default function CommunityOutreachPage() {
         <div className="container mx-auto">
           <Reveal durationMs={430} className="relative pt-3">
             <CraftTape position="top-center" />
-            <div className="craft-card-featured p-8 sm:p-12 text-center">
+            <div className="craft-card-featured khadi-ruled p-8 sm:p-12 text-center">
               <p className="type-overline text-cta-text mb-2">Civic Workshops</p>
               <h2 className="type-h2 text-card-foreground mb-4">
                 Request a Workshop or Presentation

@@ -1,7 +1,10 @@
+"use client"
+
 import Link from "next/link"
 import Image from "next/image"
 import { Facebook, Instagram, Linkedin, Youtube, Mail, Phone, MapPin } from "lucide-react"
 import { HandDivider } from "@/components/handmade-marks"
+import { Reveal } from "@/components/motion-reveal"
 
 const quickLinks = [
   { href: "/", label: "Home" },
@@ -45,38 +48,38 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="surface-footer border-t-2 border-border-strong text-foreground">
-      <div className="container mx-auto pt-7 pb-6 md:pt-9 md:pb-7">
-        <div className="flex justify-center mb-5 md:mb-6">
+    <footer className="surface-footer khadi-ruled border-t-2 border-border-strong text-foreground">
+      <div className="container mx-auto pt-12 pb-16 md:pt-16 md:pb-20">
+        <div className="flex justify-center mb-10 md:mb-12">
           <HandDivider />
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-12 gap-x-5 gap-y-6 lg:gap-8 items-start">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Column 1: Institutional Identity */}
-          <div className="col-span-2 sm:col-span-3 lg:col-span-4 space-y-2.5">
-            <Link href="/" className="group inline-flex items-center gap-2.5 rounded-md">
-              <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-organic-sm border border-border-strong bg-card shadow-sm transition-transform duration-fast group-hover:-rotate-2">
+          <Reveal delayMs={0} durationMs={410} className="lg:col-span-4 space-y-4">
+            <Link href="/" className="group inline-flex items-center gap-3 min-h-[44px] rounded-organic-sm">
+              <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border-2 border-secondary-brand/80 bg-hero-surface shadow-sm transition-transform duration-fast group-hover:-rotate-3">
                 <Image
                   src="/images/Logo.jpg"
                   alt="Social Justice and Legal Rights Forum emblem"
                   fill
-                  sizes="36px"
-                  className="object-cover"
+                  sizes="44px"
+                  className="object-cover scale-[1.68]"
                 />
               </div>
-              <span className="font-serif text-base font-semibold leading-snug text-foreground">
+              <span className="font-serif text-base font-bold leading-snug text-foreground">
                 Social Justice &amp; Legal Rights Forum
               </span>
             </Link>
-            <p className="type-caption text-muted-foreground max-w-sm leading-relaxed">
+            <p className="type-caption text-muted-foreground max-w-sm">
               Advocating for justice and equality for all through legal aid, education, and community engagement across
               India. Founded in 2020 as a non-political, non-profit forum.
             </p>
-            <p className="inline-block craft-note px-3 py-1.5 text-xs tabular-figures">
+            <p className="inline-block craft-note px-3.5 py-2 type-caption tabular-figures">
               Registration: <span className="font-semibold">[REG_NO]</span> · Tax Exemption:{" "}
               <span className="font-semibold">[80G_STATUS]</span>
             </p>
-            <div className="flex items-center gap-2 pt-1">
+            <div className="flex items-center gap-2.5 pt-2">
               {socialLinks.map((social) => {
                 const Icon = social.icon
                 return (
@@ -86,41 +89,41 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label}
-                    className="inline-flex h-10 w-10 items-center justify-center craft-button-outline bg-card text-muted-foreground hover:text-primary"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center craft-button-outline bg-card text-muted-foreground hover:text-primary"
                   >
-                    <Icon className="h-4 w-4" aria-hidden="true" />
+                    <Icon className="h-5 w-5" aria-hidden="true" />
                   </Link>
                 )
               })}
             </div>
-          </div>
+          </Reveal>
 
-          {/* Column 2: Quick Links (side by side with Our Services on mobile) */}
-          <div className="col-span-1 lg:col-span-2">
-            <h2 className="font-serif text-base font-semibold text-foreground mb-2.5">Quick Links</h2>
-            <ul className="space-y-1">
+          {/* Column 2: Quick Links */}
+          <Reveal delayMs={65} durationMs={445} className="lg:col-span-2">
+            <h2 className="font-serif text-base font-bold text-foreground mb-4">Quick Links</h2>
+            <ul className="space-y-0.5">
               {quickLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-block py-1 text-sm leading-snug text-muted-foreground hover:text-primary transition-colors duration-fast"
+                    className="inline-flex min-h-[44px] items-center text-sm text-muted-foreground hover:text-primary transition-colors duration-fast"
                   >
                     {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
 
-          {/* Column 3: Services & Support (side by side with Quick Links on mobile) */}
-          <div className="col-span-1 lg:col-span-3">
-            <h2 className="font-serif text-base font-semibold text-foreground mb-2.5">Our Services</h2>
-            <ul className="space-y-1">
+          {/* Column 3: Services & Support */}
+          <Reveal delayMs={135} durationMs={395} className="lg:col-span-3">
+            <h2 className="font-serif text-base font-bold text-foreground mb-4">Our Services</h2>
+            <ul className="space-y-0.5">
               {serviceLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className={`inline-block py-1 text-sm leading-snug transition-colors duration-fast ${
+                    className={`inline-flex min-h-[44px] items-center text-sm transition-colors duration-fast ${
                       item.href === "/donate"
                         ? "font-semibold text-cta-text hover:underline"
                         : "text-muted-foreground hover:text-primary"
@@ -131,46 +134,46 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
 
           {/* Column 4: Contact Details */}
-          <div className="col-span-2 sm:col-span-1 lg:col-span-3">
-            <h2 className="font-serif text-base font-semibold text-foreground mb-2.5">Contact</h2>
-            <ul className="grid grid-cols-1 min-[400px]:grid-cols-2 sm:grid-cols-1 gap-x-4 gap-y-2 text-sm text-muted-foreground">
-              <li className="min-[400px]:col-span-2 sm:col-span-1 flex items-start gap-2">
-                <Mail className="h-4 w-4 mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+          <Reveal delayMs={200} durationMs={460} className="lg:col-span-3">
+            <h2 className="font-serif text-base font-bold text-foreground mb-4">Contact</h2>
+            <ul className="space-y-3 text-sm text-muted-foreground">
+              <li className="flex items-start gap-2.5">
+                <Mail className="h-4 w-4 mt-1 shrink-0 text-secondary-brand" aria-hidden="true" />
                 <a
                   href="mailto:contact@socialjusticeandlegalrightsforum.com"
-                  className="break-words min-w-0 leading-snug hover:text-primary transition-colors duration-fast"
+                  className="break-all hover:text-primary transition-colors duration-fast min-h-[44px] inline-flex items-center"
                 >
                   contact@socialjusticeandlegalrightsforum.com
                 </a>
               </li>
-              <li className="flex items-start gap-2">
-                <Phone className="h-4 w-4 mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+              <li className="flex items-start gap-2.5">
+                <Phone className="h-4 w-4 mt-1 shrink-0 text-secondary-brand" aria-hidden="true" />
                 <a
                   href="tel:+918711966999"
-                  className="tabular-figures leading-snug hover:text-primary transition-colors duration-fast"
+                  className="tabular-figures hover:text-primary transition-colors duration-fast min-h-[44px] inline-flex items-center"
                 >
                   (+91) 87119 66999
                 </a>
               </li>
-              <li className="flex items-start gap-2">
-                <MapPin className="h-4 w-4 mt-0.5 shrink-0 text-primary" aria-hidden="true" />
-                <span className="leading-snug">Tirupati, Andhra Pradesh, India</span>
+              <li className="flex items-start gap-2.5">
+                <MapPin className="h-4 w-4 mt-1 shrink-0 text-secondary-brand" aria-hidden="true" />
+                <span className="py-1">Tirupati, Andhra Pradesh, India</span>
               </li>
             </ul>
-          </div>
+          </Reveal>
         </div>
 
-        <div className="mt-6 pt-4 border-t border-border-strong/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm">
-          <p className="text-muted-foreground text-center sm:text-left">
+        <div className="mt-12 pt-6 border-t border-dashed border-border-strong/75 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="type-caption text-muted-foreground text-center sm:text-left">
             &copy; {new Date().getFullYear()} Social Justice &amp; Legal Rights Forum. All rights reserved.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-4 type-caption">
             <Link
               href="/privacy-policy"
-              className="py-1 text-muted-foreground hover:text-primary transition-colors duration-fast"
+              className="inline-flex min-h-[44px] items-center text-muted-foreground hover:text-primary transition-colors duration-fast"
             >
               Privacy &amp; Policy
             </Link>
@@ -179,7 +182,7 @@ export default function Footer() {
             </span>
             <Link
               href="/contact"
-              className="py-1 text-muted-foreground hover:text-primary transition-colors duration-fast"
+              className="inline-flex min-h-[44px] items-center text-muted-foreground hover:text-primary transition-colors duration-fast"
             >
               Get Support
             </Link>

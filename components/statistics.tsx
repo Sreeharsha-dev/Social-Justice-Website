@@ -18,12 +18,12 @@ const defaultStats: ImpactStat[] = [
   { id: "years", value: 12, label: "Years of Service", suffix: "" },
 ]
 
-const organicStaggers = [0, 30, 60, 90]
+const organicStaggers = [0, 75, 165, 240]
 
 export default function Statistics() {
   const sectionRef = useRef<HTMLElement | null>(null)
   const [inView, setInView] = useState(false)
-  const [stats] = useState<ImpactStat[]>(defaultStats)
+  const [stats, setStats] = useState<ImpactStat[]>(defaultStats)
 
   useEffect(() => {
     const el = sectionRef.current
@@ -39,34 +39,56 @@ export default function Statistics() {
           observer.disconnect()
         }
       },
-      { threshold: 0.1, rootMargin: "120px 0px" },
+      { threshold: 0.15 },
     )
 
     observer.observe(el)
     return () => observer.disconnect()
   }, [])
 
+  useEffect(() => {
+    let isMounted = true
+
+    async function fetchStatistics() {
+      try {
+        const res = await fetch("/api/admin/statistics")
+        if (!res.ok) return
+        const payload = await res.json()
+        if (isMounted && Array.isArray(payload?.statistics) && payload.statistics.length > 0) {
+          setStats(payload.statistics)
+        }
+      } catch {
+        // Retain default baseline metrics if endpoint is unavailable
+      }
+    }
+
+    fetchStatistics()
+    return () => {
+      isMounted = false
+    }
+  }, [])
+
   return (
     <section
       ref={sectionRef}
       aria-labelledby="impact-heading"
-      className="py-12 md:py-16 bg-primary text-primary-foreground border-b-2 border-border-strong"
+      className="py-16 md:py-24 hero-indigo-canvas text-hero-foreground border-b-2 border-border-strong"
     >
       <div className="container mx-auto">
-        <Reveal durationMs={410} className="max-w-3xl mb-8 md:mb-10">
-          <p className="type-overline text-primary-foreground/80 mb-3">
+        <Reveal durationMs={410} className="max-w-3xl mb-12 md:mb-16">
+          <p className="type-overline text-hero-gold mb-3">
             Measured Impact
           </p>
-          <h2 id="impact-heading" className="type-h2 mb-4">
+          <h2 id="impact-heading" className="type-h2 text-hero-foreground mb-4">
             Our Impact Across Communities
           </h2>
-          <p className="type-lead text-primary-foreground/90 prose-measure">
+          <p className="type-lead text-hero-foreground/85 prose-measure">
             Our work has made a tangible difference in the lives of thousands of individuals and families through legal
             aid clinics, academic support, and community advocacy.
           </p>
         </Reveal>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 md:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
           {stats.map((stat, index) => (
             <StatCounter
               key={stat.id ?? `${stat.label}-${index}`}
@@ -116,7 +138,7 @@ function StatCounter({
       return
     }
 
-    const duration = 550
+    const duration = 950
     const startTime = performance.now()
     let rafId = 0
 
@@ -139,21 +161,21 @@ function StatCounter({
     <Reveal
       delayMs={delayMs}
       durationMs={430}
-      className="pt-6 border-t border-dashed border-primary-foreground/35"
+      className="pt-6 border-t border-dashed border-hero-gold/45"
     >
       <div className="mb-2.5">
-        <span className="relative inline-block font-serif tabular-figures text-4xl sm:text-5xl font-semibold tracking-tight">
+        <span className="relative inline-block font-serif tabular-figures text-4xl sm:text-5xl font-bold tracking-tight text-hero-foreground">
           {count.toLocaleString("en-IN")}
           {suffix}
           {featured && (
             <HandCircle
-              durationMs={960}
-              color="hsl(var(--primary-foreground) / 0.72)"
+              durationMs={980}
+              color="hsl(var(--hero-gold) / 0.85)"
             />
           )}
         </span>
       </div>
-      <p className="type-body text-primary-foreground/90">{label}</p>
+      <p className="type-body text-hero-foreground/85">{label}</p>
     </Reveal>
   )
 }

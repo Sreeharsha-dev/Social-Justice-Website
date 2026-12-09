@@ -6,7 +6,7 @@ export const eventsData = [
     date: "April 15, 2023",
     time: "10:00 AM - 12:00 PM",
     location: "Community Center, 123 Main St",
-    image: "/images/gallery-1.jpg",
+    image: "/placeholder.svg?height=400&width=600",
     description:
       "Join us for an informative workshop on understanding your legal rights in the workplace. Our expert attorneys will cover topics such as employment discrimination, workplace harassment, and wage theft.",
     details:

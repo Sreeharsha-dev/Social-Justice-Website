@@ -1,173 +1,164 @@
+"use client"
+
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowRight, Heart, Scale, ShieldCheck, MapPin, Phone } from "lucide-react"
+import { Heart, Phone, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { HeroParallax, Reveal } from "@/components/motion-reveal"
-import { HandUnderline, HandArrow, CraftTape, CraftStamp } from "@/components/handmade-marks"
+import { Reveal } from "@/components/motion-reveal"
+import { HandUnderline, HandFolioFrame, HandArrow, CraftStamp } from "@/components/handmade-marks"
+
+const HELPLINE = { href: "tel:+918711966999", label: "(+91) 87119 66999" }
+
+// Add the real registration number here. The line stays hidden while empty.
+const REG_NO = ""
+
+const FACTS = [
+  { term: "Free legal guidance", detail: "Consumer protection and civil rights clinics" },
+  { term: "Independent and non-profit", detail: "Non-political, charitable and open to all" },
+  { term: "Headquartered in Tirupati", detail: "Andhra Pradesh, open Monday to Saturday" },
+]
+
+const FOCUS =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-hero-gold"
 
 export default function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative pt-20 pb-12 md:pt-28 md:pb-16 bg-background border-b border-border overflow-x-clip"
+      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden hero-indigo-canvas text-hero-foreground border-b-2 border-border-strong"
     >
-      <div className="container mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-          {/* Editorial Lead Column */}
-          <div className="lg:col-span-7 flex flex-col justify-center">
-            <div className="flex flex-wrap items-center gap-3 mb-6">
-              <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-organic-sm border border-border-strong bg-card shadow-sm">
-                <Image
-                  src="/images/Logo.jpg"
-                  alt="Social Justice and Legal Rights Forum official crest"
-                  fill
-                  sizes="40px"
-                  className="object-cover"
-                />
-              </div>
-              <p className="type-overline text-cta-text">
-                Social Justice &amp; Legal Rights Forum · Est. 2020
-              </p>
-              <CraftStamp className="text-base">Tirupati · Pro Bono</CraftStamp>
-            </div>
-
-            <h1 id="hero-heading" className="type-h1 text-foreground mb-7">
-              Advocating for{" "}
-              <span className="relative inline-block whitespace-nowrap">
-                <span className="relative z-10">Justice</span>
-                <HandUnderline
-                  immediate
-                  durationMs={1050}
-                  className="absolute -bottom-2 left-0 w-full"
-                />
-              </span>{" "}
-              and Equality for All
-            </h1>
-
-            <p className="type-lead text-muted-foreground prose-measure mb-8">
-              We are dedicated to protecting legal rights, promoting social justice, and creating a more equitable society
-              through pro bono legal advocacy, civic education, and grassroots community engagement across India.
-            </p>
-
-            {/* Primary Warm Accent CTA + Secondary Primary CTA + Handwritten Cue */}
-            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5 sm:gap-4">
-              <Button
-                size="lg"
-                className="min-h-[48px] px-6 craft-button bg-cta text-cta-foreground hover:bg-cta-hover active:bg-cta-active font-semibold"
-                asChild
-              >
-                <Link href="/donate" className="inline-flex items-center justify-center gap-2">
-                  <Heart className="h-4 w-4" aria-hidden="true" />
-                  Donate Now
-                </Link>
-              </Button>
-              <Button
-                size="lg"
-                className="min-h-[48px] px-6 craft-button bg-primary text-primary-foreground hover:bg-primary-hover font-medium"
-                asChild
-              >
-                <Link href="/contact" className="inline-flex items-center justify-center gap-2">
-                  Get Involved
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="min-h-[48px] px-5 craft-button-outline bg-card text-foreground hover:bg-secondary font-medium"
-                asChild
-              >
-                <Link href="#about">Explore Our Mission</Link>
-              </Button>
-            </div>
-
-            <div className="hidden sm:flex items-center gap-2.5 mt-3 pl-8">
-              <HandArrow immediate durationMs={960} className="w-12 h-7 -scale-x-100 -scale-y-100 rotate-12" />
-              <span className="type-hand text-cta-text pt-1">
-                Every contribution strengthens legal aid clinics
-              </span>
+      <div className="container mx-auto grid max-w-6xl flex-1 grid-cols-1 items-center gap-10 px-4 pt-28 pb-12 sm:px-6 lg:grid-cols-12 lg:gap-12">
+        {/* Artwork: first on phones, right-hand column on desktop */}
+        <div className="relative mx-auto w-60 sm:w-72 lg:order-2 lg:col-span-5 lg:w-full lg:max-w-[420px]">
+          <div className="relative aspect-[5/6] w-full p-3 sm:p-4">
+            <HandFolioFrame immediate />
+            <div className="hero-crest-enter mix-blend-lighten relative h-full w-full overflow-hidden rounded-organic-lg">
+              <Image
+                src="/images/hero.jpg"
+                alt="Crest of the Social Justice and Legal Rights Forum over a map of India"
+                fill
+                sizes="(max-width: 1024px) 288px, 420px"
+                className="object-contain object-center"
+                priority
+              />
             </div>
           </div>
-
-          {/* Taped Institutional Field Photograph (Priority Loading + Subtle Hero-Only Parallax) */}
-          <div className="lg:col-span-5 flex flex-col pt-3 lg:pt-2">
-            <div className="relative flex-1 flex flex-col craft-tilt-right transition-transform duration-base ease-standard">
-              <CraftTape position="top-center" />
-              <figure className="relative flex-1 min-h-[300px] sm:min-h-[360px] lg:min-h-[440px] w-full overflow-hidden photo-frame photo-veil border-2 border-card ring-1 ring-border-strong">
-                <HeroParallax className="absolute -top-7 inset-x-0 bottom-0">
-                  <Image
-                    src="/images/hero.jpg"
-                    alt="Community members and advocates participating in a Social Justice and Legal Rights Forum initiative"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover object-top photo-grade"
-                    priority
-                  />
-                </HeroParallax>
-                <div className="absolute inset-0 hero-scrim pointer-events-none" aria-hidden="true" />
-                <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-6 text-hero-foreground">
-                  <p className="type-overline text-hero-foreground/85 mb-1.5">
-                    Tirupati, Andhra Pradesh · Humanitarian Legal Mandate
-                  </p>
-                  <p className="font-serif text-lg sm:text-xl font-medium leading-snug text-hero-foreground">
-                    Access to justice is a fundamental right, not a privilege.
-                  </p>
-                </figcaption>
-              </figure>
-            </div>
-          </div>
+          <p className="mt-2 text-center type-hand text-sm text-hero-gold/90">
+            Constitutional Charter · India
+          </p>
         </div>
 
-        {/* Operational Utility Strip styled as Stitched Field Ledger */}
-        <Reveal
-          delayMs={90}
-          durationMs={430}
-          className="mt-10 pt-6 border-t border-dashed border-border-strong grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5"
-        >
-          <div className="craft-card p-4 flex items-start gap-3">
-            <Scale className="h-5 w-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
-            <div>
-              <p className="text-sm font-semibold text-foreground">Non-Political &amp; Non-Profit</p>
-              <p className="type-caption text-muted-foreground mt-0.5">
-                Independent, charitable, and inclusive · Reg. [REG_NO]
-              </p>
-            </div>
+        <div className="flex flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
+          <div className="mb-5 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+            <CraftStamp variant="hero" className="text-sm">
+              Est. 2020 · Tirupati
+            </CraftStamp>
+            <p className="text-sm font-medium text-hero-foreground/85">
+              Social Justice &amp; Legal Rights Forum, serving since 2020
+            </p>
           </div>
 
-          <div className="craft-card p-4 flex items-start gap-3">
-            <ShieldCheck className="h-5 w-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
-            <div>
-              <p className="text-sm font-semibold text-foreground">Free Legal Guidance</p>
-              <p className="type-caption text-muted-foreground mt-0.5">
-                Consumer protection and civil rights clinics
-              </p>
-            </div>
+          <h1 id="hero-heading" className="type-h1 max-w-4xl text-balance text-hero-foreground">
+            Advocating for{" "}
+            <span className="relative inline-block whitespace-nowrap">
+              <span className="relative z-10">Justice</span>
+              <HandUnderline
+                immediate
+                durationMs={1080}
+                color="hsl(var(--hero-gold))"
+                className="absolute -bottom-2 left-0 w-full"
+              />
+            </span>{" "}
+            and Equality for All
+          </h1>
+
+          <p className="type-lead mt-7 max-w-2xl text-balance text-hero-foreground/90">
+            Free legal guidance, civic education and community action to help people across India
+            understand and defend their rights.
+          </p>
+
+          <div className="mt-9 flex w-full flex-col justify-center gap-4 lg:justify-start sm:w-auto sm:flex-row">
+            <Button
+              size="lg"
+              className={`craft-button min-h-[52px] border-hero-gold/30 bg-cta px-8 font-semibold text-cta-foreground hover:bg-cta-hover active:bg-cta-active ${FOCUS}`}
+              asChild
+            >
+              <Link href="/contact" className="inline-flex items-center justify-center gap-2">
+                Get free legal help
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              className={`craft-button-hero-ghost min-h-[52px] px-8 font-semibold hover:text-hero-foreground ${FOCUS}`}
+              asChild
+            >
+              <Link href="/donate" className="inline-flex items-center justify-center gap-2">
+                <Heart className="h-4 w-4 text-hero-gold" aria-hidden="true" />
+                Donate
+              </Link>
+            </Button>
           </div>
 
-          <div className="craft-card p-4 flex items-start gap-3">
-            <MapPin className="h-5 w-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
-            <div>
-              <p className="text-sm font-semibold text-foreground">Tirupati Headquarters</p>
-              <p className="type-caption text-muted-foreground mt-0.5">
-                Andhra Pradesh, India · Mon to Sat
-              </p>
-            </div>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
+            <a
+              href={HELPLINE.href}
+              className={`inline-flex min-h-[48px] flex-wrap items-center justify-center gap-x-2.5 rounded-organic-sm px-2 lg:justify-start hover:underline ${FOCUS}`}
+            >
+              <Phone className="h-4 w-4 text-hero-gold" aria-hidden="true" />
+              <span className="text-sm text-hero-foreground/85">Community helpline</span>
+              <span className="tabular-figures text-lg font-semibold text-hero-foreground">
+                {HELPLINE.label}
+              </span>
+            </a>
+            <HandArrow
+              immediate
+              durationMs={940}
+              color="hsl(var(--hero-gold) / 0.85)"
+              className="hidden sm:block w-12 h-6 -scale-x-100 rotate-6"
+            />
           </div>
 
-          <div className="craft-card p-4 flex items-start gap-3">
-            <Phone className="h-5 w-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
-            <div>
-              <p className="text-sm font-semibold text-foreground">Community Helpline</p>
-              <a
-                href="tel:+918711966999"
-                className="type-caption text-cta-text font-semibold hover:underline transition-colors tabular-figures mt-0.5 inline-flex min-h-[44px] items-center -my-2"
-              >
-                (+91) 87119 66999
-              </a>
-            </div>
-          </div>
-        </Reveal>
+          <p className="mt-3 text-sm text-hero-foreground/85">
+            <Link
+              href="/contact"
+              className={`font-semibold text-hero-foreground underline decoration-hero-gold/75 underline-offset-4 hover:text-hero-gold transition-colors duration-fast ${FOCUS}`}
+            >
+              Get involved
+            </Link>{" "}
+            or{" "}
+            <Link
+              href="#about"
+              className={`font-semibold text-hero-foreground underline decoration-hero-gold/75 underline-offset-4 hover:text-hero-gold transition-colors duration-fast ${FOCUS}`}
+            >
+              read about our mission
+            </Link>
+          </p>
+        </div>
       </div>
+
+      {/* Facts, aligned to the same edges as the content */}
+      <Reveal
+        delayMs={90}
+        durationMs={430}
+        className="container relative z-10 mx-auto max-w-6xl px-4 pb-10 text-center sm:px-6 lg:text-left"
+      >
+        <dl className="grid grid-cols-1 divide-y divide-dashed divide-hero-foreground/25 border-t border-dashed border-hero-gold/40 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          {FACTS.map(({ term, detail }, idx) => (
+            <div key={term} className="px-5 pt-5 pb-4 sm:pb-0 lg:first:pl-0">
+              <dt className="flex items-center justify-center gap-2 text-sm font-semibold text-hero-foreground lg:justify-start">
+                <span className="type-hand text-base text-hero-gold tabular-figures">
+                  0{idx + 1}.
+                </span>
+                <span>{term}</span>
+              </dt>
+              <dd className="mt-1.5 text-sm text-hero-foreground/80">{detail}</dd>
+            </div>
+          ))}
+        </dl>
+        {REG_NO && <p className="mt-5 text-xs text-hero-foreground/75">Registration no. {REG_NO}</p>}
+      </Reveal>
     </section>
   )
 }

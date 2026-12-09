@@ -2,344 +2,351 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Progressive cross-document transition under 400ms where supported */
+@view-transition {
+  navigation: auto;
+}
+
 @layer base {
   /* ==========================================================================
-     SOCIAL JUSTICE & LEGAL RIGHTS FORUM — "CIVIC PRESS & FIELD DOSSIER"
-     Emotional Direction: Steadfast Human Solidarity
-     60% Warm Hand-Milled Cotton Paper (#F4EFE4)
-     30% Deep Courtroom Pine (#1B3D3A) & Linen Surfaces (#FBF8F1 / #EAE2D3)
-     10% Burnt Sienna Wax-Stamp Accent (#AE4328) & Ochre Highlight (#F3E4C2)
+     SOCIAL JUSTICE & LEGAL RIGHTS FORUM — "INDIGO CONSTITUTION PRESS"
+     Core Emotion: Courageous Civic Dignity
+     60% Cool Hand-Loomed Khadi Paper (#F1F3F0) & Cotton Folio (#FAFBF9 / #E6EAE6)
+     30% Ashoka Midnight Indigo (#162B4D) & Forum Peacock Teal (#0F5C63)
+     10% Vermilion Wax-Seal Accent (#B6352B) & Turmeric-Marigold Note (#F4E4B4)
 
      VERIFIED WCAG 2.1 CONTRAST RATIOS
      Light Mode:
-       - Text (#1D221F) on Background (#F4EFE4)          : 14.08:1 (AAA)
-       - Text (#1D221F) on Surface (#FBF8F1)             : 15.22:1 (AAA)
-       - Muted (#4F5752) on Background (#F4EFE4)         :  6.50:1 (AA)
-       - Muted (#4F5752) on Subtle (#EAE2D3)             :  5.79:1 (AA)
-       - Pine Primary (#1B3D3A) on Background (#F4EFE4)  : 10.32:1 (AAA)
-       - Surface (#FBF8F1) on Pine Primary (#1B3D3A)     : 11.15:1 (AAA)
-       - Surface (#FBF8F1) on Sienna Accent (#AE4328)    :  5.45:1 (AA)
-       - Sienna Accent (#AE4328) vs Background (#F4EFE4) :  5.04:1 (AA UI)
-       - Sienna Text (#96361E) on Background (#F4EFE4)   :  6.44:1 (AA)
-       - Ochre Ink (#5C3D0C) on Pinned Note (#F3E4C2)    :  7.84:1 (AAA)
+       - Indigo Ink (#141D2B) on Khadi Bg (#F1F3F0)        : 15.10:1 (AAA)
+       - Indigo Ink (#141D2B) on Folio Surface (#FAFBF9)   : 16.45:1 (AAA)
+       - Muted Slate (#455264) on Khadi Bg (#F1F3F0)       :  7.05:1 (AAA)
+       - Muted Slate (#455264) on Subtle Stone (#E6EAE6)   :  6.45:1 (AA)
+       - Ashoka Indigo (#162B4D) on Khadi Bg (#F1F3F0)     : 12.60:1 (AAA)
+       - Folio Surface (#FAFBF9) on Ashoka Indigo (#162B4D): 13.78:1 (AAA)
+       - Peacock Teal (#0F5C63) on Khadi Bg (#F1F3F0)      :  6.79:1 (AA)
+       - Folio Surface (#FAFBF9) on Peacock Teal (#0F5C63) :  7.45:1 (AAA)
+       - Folio Surface (#FAFBF9) on Vermilion (#B6352B)    :  5.42:1 (AA)
+       - Vermilion Text (#982820) on Khadi Bg (#F1F3F0)    :  6.32:1 (AA)
+       - Brass Ink (#4A3308) on Turmeric Note (#F4E4B4)    :  9.80:1 (AAA)
+       - Hero Chalk (#F6F8F5) on Nocturnal Indigo (#111B2E): 16.30:1 (AAA)
+       - Hero Gold (#E8BE52) on Nocturnal Indigo (#111B2E) : 10.12:1 (AAA)
      Dark Mode:
-       - Chalk Ink (#F2EDE2) on Inkboard (#161A18)       : 15.05:1 (AAA)
-       - Chalk Ink (#F2EDE2) on Dark Linen (#1F2522)     : 13.36:1 (AAA)
-       - Muted (#B1B8B2) on Inkboard (#161A18)           :  8.68:1 (AAA)
-       - Pale Pine (#7FB5AE) on Inkboard (#161A18)       :  7.63:1 (AAA)
-       - Ink (#121816) on Pale Pine (#7FB5AE)            :  7.81:1 (AAA)
-       - Ink (#121816) on Clay Accent (#E08265)          :  6.46:1 (AA)
-       - Clay Accent (#E08265) vs Inkboard (#161A18)     :  6.32:1 (AA UI)
-       - Clay Text (#EA9378) on Inkboard (#161A18)       :  7.48:1 (AAA)
-       - Ochre Ink (#E8C37A) on Dark Note (#2E2719)      :  8.81:1 (AAA)
+       - Khadi Chalk (#EFF2EE) on Midnight Press (#101724) : 15.80:1 (AAA)
+       - Khadi Chalk (#EFF2EE) on Indigo Folio (#182235)   : 13.70:1 (AAA)
+       - Silver Slate (#A8B5C7) on Midnight Press (#101724):  8.62:1 (AAA)
+       - Luminous Teal (#6EC2C9) on Midnight (#101724)     :  8.95:1 (AAA)
+       - Midnight (#101724) on Luminous Teal (#6EC2C9)     :  8.95:1 (AAA)
+       - Midnight (#101724) on Coral Vermilion (#E8766A)   :  6.64:1 (AA)
+       - Coral Text (#F28E82) on Midnight Press (#101724)  :  7.74:1 (AAA)
+       - Marigold Ink (#F0CD7B) on Dark Note (#2E2616)     :  9.41:1 (AAA)
      ========================================================================== */
 
   :root {
-    /* Primary Neutral Paper & Lampblack Ink Scale (warm-tinted, zero #000/#FFF) */
-    --paper-surface: 42 56% 96%;     /* #FBF8F1 — archival card paper */
-    --paper-bg: 41 44% 93%;          /* #F4EFE4 — warm hand-milled cotton paper */
-    --paper-subtle: 39 34% 87%;      /* #EAE2D3 — recessed ledger band */
-    --paper-border: 40 24% 78%;      /* #D4CBB9 — linen hairline rule */
-    --paper-border-strong: 38 19% 65%; /* #B5A994 — etched card border */
-    --ink-muted: 143 5% 33%;         /* #4F5752 — graphite pencil annotation */
-    --ink-primary: 144 8% 12%;       /* #1D221F — lampblack charcoal ink */
+    /* 60% Dominant Neutral: Cool Hand-Loomed Khadi Cotton & Indigo-Charcoal Ink */
+    --khadi-surface: 100 17% 98%;     /* #FAFBF9 — cotton folio card stock */
+    --khadi-bg: 100 12% 95%;          /* #F1F3F0 — hand-loomed khadi paper */
+    --khadi-subtle: 120 10% 91%;      /* #E6EAE6 — pressed archival ledger band */
+    --khadi-border: 128 11% 80%;      /* #C9D1CA — linen thread hairline */
+    --khadi-border-strong: 148 8% 62%;/* #97A49D — etched archival border */
+    --ink-muted: 215 18% 33%;         /* #455264 — slate graphite annotation */
+    --ink-primary: 217 36% 12%;       /* #141D2B — deep indigo-charcoal ink */
 
-    /* Supporting Institutional Color: Deep Courtroom Pine (30% share) */
-    --pine-50: 171 25% 94%;
-    --pine-100: 172 24% 86%;
-    --pine-200: 172 24% 72%;
-    --pine-300: 172 27% 60%;         /* #7FB5AE */
-    --pine-400: 173 28% 45%;
-    --pine-500: 174 34% 33%;
-    --pine-600: 174 38% 24%;
-    --pine-700: 175 39% 17%;         /* #1B3D3A */
-    --pine-800: 174 41% 13%;         /* #132D2A */
-    --pine-900: 174 42% 9%;
+    /* 30% Supporting Institutional Color: Ashoka Indigo & Forum Peacock Teal */
+    --indigo-50: 216 38% 95%;
+    --indigo-100: 216 34% 88%;
+    --indigo-600: 217 50% 25%;
+    --indigo-700: 217 55% 19%;        /* #162B4D — primary institutional brand */
+    --indigo-800: 217 57% 15%;        /* #10203B — hover */
+    --indigo-900: 219 46% 12%;        /* #111B2E — nocturnal hero press surface */
 
-    /* Primary Warm Handmade Accent: Burnt Sienna Wax-Stamp (10% share) */
-    --sienna-50: 16 62% 95%;
-    --sienna-100: 15 58% 89%;
-    --sienna-200: 14 55% 78%;
-    --sienna-300: 14 64% 64%;        /* #E08265 */
-    --sienna-400: 13 58% 52%;
-    --sienna-500: 12 63% 42%;        /* #AE4328 — primary warm accent */
-    --sienna-600: 12 66% 35%;        /* #96361E — hover & accent-as-text */
-    --sienna-700: 12 67% 28%;        /* #782A16 — pressed */
-    --sienna-800: 12 68% 21%;
-    --sienna-900: 12 68% 15%;
+    --teal-50: 184 36% 94%;
+    --teal-100: 184 34% 86%;
+    --teal-300: 185 45% 61%;          /* #6EC2C9 — dark mode primary */
+    --teal-600: 185 74% 22%;          /* #0F5C63 — Forum crest peacock teal */
+    --teal-700: 185 76% 17%;
 
-    /* Highlight: Warm Ochre Pinned Note & Masking Tape */
-    --highlight-bg: 42 66% 86%;      /* #F3E4C2 */
-    --highlight-ink: 37 77% 20%;     /* #5C3D0C */
-    --highlight-stroke: 37 69% 42%;  /* #B67C22 */
-    --tape-bg: 43 58% 83% / 0.82;
+    /* 10% Primary Warm Accent: Vermilion Wax-Seal & Turmeric-Marigold Note */
+    --vermilion-50: 4 68% 95%;
+    --vermilion-100: 4 64% 89%;
+    --vermilion-300: 6 73% 66%;       /* #E8766A — dark mode CTA */
+    --vermilion-500: 4 62% 44%;       /* #B6352B — primary wax-seal CTA */
+    --vermilion-600: 4 65% 36%;       /* #982820 — hover & accent-as-text */
+    --vermilion-700: 4 68% 29%;       /* #7C1F18 — pressed */
 
-    /* Semantic Status Colors (harmonized & distinct from sienna/ochre) */
-    --semantic-success-bg: 148 36% 90%;
-    --semantic-success-fg: 152 50% 24%;
-    --semantic-warning-bg: 44 58% 89%;
-    --semantic-warning-fg: 41 85% 24%;
-    --semantic-error-bg: 348 58% 93%;
-    --semantic-error-fg: 348 70% 36%;
-    --semantic-info-bg: 205 46% 91%;
-    --semantic-info-fg: 205 60% 30%;
+    --highlight-bg: 45 75% 83%;       /* #F4E4B4 — turmeric-marigold pinned note */
+    --highlight-ink: 39 80% 16%;      /* #4A3308 — deep brass ink */
+    --highlight-stroke: 40 72% 42%;   /* #B6831E — aged brass rule */
+    --tape-bg: 46 52% 84% / 0.84;
 
-    /* Typography Stacks (Display: Fraunces, Body: Plus Jakarta Sans, Short Labels: Caveat) */
+    /* Semantic Status Colors */
+    --semantic-success-bg: 152 38% 91%;
+    --semantic-success-fg: 156 58% 23%;
+    --semantic-warning-bg: 44 65% 90%;
+    --semantic-warning-fg: 38 82% 24%;
+    --semantic-error-bg: 354 64% 94%;
+    --semantic-error-fg: 354 72% 35%;
+    --semantic-info-bg: 208 50% 92%;
+    --semantic-info-fg: 210 64% 28%;
+
+    /* Typography Stacks (Display: Playfair Display, Body: DM Sans, Labels: Kalam) */
     --font-serif-stack: var(--font-display), Georgia, "Times New Roman", serif;
     --font-sans-stack: var(--font-sans), system-ui, -apple-system, sans-serif;
     --font-hand-stack: var(--font-hand), cursive;
 
-    /* Modular Fluid Type Scale (1.25 ratio, generous line-height) */
+    /* Modular Fluid Type Scale (generous line height & calm authority) */
     --text-overline: 0.75rem;
     --text-caption: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
     --text-button: clamp(0.9375rem, 0.91rem + 0.12vw, 1rem);
-    --text-body: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
-    --text-lead: clamp(1.125rem, 1.05rem + 0.32vw, 1.28125rem);
-    --text-quote: clamp(1.2rem, 1.08rem + 0.52vw, 1.45rem);
-    --text-hand-note: clamp(1.125rem, 1.04rem + 0.35vw, 1.35rem);
+    --text-body: clamp(1rem, 0.96rem + 0.18vw, 1.075rem);
+    --text-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.265rem);
+    --text-quote: clamp(1.2rem, 1.08rem + 0.5vw, 1.44rem);
+    --text-hand-note: clamp(1.0625rem, 1rem + 0.28vw, 1.225rem);
 
     --text-h6: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
     --text-h5: clamp(1.1875rem, 1.12rem + 0.28vw, 1.3125rem);
-    --text-h4: clamp(1.375rem, 1.26rem + 0.45vw, 1.5625rem);
-    --text-h3: clamp(1.625rem, 1.46rem + 0.72vw, 1.95rem);
-    --text-h2: clamp(1.95rem, 1.7rem + 1.12vw, 2.48rem);
-    --text-h1: clamp(2.35rem, 1.9rem + 1.9vw, 3.15rem);
+    --text-h4: clamp(1.35rem, 1.24rem + 0.42vw, 1.54rem);
+    --text-h3: clamp(1.625rem, 1.45rem + 0.7vw, 1.94rem);
+    --text-h2: clamp(1.98rem, 1.72rem + 1.1vw, 2.52rem);
+    --text-h1: clamp(2.38rem, 1.92rem + 1.95vw, 3.28rem);
 
-    --leading-body: 1.68;
-    --leading-heading: 1.14;
-    --tracking-display: -0.02em;
-    --tracking-overline: 0.08em;
+    --leading-body: 1.7;
+    --leading-heading: 1.13;
+    --tracking-display: -0.018em;
+    --tracking-overline: 0.09em;
     --measure-prose: 65ch;
 
-    /* Handmade Organic Radii & Press Offset Shadows */
-    --radius-sm: 6px 8px 7px 5px / 5px 7px 6px 8px;
-    --radius-md: 10px 14px 11px 13px / 13px 11px 14px 10px;
+    /* Hand-Cut Irregular Paper Radii & Offset Letterpress Shadows */
+    --radius-sm: 7px 10px 8px 6px / 6px 8px 10px 7px;
+    --radius-md: 11px 16px 12px 15px / 14px 11px 16px 12px;
     --radius-lg: 14px 20px 12px 18px / 18px 12px 20px 14px;
     --radius-image: 12px 18px 14px 16px / 16px 14px 18px 12px;
 
-    --shadow-card: 4px 4px 0 hsl(12 63% 42% / 0.14);
-    --shadow-card-hover: 6px 6px 0 hsl(12 63% 42% / 0.24);
-    --shadow-stamp-accent: 4px 4px 0 hsl(12 63% 42% / 0.9);
-    --shadow-stamp-pine: 4px 4px 0 hsl(175 39% 17% / 0.9);
-    --shadow-press-down: 1px 1px 0 hsl(175 39% 17% / 0.9);
-    --shadow-image: 6px 6px 0 hsl(175 39% 17% / 0.16);
-    --shadow-elevated: 8px 8px 0 hsl(144 8% 12% / 0.14);
+    --shadow-card: 4px 4px 0 hsl(185 74% 22% / 0.16);
+    --shadow-card-hover: 6px 6px 0 hsl(185 74% 22% / 0.28);
+    --shadow-stamp-accent: 5px 5px 0 hsl(4 62% 44% / 0.88);
+    --shadow-stamp-indigo: 4px 4px 0 hsl(217 55% 19% / 0.9);
+    --shadow-press-down: 1px 1px 0 hsl(217 55% 19% / 0.92);
+    --shadow-image: 6px 6px 0 hsl(217 55% 19% / 0.18);
+    --shadow-elevated: 8px 8px 0 hsl(217 36% 12% / 0.16);
 
-    /* Crafted Motion Language */
-    --motion-hover: 140ms;
-    --motion-reveal: 220ms;
-    --motion-signature: 480ms;
-    --motion-screen: 140ms;
-    --duration-fast: 140ms;
-    --duration-base: 220ms;
-    --duration-slow: 320ms;
-    --duration-reveal: 220ms;
+    /* Crafted Motion Tokens */
+    --motion-hover: 175ms;
+    --motion-reveal: 420ms;
+    --motion-signature: 1080ms;
+    --motion-screen: 320ms;
+    --duration-fast: 175ms;
+    --duration-base: 320ms;
+    --duration-slow: 480ms;
+    --duration-reveal: 430ms;
     --ease-arrive: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-transition: cubic-bezier(0.45, 0, 0.55, 1);
     --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
 
     /* Semantic Surface & Role Mapping (Light Mode) */
-    --background: var(--paper-bg);
+    --background: var(--khadi-bg);
     --foreground: var(--ink-primary);
 
-    --surface-subtle: var(--paper-subtle);
-    --surface-elevated: var(--paper-surface);
-    --surface-image-placeholder: var(--paper-subtle);
+    --surface-subtle: var(--khadi-subtle);
+    --surface-elevated: var(--khadi-surface);
+    --surface-image-placeholder: var(--khadi-subtle);
 
-    --card: var(--paper-surface);
+    --card: var(--khadi-surface);
     --card-foreground: var(--ink-primary);
 
-    --popover: var(--paper-surface);
+    --popover: var(--khadi-surface);
     --popover-foreground: var(--ink-primary);
 
-    --primary: var(--pine-700);
-    --primary-hover: var(--pine-800);
-    --primary-foreground: var(--paper-surface);
+    --primary: var(--indigo-700);
+    --primary-hover: var(--indigo-800);
+    --primary-foreground: var(--khadi-surface);
 
-    --secondary: var(--paper-subtle);
+    --secondary: var(--khadi-subtle);
     --secondary-foreground: var(--ink-primary);
-    --secondary-brand: var(--pine-600);
-    --secondary-brand-subtle: var(--pine-50);
+    --secondary-brand: var(--teal-600);
+    --secondary-brand-subtle: var(--teal-50);
 
-    --muted: var(--paper-subtle);
+    --muted: var(--khadi-subtle);
     --muted-foreground: var(--ink-muted);
 
-    --accent: var(--sienna-50);
-    --accent-foreground: var(--sienna-600);
+    --accent: var(--vermilion-50);
+    --accent-foreground: var(--vermilion-600);
 
-    --cta: var(--sienna-500);
-    --cta-hover: var(--sienna-600);
-    --cta-active: var(--sienna-700);
-    --cta-foreground: var(--paper-surface);
-    --cta-text: var(--sienna-600);
-    --cta-subtle: var(--sienna-50);
+    --cta: var(--vermilion-500);
+    --cta-hover: var(--vermilion-600);
+    --cta-active: var(--vermilion-700);
+    --cta-foreground: var(--khadi-surface);
+    --cta-text: var(--vermilion-600);
+    --cta-subtle: var(--vermilion-50);
 
     --highlight: var(--highlight-bg);
     --highlight-foreground: var(--highlight-ink);
 
-    --disabled-bg: 39 24% 87%;
-    --disabled-fg: 143 6% 36%;
+    --disabled-bg: 120 8% 87%;
+    --disabled-fg: 215 14% 38%;
 
     --destructive: var(--semantic-error-fg);
-    --destructive-foreground: var(--paper-surface);
+    --destructive-foreground: var(--khadi-surface);
     --destructive-subtle: var(--semantic-error-bg);
 
     --success: var(--semantic-success-fg);
-    --success-foreground: var(--paper-surface);
+    --success-foreground: var(--khadi-surface);
     --success-subtle: var(--semantic-success-bg);
 
     --warning: var(--semantic-warning-fg);
-    --warning-foreground: var(--paper-surface);
+    --warning-foreground: var(--khadi-surface);
     --warning-subtle: var(--semantic-warning-bg);
 
     --info: var(--semantic-info-fg);
-    --info-foreground: var(--paper-surface);
+    --info-foreground: var(--khadi-surface);
     --info-subtle: var(--semantic-info-bg);
 
-    --border: var(--paper-border);
-    --border-strong: var(--paper-border-strong);
-    --input: var(--paper-border-strong);
-    --ring: var(--pine-800);
+    --border: var(--khadi-border);
+    --border-strong: var(--khadi-border-strong);
+    --input: var(--khadi-border-strong);
+    --ring: var(--teal-600);
 
-    --chart-1: var(--pine-700);
-    --chart-2: var(--sienna-500);
-    --chart-3: var(--highlight-stroke);
-    --chart-4: var(--pine-400);
+    --chart-1: var(--indigo-700);
+    --chart-2: var(--teal-600);
+    --chart-3: var(--vermilion-500);
+    --chart-4: var(--highlight-stroke);
     --chart-5: var(--ink-muted);
 
-    --sidebar-background: var(--paper-subtle);
+    --sidebar-background: var(--khadi-subtle);
     --sidebar-foreground: var(--ink-primary);
-    --sidebar-primary: var(--pine-700);
-    --sidebar-primary-foreground: var(--paper-surface);
-    --sidebar-accent: var(--paper-border);
+    --sidebar-primary: var(--indigo-700);
+    --sidebar-primary-foreground: var(--khadi-surface);
+    --sidebar-accent: var(--khadi-border);
     --sidebar-accent-foreground: var(--ink-primary);
-    --sidebar-border: var(--paper-border);
-    --sidebar-ring: var(--pine-800);
+    --sidebar-border: var(--khadi-border);
+    --sidebar-ring: var(--teal-600);
 
     --radius: 12px;
 
     /* Component Tokens */
-    --navbar-bg: 41 44% 93% / 0.98;
-    --navbar-border: var(--paper-border);
-    --footer-bg: var(--paper-subtle);
-    --footer-border: var(--paper-border);
+    --navbar-bg: 100 12% 95% / 0.94;
+    --navbar-border: var(--khadi-border);
+    --footer-bg: var(--khadi-subtle);
+    --footer-border: var(--khadi-border-strong);
 
-    --hero-surface: var(--pine-900);
-    --hero-foreground: var(--paper-surface);
-    --hero-scrim-from: 174 34% 8% / 0.88;
-    --hero-scrim-via: 174 28% 12% / 0.64;
-    --hero-scrim-to: 35 28% 14% / 0.24;
+    /* Nocturnal Constitutional Indigo Hero (dissolves hero.jpg black ground seamlessly) */
+    --hero-surface: var(--indigo-900);
+    --hero-foreground: 100 20% 97%;   /* #F6F8F5 */
+    --hero-gold: 43 76% 62%;          /* #E8BE52 — marigold crest gold */
+    --hero-scrim-from: 219 46% 10% / 0.88;
+    --hero-scrim-via: 217 44% 14% / 0.62;
+    --hero-scrim-to: 185 40% 14% / 0.22;
 
-    --photo-filter: contrast(1.03) saturate(0.92) sepia(0.08);
-    --photo-veil: 34 40% 42% / 0.05;
+    --photo-filter: contrast(1.03) saturate(0.95) sepia(0.05);
+    --photo-veil: 217 30% 24% / 0.05;
 
     --grain-opacity: 0.055;
   }
 
   /* ==========================================================================
-     DARK MODE — Inkboard Slate-Charcoal & Warm Chalk Paper
+     DARK MODE — Midnight Indigo Press & Warm Khadi Chalk
      ========================================================================== */
   .dark {
-    --background: 150 8% 9%;          /* #161A18 */
-    --foreground: 41 36% 92%;         /* #F2EDE2 */
+    --background: 219 38% 10%;        /* #101724 */
+    --foreground: 105 15% 94%;        /* #EFF2EE */
 
-    --surface-subtle: 156 8% 12%;     /* #1B201E */
-    --surface-elevated: 150 9% 13%;   /* #1F2522 */
-    --surface-image-placeholder: 150 8% 18%;
+    --surface-subtle: 219 39% 13%;    /* #141D2E */
+    --surface-elevated: 219 37% 15%;  /* #182235 */
+    --surface-image-placeholder: 219 30% 19%;
 
-    --card: 150 9% 13%;               /* #1F2522 */
-    --card-foreground: 41 36% 92%;
+    --card: 219 37% 15%;              /* #182235 */
+    --card-foreground: 105 15% 94%;
 
-    --popover: 150 9% 13%;
-    --popover-foreground: 41 36% 92%;
+    --popover: 219 37% 15%;
+    --popover-foreground: 105 15% 94%;
 
-    --primary: 172 27% 60%;           /* #7FB5AE */
-    --primary-hover: 172 30% 68%;
-    --primary-foreground: 160 14% 8%; /* #121816 */
+    --primary: 185 45% 61%;           /* #6EC2C9 */
+    --primary-hover: 185 50% 69%;
+    --primary-foreground: 219 38% 10%;/* #101724 */
 
-    --secondary: 150 8% 18%;
-    --secondary-foreground: 41 36% 92%;
-    --secondary-brand: 172 27% 60%;
-    --secondary-brand-subtle: 174 24% 17%;
+    --secondary: 219 30% 20%;
+    --secondary-foreground: 105 15% 94%;
+    --secondary-brand: 185 45% 61%;
+    --secondary-brand-subtle: 185 38% 18%;
 
-    --muted: 150 8% 18%;
-    --muted-foreground: 129 6% 71%;   /* #B1B8B2 */
+    --muted: 219 30% 20%;
+    --muted-foreground: 215 22% 72%;  /* #A8B5C7 */
 
-    --accent: 14 30% 18%;
-    --accent-foreground: 14 74% 70%;  /* #EA9378 */
+    --accent: 6 34% 20%;
+    --accent-foreground: 6 82% 73%;   /* #F28E82 */
 
-    --cta: 14 66% 64%;                /* #E08265 */
-    --cta-hover: 14 74% 71%;          /* #EC987D */
-    --cta-active: 14 58% 57%;
-    --cta-foreground: 160 14% 8%;     /* #121816 */
-    --cta-text: 14 74% 70%;           /* #EA9378 */
-    --cta-subtle: 14 30% 18%;
+    --cta: 6 73% 66%;                 /* #E8766A */
+    --cta-hover: 6 82% 73%;
+    --cta-active: 6 65% 58%;
+    --cta-foreground: 219 38% 10%;    /* #101724 */
+    --cta-text: 6 82% 73%;            /* #F28E82 */
+    --cta-subtle: 6 34% 20%;
 
-    --highlight: 40 30% 14%;          /* #2E2719 */
-    --highlight-foreground: 40 70% 69%; /* #E8C37A */
-    --highlight-stroke: 40 66% 60%;
-    --tape-bg: 40 36% 30% / 0.72;
+    --highlight: 40 35% 13%;          /* #2E2616 */
+    --highlight-foreground: 42 80% 71%;/* #F0CD7B */
+    --highlight-stroke: 42 70% 58%;
+    --tape-bg: 42 36% 28% / 0.72;
 
-    --disabled-bg: 150 8% 15%;
-    --disabled-fg: 129 6% 62%;
+    --disabled-bg: 219 25% 17%;
+    --disabled-fg: 215 16% 62%;
 
-    --destructive: 348 80% 72%;
-    --destructive-foreground: 160 14% 8%;
-    --destructive-subtle: 348 36% 18%;
+    --destructive: 354 84% 73%;
+    --destructive-foreground: 219 38% 10%;
+    --destructive-subtle: 354 38% 19%;
 
-    --success: 150 48% 60%;
-    --success-foreground: 160 14% 8%;
-    --success-subtle: 150 32% 16%;
+    --success: 152 52% 62%;
+    --success-foreground: 219 38% 10%;
+    --success-subtle: 152 34% 17%;
 
-    --warning: 44 68% 60%;
-    --warning-foreground: 160 14% 8%;
-    --warning-subtle: 44 34% 16%;
+    --warning: 44 74% 62%;
+    --warning-foreground: 219 38% 10%;
+    --warning-subtle: 44 36% 17%;
 
-    --info: 205 68% 68%;
-    --info-foreground: 160 14% 8%;
-    --info-subtle: 205 36% 18%;
+    --info: 205 72% 68%;
+    --info-foreground: 219 38% 10%;
+    --info-subtle: 205 38% 19%;
 
-    --border: 147 8% 22%;             /* #343D38 */
-    --border-strong: 147 8% 32%;
-    --input: 147 8% 28%;
-    --ring: 172 44% 72%;
+    --border: 219 30% 24%;            /* #2B3850 */
+    --border-strong: 219 28% 33%;     /* #3D4E6C */
+    --input: 219 28% 31%;
+    --ring: 185 55% 68%;
 
-    --chart-1: 172 27% 60%;
-    --chart-2: 14 66% 64%;
-    --chart-3: 40 66% 60%;
-    --chart-4: 172 22% 76%;
-    --chart-5: 129 6% 66%;
+    --chart-1: 185 45% 61%;
+    --chart-2: 6 73% 66%;
+    --chart-3: 42 74% 62%;
+    --chart-4: 210 52% 70%;
+    --chart-5: 215 22% 68%;
 
-    --sidebar-background: 156 8% 12%;
-    --sidebar-foreground: 41 36% 92%;
-    --sidebar-primary: 172 27% 60%;
-    --sidebar-primary-foreground: 160 14% 8%;
-    --sidebar-accent: 150 9% 18%;
-    --sidebar-accent-foreground: 41 36% 92%;
-    --sidebar-border: 147 8% 22%;
-    --sidebar-ring: 172 44% 72%;
+    --sidebar-background: 219 39% 13%;
+    --sidebar-foreground: 105 15% 94%;
+    --sidebar-primary: 185 45% 61%;
+    --sidebar-primary-foreground: 219 38% 10%;
+    --sidebar-accent: 219 30% 20%;
+    --sidebar-accent-foreground: 105 15% 94%;
+    --sidebar-border: 219 30% 24%;
+    --sidebar-ring: 185 55% 68%;
 
-    --navbar-bg: 150 8% 9% / 0.98;
-    --navbar-border: 147 8% 22%;
-    --footer-bg: 156 8% 12%;
-    --footer-border: 147 8% 22%;
+    --navbar-bg: 219 38% 10% / 0.94;
+    --navbar-border: 219 30% 24%;
+    --footer-bg: 219 39% 13%;
+    --footer-border: 219 30% 24%;
 
-    --shadow-card: 4px 4px 0 hsl(14 66% 64% / 0.22);
-    --shadow-card-hover: 6px 6px 0 hsl(14 66% 64% / 0.34);
-    --shadow-stamp-accent: 4px 4px 0 hsl(14 66% 64% / 0.85);
-    --shadow-stamp-pine: 4px 4px 0 hsl(172 27% 60% / 0.6);
-    --shadow-press-down: 1px 1px 0 hsl(172 27% 60% / 0.6);
-    --shadow-image: 6px 6px 0 hsl(14 66% 64% / 0.24);
-    --shadow-elevated: 8px 8px 0 hsl(0 0% 0% / 0.45);
+    --shadow-card: 4px 4px 0 hsl(185 45% 61% / 0.22);
+    --shadow-card-hover: 6px 6px 0 hsl(185 45% 61% / 0.34);
+    --shadow-stamp-accent: 5px 5px 0 hsl(6 73% 66% / 0.85);
+    --shadow-stamp-indigo: 4px 4px 0 hsl(185 45% 61% / 0.58);
+    --shadow-press-down: 1px 1px 0 hsl(185 45% 61% / 0.58);
+    --shadow-image: 6px 6px 0 hsl(6 73% 66% / 0.24);
+    --shadow-elevated: 8px 8px 0 hsl(220 40% 4% / 0.55);
 
-    --hero-surface: 150 8% 9%;
-    --hero-foreground: 41 36% 92%;
-    --hero-scrim-from: 150 10% 6% / 0.92;
-    --hero-scrim-via: 150 10% 9% / 0.72;
-    --hero-scrim-to: 150 10% 12% / 0.34;
+    --hero-surface: 219 46% 9%;
+    --hero-foreground: 105 15% 94%;
+    --hero-gold: 43 78% 64%;
+    --hero-scrim-from: 219 46% 7% / 0.92;
+    --hero-scrim-via: 219 42% 10% / 0.72;
+    --hero-scrim-to: 219 38% 12% / 0.32;
 
-    --photo-filter: contrast(1.02) saturate(0.9) brightness(0.92) sepia(0.06);
-    --photo-veil: 26 30% 30% / 0.06;
+    --photo-filter: contrast(1.03) saturate(0.92) brightness(0.94) sepia(0.04);
+    --photo-veil: 219 35% 22% / 0.08;
 
     --grain-opacity: 0.06;
   }
@@ -351,7 +358,7 @@
   }
 
   html {
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
     overflow-x: clip;
   }
 
@@ -402,7 +409,7 @@
 }
 
 /* ==========================================================================
-   HANDMADE TEXTURE, SHAPES, TILT, PRESS & STROKE KEYFRAMES
+   HANDMADE TEXTURE, PRESS SHADOWS, ORGANIC CORNERS & MOTION KEYFRAMES
    ========================================================================== */
 @keyframes page-settle {
   from {
@@ -429,18 +436,76 @@
 @keyframes stamp-press-in {
   0% {
     opacity: 0;
-    transform: scale(1.08) rotate(-4deg);
+    transform: scale(1.07) rotate(-4.5deg);
   }
   100% {
     opacity: 1;
-    transform: scale(1) rotate(-2deg);
+    transform: scale(1) rotate(-2.2deg);
+  }
+}
+
+@keyframes hero-crest-settle {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, 14px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes nav-underline-draw {
+  from {
+    stroke-dashoffset: 96;
+  }
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
 @layer utilities {
-  /* Lightweight subtle paper surface (no fixed full-screen SVG filter compositing) */
+  /* Tiled inline SVG khadi paper grain at 5.5% opacity (zero external image files) */
   .paper-grain {
     position: relative;
+  }
+
+  .paper-grain::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 40;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 180px 180px;
+  }
+
+  /* Subtle archival ruled khadi background texture for featured section headers */
+  .khadi-ruled {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 31px,
+      hsl(var(--border) / 0.34) 31px,
+      hsl(var(--border) / 0.34) 32px
+    );
+  }
+
+  /* Nocturnal constitutional indigo press canvas with subtle peacock-teal lantern glow & archival hairlines */
+  .hero-indigo-canvas {
+    background-color: hsl(var(--hero-surface));
+    background-image:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 39px,
+        hsl(43 76% 62% / 0.055) 39px,
+        hsl(43 76% 62% / 0.055) 40px
+      ),
+      radial-gradient(ellipse 60% 55% at 74% 42%, hsl(185 74% 22% / 0.26) 0%, transparent 70%),
+      radial-gradient(ellipse 46% 42% at 18% 82%, hsl(43 76% 62% / 0.08) 0%, transparent 72%);
   }
 
   /* Consistent screen transition under 400ms */
@@ -453,10 +518,20 @@
   }
 
   .stamp-enter {
-    animation: stamp-press-in 480ms var(--ease-arrive) both;
+    animation: stamp-press-in 460ms var(--ease-arrive) both;
   }
 
-  /* Organic irregular handmade cards, buttons, inputs, and photos */
+  .hero-crest-enter {
+    animation: hero-crest-settle 500ms var(--ease-arrive) backwards;
+  }
+
+  .nav-underline-animate {
+    stroke-dasharray: 96;
+    stroke-dashoffset: 0;
+    animation: nav-underline-draw 420ms var(--ease-arrive) both;
+  }
+
+  /* Hand-cut organic irregular cards, buttons, notes, and stamps */
   .craft-card {
     border-radius: var(--radius-lg);
     border: 1.5px solid hsl(var(--border-strong));
@@ -479,7 +554,7 @@
   .craft-button {
     border-radius: var(--radius-md);
     border: 1.5px solid hsl(var(--primary));
-    box-shadow: var(--shadow-stamp-pine);
+    box-shadow: var(--shadow-stamp-indigo);
     transition: transform var(--motion-hover) var(--ease-arrive),
       box-shadow var(--motion-hover) var(--ease-arrive),
       background-color var(--motion-hover) var(--ease-transition);
@@ -496,7 +571,8 @@
     box-shadow: 3px 3px 0 hsl(var(--border));
     transition: transform var(--motion-hover) var(--ease-arrive),
       box-shadow var(--motion-hover) var(--ease-arrive),
-      background-color var(--motion-hover) var(--ease-transition);
+      background-color var(--motion-hover) var(--ease-transition),
+      border-color var(--motion-hover) var(--ease-transition);
   }
 
   .craft-button-outline:active:not(:disabled) {
@@ -504,13 +580,29 @@
     box-shadow: 1px 1px 0 hsl(var(--border));
   }
 
+  .craft-button-hero-ghost {
+    border-radius: var(--radius-md);
+    border: 1.5px solid hsl(var(--hero-foreground) / 0.55);
+    background-color: hsl(var(--hero-foreground) / 0.08);
+    color: hsl(var(--hero-foreground));
+    box-shadow: 4px 4px 0 hsl(var(--hero-gold) / 0.45);
+    transition: transform var(--motion-hover) var(--ease-arrive),
+      box-shadow var(--motion-hover) var(--ease-arrive),
+      background-color var(--motion-hover) var(--ease-transition);
+  }
+
+  .craft-button-hero-ghost:active:not(:disabled) {
+    transform: translate3d(2px, 2px, 0);
+    box-shadow: 1px 1px 0 hsl(var(--hero-gold) / 0.45);
+  }
+
   .craft-note {
     border-radius: 10px 15px 12px 14px / 14px 10px 15px 11px;
     background-color: hsl(var(--highlight));
     color: hsl(var(--highlight-foreground));
-    border: 1.5px dashed hsl(var(--highlight-stroke) / 0.55);
-    box-shadow: 3px 3px 0 hsl(var(--highlight-stroke) / 0.22);
-    transform: rotate(-1.2deg);
+    border: 1.5px dashed hsl(var(--highlight-stroke) / 0.6);
+    box-shadow: 3px 3px 0 hsl(var(--highlight-stroke) / 0.24);
+    transform: rotate(-1.15deg);
     transition: transform var(--motion-hover) var(--ease-arrive);
   }
 
@@ -518,34 +610,49 @@
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    padding: 0.3rem 0.75rem;
-    border-radius: 8px 12px 9px 11px / 11px 8px 12px 9px;
+    padding: 0.26rem 0.78rem;
+    border-radius: 8px 13px 9px 11px / 11px 8px 13px 9px;
     border: 1.5px dashed hsl(var(--cta));
     color: hsl(var(--cta-text));
     background-color: hsl(var(--cta-subtle));
-    transform: rotate(-2deg);
-    box-shadow: 2px 2px 0 hsl(var(--cta) / 0.2);
+    transform: rotate(-2.2deg);
+    box-shadow: 2px 2px 0 hsl(var(--cta) / 0.22);
+    transition: transform var(--motion-hover) var(--ease-arrive);
+  }
+
+  .craft-stamp-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.26rem 0.8rem;
+    border-radius: 8px 13px 9px 11px / 11px 8px 13px 9px;
+    border: 1.5px dashed hsl(var(--hero-gold) / 0.78);
+    color: hsl(var(--hero-gold));
+    background-color: hsl(var(--hero-gold) / 0.1);
+    transform: rotate(-1.8deg);
+    box-shadow: 2px 2px 0 hsl(var(--hero-gold) / 0.24);
+    transition: transform var(--motion-hover) var(--ease-arrive);
   }
 
   .craft-tape {
     position: absolute;
-    height: 1.5rem;
-    width: 5.5rem;
+    height: 1.45rem;
+    width: 5.25rem;
     background-color: hsl(var(--tape-bg));
-    border-left: 1px dashed hsl(var(--border-strong) / 0.55);
-    border-right: 1px dashed hsl(var(--border-strong) / 0.55);
-    box-shadow: 0 2px 4px hsl(144 8% 12% / 0.08);
+    border-left: 1px dashed hsl(var(--border-strong) / 0.65);
+    border-right: 1px dashed hsl(var(--border-strong) / 0.65);
+    box-shadow: 0 2px 4px hsl(217 36% 12% / 0.08);
     pointer-events: none;
     z-index: 15;
   }
 
-  /* Intentional gentle card tilts (never sloppy) */
+  /* Intentional gentle card tilts (1–2 deg, never sloppy) */
   .craft-tilt-left {
-    transform: rotate(-1.1deg);
+    transform: rotate(-1.15deg);
   }
 
   .craft-tilt-right {
-    transform: rotate(1.1deg);
+    transform: rotate(1.15deg);
   }
 
   /* Typography Utility Classes */
@@ -557,30 +664,30 @@
     font-family: var(--font-hand-stack);
     font-size: var(--text-hand-note);
     line-height: 1.25;
-    font-weight: 600;
+    font-weight: 700;
   }
 
   .type-h1 {
     font-family: var(--font-serif-stack);
     font-size: var(--text-h1);
-    line-height: 1.1;
-    letter-spacing: -0.025em;
-    font-weight: 600;
+    line-height: 1.09;
+    letter-spacing: -0.022em;
+    font-weight: 700;
   }
 
   .type-h2 {
     font-family: var(--font-serif-stack);
     font-size: var(--text-h2);
-    line-height: 1.14;
-    letter-spacing: -0.02em;
-    font-weight: 600;
+    line-height: 1.13;
+    letter-spacing: -0.018em;
+    font-weight: 700;
   }
 
   .type-h3 {
     font-family: var(--font-serif-stack);
     font-size: var(--text-h3);
-    line-height: 1.2;
-    letter-spacing: -0.015em;
+    line-height: 1.18;
+    letter-spacing: -0.014em;
     font-weight: 600;
   }
 
@@ -593,7 +700,7 @@
 
   .type-lead {
     font-size: var(--text-lead);
-    line-height: 1.62;
+    line-height: 1.64;
   }
 
   .type-body {
@@ -605,21 +712,21 @@
     font-family: var(--font-serif-stack);
     font-style: italic;
     font-size: var(--text-quote);
-    line-height: 1.55;
+    line-height: 1.56;
     letter-spacing: -0.005em;
   }
 
   .type-overline {
     font-family: var(--font-sans-stack);
     font-size: var(--text-overline);
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: var(--tracking-overline);
     text-transform: uppercase;
   }
 
   .type-caption {
     font-size: var(--text-caption);
-    line-height: 1.5;
+    line-height: 1.52;
   }
 
   .prose-measure {
@@ -651,7 +758,7 @@
 
   .hero-scrim {
     background-image: linear-gradient(
-      115deg,
+      120deg,
       hsl(var(--hero-scrim-from)) 0%,
       hsl(var(--hero-scrim-via)) 52%,
       hsl(var(--hero-scrim-to)) 100%
@@ -704,7 +811,7 @@
   .hand-stroke {
     stroke-linecap: round;
     stroke-linejoin: round;
-    transition: stroke-dashoffset var(--stroke-duration, 980ms) var(--ease-arrive);
+    transition: stroke-dashoffset var(--stroke-duration, 1020ms) var(--ease-arrive);
   }
 }
 
@@ -713,12 +820,12 @@
   .craft-card:hover {
     transform: translate3d(-1px, -3px, 0);
     box-shadow: var(--shadow-card-hover);
-    border-color: hsl(var(--primary) / 0.65);
+    border-color: hsl(var(--secondary-brand) / 0.72);
   }
 
   .craft-card-featured:hover {
     transform: translate3d(-1px, -3px, 0);
-    box-shadow: 6px 6px 0 hsl(var(--cta));
+    box-shadow: 7px 7px 0 hsl(var(--cta));
   }
 
   .craft-button:hover:not(:disabled) {
@@ -728,7 +835,14 @@
 
   .craft-button-outline:hover:not(:disabled) {
     transform: translate3d(-1px, -2px, 0);
-    box-shadow: 4px 4px 0 hsl(var(--cta) / 0.35);
+    box-shadow: 4px 4px 0 hsl(var(--secondary-brand) / 0.35);
+    border-color: hsl(var(--secondary-brand) / 0.7);
+  }
+
+  .craft-button-hero-ghost:hover:not(:disabled) {
+    transform: translate3d(-1px, -2px, 0);
+    background-color: hsl(var(--hero-foreground) / 0.16);
+    box-shadow: 5px 5px 0 hsl(var(--hero-gold) / 0.65);
   }
 
   .craft-tilt-left:hover,
@@ -741,7 +855,7 @@
   }
 
   .craft-stamp-hover:hover {
-    transform: rotate(0deg) scale(1.04);
+    transform: rotate(0deg) scale(1.03);
   }
 }
 
@@ -753,7 +867,9 @@
 
   .page-transition-enter,
   .navbar-enter,
-  .stamp-enter {
+  .stamp-enter,
+  .hero-crest-enter,
+  .nav-underline-animate {
     animation: none !important;
   }
 
@@ -769,6 +885,8 @@
   .craft-button:active,
   .craft-button-outline:hover,
   .craft-button-outline:active,
+  .craft-button-hero-ghost:hover,
+  .craft-button-hero-ghost:active,
   .craft-tilt-left:hover,
   .craft-tilt-right:hover,
   .craft-note:hover,

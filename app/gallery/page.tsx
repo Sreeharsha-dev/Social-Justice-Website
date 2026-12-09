@@ -43,8 +43,8 @@ export default function GalleryPage() {
   }
 
   return (
-    <main className="pt-16 md:pt-[78px]">
-      <header className="py-14 md:py-20 bg-surface-subtle border-b border-border">
+    <main className="min-h-screen pt-16 md:pt-[78px]">
+      <header className="py-14 md:py-20 bg-surface-subtle khadi-ruled border-b border-border">
         <div className="container mx-auto">
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-3 mb-4">
@@ -191,7 +191,7 @@ export default function GalleryPage() {
                       </div>
                       <div className="px-2 py-3 space-y-1.5 flex-1">
                         <p className="flex items-center gap-1.5 type-caption text-muted-foreground">
-                          <MapPin className="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
+                          <MapPin className="h-3.5 w-3.5 text-secondary-brand shrink-0" aria-hidden="true" />
                           <span className="truncate">{item.location}</span>
                         </p>
                         <p className="type-caption text-muted-foreground line-clamp-2">

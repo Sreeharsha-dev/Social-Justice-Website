@@ -1,3 +1,5 @@
+"use client"
+
 import Link from "next/link"
 import { FileText, ShieldCheck, Info, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -16,7 +18,7 @@ const fundAllocation = [
     share: 45,
     colorToken: "hsl(var(--chart-1))",
     patternId: "pattern-solid-primary",
-    patternLabel: "Solid deep courtroom pine",
+    patternLabel: "Solid Ashoka indigo",
     summary: "Direct legal consultation, case filing guidance, and community legal camps.",
   },
   {
@@ -25,7 +27,7 @@ const fundAllocation = [
     share: 30,
     colorToken: "hsl(var(--chart-2))",
     patternId: "pattern-diag-accent",
-    patternLabel: "Diagonal-striped sienna",
+    patternLabel: "Diagonal-striped peacock teal",
     summary: "Academic kit distributions, consumer rights workshops, and grassroots relief.",
   },
   {
@@ -34,7 +36,7 @@ const fundAllocation = [
     share: 15,
     colorToken: "hsl(var(--chart-3))",
     patternId: "pattern-dots-teal",
-    patternLabel: "Dotted ochre",
+    patternLabel: "Dotted vermilion",
     summary: "Multilingual rights handbooks, school awareness drives, and policy dialogues.",
   },
   {
@@ -76,10 +78,10 @@ export default function TrustTransparency() {
     <section
       id="transparency"
       aria-labelledby="transparency-heading"
-      className="py-12 md:py-16 bg-background border-b border-border"
+      className="py-16 md:py-24 bg-background border-b border-border"
     >
       <div className="container mx-auto">
-        <Reveal durationMs={405} className="max-w-3xl mb-8 md:mb-10">
+        <Reveal durationMs={405} className="max-w-3xl mb-12 md:mb-16">
           <p className="type-overline text-cta-text mb-3">
             Governance &amp; Accountability
           </p>
@@ -96,9 +98,9 @@ export default function TrustTransparency() {
           </p>
         </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column: Registration Details & Downloadable Reports */}
-          <Reveal delayMs={65} durationMs={435} className="lg:col-span-5 space-y-5">
+          <Reveal delayMs={65} durationMs={435} className="lg:col-span-5 space-y-6">
             <div className="craft-card p-6 sm:p-7">
               <div className="flex items-center gap-2.5 mb-5">
                 <ShieldCheck className="h-5 w-5 text-primary shrink-0" aria-hidden="true" />

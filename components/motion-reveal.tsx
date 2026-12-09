@@ -13,9 +13,10 @@ interface RevealProps {
 }
 
 /**
- * Progressive-enhancement scroll reveal with snappy timing:
+ * Progressive-enhancement scroll reveal with crafted timing:
  * - Renders fully visible in SSR HTML and if JS or IntersectionObserver fails.
- * - Pre-arms with generous rootMargin so sections reveal before reaching center viewport.
+ * - Starts from opacity 0 + 20px vertical offset once below-fold intersection is armed.
+ * - Supports handmade ~10% duration/stagger variation so motion feels organic.
  * - Instantly visible under prefers-reduced-motion.
  */
 export function Reveal({
@@ -43,7 +44,7 @@ export function Reveal({
     }
 
     const rect = el.getBoundingClientRect()
-    if (rect.top < window.innerHeight * 1.05) {
+    if (rect.top < window.innerHeight * 0.94) {
       setState("visible")
       return
     }
@@ -64,11 +65,11 @@ export function Reveal({
           observer.disconnect()
         }
       },
-      { threshold: 0.01, rootMargin: "150px 0px 150px 0px" },
+      { threshold: 0.08, rootMargin: "0px 0px -28px 0px" },
     )
 
     observer.observe(el)
-    const fallbackTimer = window.setTimeout(revealNow, 1200)
+    const fallbackTimer = window.setTimeout(revealNow, 3400)
 
     return () => {
       observer.disconnect()
@@ -80,12 +81,9 @@ export function Reveal({
   const stateClass =
     state === "hidden" ? hiddenClass : state === "visible" ? "reveal-visible" : ""
 
-  const cappedDelay = Math.min(delayMs, 90)
-  const cappedDuration = durationMs ? Math.min(durationMs, 260) : undefined
-
   const style: React.CSSProperties = {}
-  if (cappedDelay > 0) style.transitionDelay = `${cappedDelay}ms`
-  if (cappedDuration) style.transitionDuration = `${cappedDuration}ms`
+  if (delayMs > 0) style.transitionDelay = `${delayMs}ms`
+  if (durationMs) style.transitionDuration = `${durationMs}ms`
 
   const Tag = as
   return (
@@ -100,15 +98,20 @@ export function Reveal({
 }
 
 /**
- * Lightweight page wrapper with zero artificial transition delay during navigation.
+ * Consistent page transition wrapper (320ms ease-out settle, static under reduced-motion).
  */
 export function PageTransition({
+  routeKey,
   children,
 }: {
-  routeKey?: string
+  routeKey: string
   children: React.ReactNode
 }) {
-  return <div>{children}</div>
+  return (
+    <div key={routeKey} className="page-transition-enter">
+      {children}
+    </div>
+  )
 }
 
 interface HeroParallaxProps {
@@ -117,15 +120,14 @@ interface HeroParallaxProps {
 }
 
 /**
- * Transform-only parallax for the Hero focal print without triggering React re-renders on scroll.
+ * Subtle transform-only parallax strictly for the Hero focal print.
+ * Automatically disabled under prefers-reduced-motion.
  */
 export function HeroParallax({ children, className = "" }: HeroParallaxProps) {
   const containerRef = useRef<HTMLDivElement | null>(null)
+  const [offsetY, setOffsetY] = useState(0)
 
   useEffect(() => {
-    const el = containerRef.current
-    if (!el) return
-
     const reducedMotion =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -136,8 +138,8 @@ export function HeroParallax({ children, className = "" }: HeroParallaxProps) {
     const updateParallax = () => {
       rafId = 0
       const scrollY = window.scrollY
-      const next = Math.min(24, Math.max(0, scrollY * 0.06))
-      el.style.transform = next > 0 ? `translate3d(0, ${next}px, 0)` : ""
+      const next = Math.min(26, Math.max(0, scrollY * 0.065))
+      setOffsetY(next)
     }
 
     const onScroll = () => {
@@ -154,7 +156,14 @@ export function HeroParallax({ children, className = "" }: HeroParallaxProps) {
   }, [])
 
   return (
-    <div ref={containerRef} className={className} style={{ willChange: "transform" }}>
+    <div
+      ref={containerRef}
+      className={className}
+      style={{
+        transform: offsetY > 0 ? `translate3d(0, ${offsetY}px, 0)` : undefined,
+        willChange: offsetY > 0 ? "transform" : undefined,
+      }}
+    >
       {children}
     </div>
   )

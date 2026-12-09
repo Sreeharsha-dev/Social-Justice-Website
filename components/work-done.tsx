@@ -1,3 +1,5 @@
+"use client"
+
 import Link from "next/link"
 import { Briefcase, Users, BookOpen, Scale, ArrowUpRight, Check } from "lucide-react"
 import { Reveal } from "@/components/motion-reveal"
@@ -95,7 +97,7 @@ export default function WorkDone() {
                     <span className="type-hand text-cta-text text-xl tabular-figures">
                       No. {service.index}
                     </span>
-                    <Icon className="h-5 w-5 text-primary" aria-hidden="true" />
+                    <Icon className="h-5 w-5 text-secondary-brand" aria-hidden="true" />
                   </div>
                   <h3 className="type-h4 text-card-foreground mb-3">
                     {service.title}
@@ -121,7 +123,7 @@ export default function WorkDone() {
 
         <Reveal delayMs={160} durationMs={450} className="mt-14 md:mt-16 relative pt-2">
           <CraftTape position="top-center" />
-          <div className="craft-card-featured p-6 sm:p-8 md:p-10">
+          <div className="craft-card-featured khadi-ruled p-6 sm:p-8 md:p-10">
             <div className="mb-8 pb-6 border-b border-dashed border-border-strong/70 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
                 <p className="type-overline text-cta-text mb-2">
@@ -144,7 +146,7 @@ export default function WorkDone() {
                 <ul className="space-y-3 prose-measure">
                   {legalVictories.map((item) => (
                     <li key={item} className="flex items-start gap-3 type-body text-muted-foreground tabular-figures">
-                      <Check className="h-4 w-4 text-primary shrink-0 mt-1.5" aria-hidden="true" />
+                      <Check className="h-4 w-4 text-secondary-brand shrink-0 mt-1.5" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -158,7 +160,7 @@ export default function WorkDone() {
                 <ul className="space-y-3 prose-measure">
                   {communityImpact.map((item) => (
                     <li key={item} className="flex items-start gap-3 type-body text-muted-foreground tabular-figures">
-                      <Check className="h-4 w-4 text-primary shrink-0 mt-1.5" aria-hidden="true" />
+                      <Check className="h-4 w-4 text-secondary-brand shrink-0 mt-1.5" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}

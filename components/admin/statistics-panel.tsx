@@ -63,8 +63,9 @@ export function StatisticsPanel({ statistics, onChange }: StatisticsPanelProps) 
   }
 
   return (
-    <div className="rounded-lg border border-border bg-card shadow-card">
-      <div className="p-5 sm:p-6 border-b border-border">
+    <div className="craft-card overflow-hidden">
+      <div className="p-5 sm:p-6 border-b border-dashed border-border-strong/70 bg-surface-subtle khadi-ruled">
+        <p className="type-hand text-cta-text text-base mb-0.5">Public Impact Ledger</p>
         <h2 className="font-serif text-xl font-semibold text-card-foreground">
           Statistics Management
         </h2>
@@ -73,27 +74,17 @@ export function StatisticsPanel({ statistics, onChange }: StatisticsPanelProps) 
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-          {statistics.map((stat, index) => (
-            <div key={stat.id} className="rounded-lg border border-border bg-background p-4 sm:p-5 space-y-3.5">
-              <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-dashed border-border-strong/60">
-                <span className="text-xs font-medium text-muted-foreground">
-                  Metric {String(index + 1).padStart(2, "0")}
-                </span>
-                <span className="font-serif text-base font-semibold tabular-figures text-primary">
-                  {stat.value.toLocaleString("en-IN")}
-                  {stat.suffix}
-                </span>
-              </div>
-
+      <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {statistics.map((stat) => (
+            <div key={stat.id} className="craft-card bg-background p-4 sm:p-5 space-y-3">
               <div className="space-y-1.5">
                 <Label htmlFor={`stat-label-${stat.id}`}>Metric Label</Label>
                 <Input
                   id={`stat-label-${stat.id}`}
                   value={stat.label}
                   onChange={(e) => handleFieldChange(stat.id, "label", e.target.value)}
-                  className="min-h-[42px]"
+                  className="min-h-[44px] bg-card border-border-strong rounded-organic-sm"
                   required
                 />
               </div>
@@ -106,7 +97,7 @@ export function StatisticsPanel({ statistics, onChange }: StatisticsPanelProps) 
                     inputMode="numeric"
                     value={String(stat.value)}
                     onChange={(e) => handleFieldChange(stat.id, "value", e.target.value)}
-                    className="min-h-[42px] font-mono tabular-figures"
+                    className="min-h-[44px] bg-card border-border-strong rounded-organic-sm font-mono tabular-figures"
                     required
                   />
                 </div>
@@ -117,7 +108,7 @@ export function StatisticsPanel({ statistics, onChange }: StatisticsPanelProps) 
                     value={stat.suffix}
                     onChange={(e) => handleFieldChange(stat.id, "suffix", e.target.value)}
                     placeholder="+"
-                    className="min-h-[42px] font-mono"
+                    className="min-h-[44px] bg-card border-border-strong rounded-organic-sm font-mono"
                   />
                 </div>
               </div>
@@ -125,11 +116,11 @@ export function StatisticsPanel({ statistics, onChange }: StatisticsPanelProps) 
           ))}
         </div>
 
-        <div className="flex justify-end pt-4 border-t border-border">
+        <div className="flex justify-end pt-4 border-t border-dashed border-border-strong/70">
           <Button
             type="submit"
             disabled={isSaving}
-            className="w-full sm:w-auto min-h-[42px] px-6 bg-primary text-primary-foreground hover:bg-primary/90"
+            className="min-h-[44px] px-6 craft-button bg-primary text-primary-foreground hover:bg-primary-hover"
           >
             <Save className="h-4 w-4 mr-2" aria-hidden="true" />
             {isSaving ? "Saving..." : "Update Statistics"}

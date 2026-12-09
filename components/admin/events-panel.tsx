@@ -151,9 +151,10 @@ export function EventsPanel({ events, onChange }: EventsPanelProps) {
   }
 
   return (
-    <div className="rounded-lg border border-border bg-card shadow-card">
-      <div className="p-5 sm:p-6 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="craft-card overflow-hidden">
+      <div className="p-5 sm:p-6 border-b border-dashed border-border-strong/70 bg-surface-subtle khadi-ruled flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
+          <p className="type-hand text-cta-text text-base mb-0.5">Public Schedule Ledger</p>
           <h2 className="font-serif text-xl font-semibold text-card-foreground">
             Events Management
           </h2>
@@ -164,151 +165,92 @@ export function EventsPanel({ events, onChange }: EventsPanelProps) {
         <Button
           type="button"
           onClick={openCreateDialog}
-          className="w-full sm:w-auto min-h-[42px] bg-primary text-primary-foreground hover:bg-primary/90 whitespace-nowrap"
+          className="min-h-[44px] craft-button bg-primary text-primary-foreground hover:bg-primary-hover whitespace-nowrap"
         >
           <Plus className="h-4 w-4 mr-2" aria-hidden="true" />
           Add New Event
         </Button>
       </div>
 
-      <div className="p-4 sm:p-6">
+      <div className="p-5 sm:p-6">
         {events.length === 0 ? (
-          <div className="py-12 text-center">
-            <p className="font-serif text-lg font-medium text-foreground mb-1">No events scheduled</p>
-            <p className="text-sm text-muted-foreground mb-5">
+          <div className="craft-note py-10 px-6 text-center max-w-md mx-auto">
+            <p className="font-serif text-lg font-medium mb-1">No events scheduled</p>
+            <p className="text-sm opacity-90 mb-5">
               Create your first workshop or clinic to display on the public events page.
             </p>
-            <Button type="button" variant="outline" onClick={openCreateDialog} className="min-h-[42px]">
+            <Button type="button" variant="outline" onClick={openCreateDialog} className="min-h-[44px] craft-button-outline bg-card text-foreground">
               Create First Event
             </Button>
           </div>
         ) : (
-          <>
-            {/* Mobile Card Layout */}
-            <div className="md:hidden space-y-3">
-              {events.map((event) => (
-                <article
-                  key={event.id}
-                  className="rounded-lg border border-border bg-background p-4 space-y-3"
-                >
-                  <div className="space-y-1.5">
-                    <h3 className="font-serif text-base font-semibold text-foreground">{event.title}</h3>
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-                      <span className="inline-flex items-center gap-1.5 text-foreground font-medium">
-                        <Calendar className="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse min-w-[640px]">
+              <thead>
+                <tr className="border-b border-dashed border-border-strong/70 bg-surface-subtle text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+                  <th className="py-3 px-4">Event</th>
+                  <th className="py-3 px-4">Date &amp; Time</th>
+                  <th className="py-3 px-4">Location</th>
+                  <th className="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-dashed divide-border-strong/50 text-sm">
+                {events.map((event) => (
+                  <tr key={event.id} className="hover:bg-surface-subtle/60 transition-colors">
+                    <td className="py-4 px-4 align-top max-w-xs">
+                      <p className="font-serif font-semibold text-foreground">{event.title}</p>
+                      <p className="text-xs text-muted-foreground line-clamp-2 mt-1">{event.description}</p>
+                    </td>
+                    <td className="py-4 px-4 align-top whitespace-nowrap text-muted-foreground tabular-figures">
+                      <p className="inline-flex items-center gap-1.5 text-foreground font-medium">
+                        <Calendar className="h-3.5 w-3.5 text-secondary-brand" aria-hidden="true" />
                         {event.date}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <Clock className="h-3.5 w-3.5 text-muted-foreground shrink-0" aria-hidden="true" />
+                      </p>
+                      <p className="flex items-center gap-1.5 text-xs mt-1">
+                        <Clock className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
                         {event.time}
-                      </span>
-                    </div>
-                    <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
-                      <MapPin className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
-                      <span>{event.location}</span>
-                    </p>
-                    <p className="text-xs text-muted-foreground line-clamp-2 pt-1 leading-relaxed">
-                      {event.description}
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-2 pt-3 border-t border-border">
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => openEditDialog(event)}
-                      className="h-9 px-3"
-                    >
-                      <Pencil className="h-3.5 w-3.5 mr-1.5" aria-hidden="true" />
-                      Edit
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="destructive"
-                      size="sm"
-                      onClick={() => setDeleteTarget(event)}
-                      className="h-9 px-3"
-                    >
-                      <Trash2 className="h-3.5 w-3.5 mr-1.5" aria-hidden="true" />
-                      Delete
-                    </Button>
-                  </div>
-                </article>
-              ))}
-            </div>
-
-            {/* Desktop Table Layout */}
-            <div className="hidden md:block overflow-x-auto rounded-lg border border-border">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="border-b border-border bg-surface-subtle text-xs font-medium text-muted-foreground">
-                    <th className="py-3 px-4 w-[36%]">Event</th>
-                    <th className="py-3 px-4 w-[22%]">Date &amp; Time</th>
-                    <th className="py-3 px-4 w-[24%]">Location</th>
-                    <th className="py-3 px-4 w-[18%] text-right">Actions</th>
+                      </p>
+                    </td>
+                    <td className="py-4 px-4 align-top text-muted-foreground max-w-[200px]">
+                      <p className="inline-flex items-start gap-1.5">
+                        <MapPin className="h-3.5 w-3.5 text-secondary-brand shrink-0 mt-0.5" aria-hidden="true" />
+                        <span>{event.location}</span>
+                      </p>
+                    </td>
+                    <td className="py-4 px-4 align-top text-right whitespace-nowrap">
+                      <div className="inline-flex items-center gap-2">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => openEditDialog(event)}
+                          className="min-h-[44px] min-w-[44px] px-3 craft-button-outline bg-background"
+                        >
+                          <Pencil className="h-3.5 w-3.5 mr-1.5" aria-hidden="true" />
+                          Edit
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="destructive"
+                          size="sm"
+                          onClick={() => setDeleteTarget(event)}
+                          className="min-h-[44px] min-w-[44px] px-3 rounded-organic-sm"
+                        >
+                          <Trash2 className="h-3.5 w-3.5 mr-1.5" aria-hidden="true" />
+                          Delete
+                        </Button>
+                      </div>
+                    </td>
                   </tr>
-                </thead>
-                <tbody className="divide-y divide-border text-sm bg-background">
-                  {events.map((event) => (
-                    <tr key={event.id} className="hover:bg-surface-subtle/60 transition-colors">
-                      <td className="py-4 px-4 align-top">
-                        <p className="font-serif font-semibold text-foreground">{event.title}</p>
-                        <p className="text-xs text-muted-foreground line-clamp-2 mt-1 leading-relaxed">
-                          {event.description}
-                        </p>
-                      </td>
-                      <td className="py-4 px-4 align-top whitespace-nowrap text-muted-foreground">
-                        <p className="inline-flex items-center gap-1.5 text-foreground font-medium">
-                          <Calendar className="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
-                          {event.date}
-                        </p>
-                        <p className="flex items-center gap-1.5 text-xs mt-1">
-                          <Clock className="h-3.5 w-3.5 text-muted-foreground shrink-0" aria-hidden="true" />
-                          {event.time}
-                        </p>
-                      </td>
-                      <td className="py-4 px-4 align-top text-muted-foreground">
-                        <p className="inline-flex items-start gap-1.5 text-xs sm:text-sm">
-                          <MapPin className="h-3.5 w-3.5 text-primary shrink-0 mt-1" aria-hidden="true" />
-                          <span>{event.location}</span>
-                        </p>
-                      </td>
-                      <td className="py-4 px-4 align-top text-right whitespace-nowrap">
-                        <div className="inline-flex items-center gap-2">
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            onClick={() => openEditDialog(event)}
-                            className="h-9 px-3"
-                          >
-                            <Pencil className="h-3.5 w-3.5 mr-1.5" aria-hidden="true" />
-                            Edit
-                          </Button>
-                          <Button
-                            type="button"
-                            variant="destructive"
-                            size="sm"
-                            onClick={() => setDeleteTarget(event)}
-                            className="h-9 px-3"
-                          >
-                            <Trash2 className="h-3.5 w-3.5 mr-1.5" aria-hidden="true" />
-                            Delete
-                          </Button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="w-[calc(100vw-2rem)] sm:max-w-[580px] rounded-lg max-h-[90vh] overflow-y-auto bg-card border-border">
+        <DialogContent className="sm:max-w-[580px] max-h-[90vh] overflow-y-auto bg-card border-2 border-border-strong rounded-organic-lg shadow-elevated">
           <DialogHeader>
             <DialogTitle className="font-serif text-xl">
               {editingEvent ? "Edit Event" : "Add New Event"}
@@ -326,7 +268,7 @@ export function EventsPanel({ events, onChange }: EventsPanelProps) {
                 value={form.title}
                 onChange={(e) => setForm((prev) => ({ ...prev, title: e.target.value }))}
                 placeholder="Legal Rights Awareness Clinic"
-                className="min-h-[42px]"
+                className="min-h-[44px] bg-background border-border-strong rounded-organic-sm"
                 required
               />
             </div>
@@ -339,7 +281,7 @@ export function EventsPanel({ events, onChange }: EventsPanelProps) {
                   value={form.date}
                   onChange={(e) => setForm((prev) => ({ ...prev, date: e.target.value }))}
                   placeholder="July 15, 2025"
-                  className="min-h-[42px]"
+                  className="min-h-[44px] bg-background border-border-strong rounded-organic-sm"
                   required
                 />
               </div>
@@ -350,7 +292,7 @@ export function EventsPanel({ events, onChange }: EventsPanelProps) {
                   value={form.time}
                   onChange={(e) => setForm((prev) => ({ ...prev, time: e.target.value }))}
                   placeholder="10:00 AM to 1:00 PM"
-                  className="min-h-[42px]"
+                  className="min-h-[44px] bg-background border-border-strong rounded-organic-sm"
                 />
               </div>
             </div>
@@ -363,7 +305,7 @@ export function EventsPanel({ events, onChange }: EventsPanelProps) {
                   value={form.location}
                   onChange={(e) => setForm((prev) => ({ ...prev, location: e.target.value }))}
                   placeholder="Tirupati Community Hall"
-                  className="min-h-[42px]"
+                  className="min-h-[44px] bg-background border-border-strong rounded-organic-sm"
                   required
                 />
               </div>
@@ -374,7 +316,7 @@ export function EventsPanel({ events, onChange }: EventsPanelProps) {
                   value={form.image}
                   onChange={(e) => setForm((prev) => ({ ...prev, image: e.target.value }))}
                   placeholder="/images/gallery-1.jpg"
-                  className="min-h-[42px]"
+                  className="min-h-[44px] bg-background border-border-strong rounded-organic-sm"
                 />
               </div>
             </div>
@@ -385,6 +327,7 @@ export function EventsPanel({ events, onChange }: EventsPanelProps) {
                 id="event-description"
                 value={form.description}
                 onChange={(e) => setForm((prev) => ({ ...prev, description: e.target.value }))}
+                className="bg-background border-border-strong rounded-organic-sm"
                 rows={3}
                 required
               />
@@ -396,18 +339,19 @@ export function EventsPanel({ events, onChange }: EventsPanelProps) {
                 id="event-details"
                 value={form.details}
                 onChange={(e) => setForm((prev) => ({ ...prev, details: e.target.value }))}
+                className="bg-background border-border-strong rounded-organic-sm"
                 rows={3}
               />
             </div>
 
-            <DialogFooter className="flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-2">
-              <Button type="button" variant="outline" onClick={() => setDialogOpen(false)} className="min-h-[42px]">
+            <DialogFooter className="gap-2 pt-2">
+              <Button type="button" variant="outline" onClick={() => setDialogOpen(false)} className="min-h-[44px] craft-button-outline bg-background">
                 Cancel
               </Button>
               <Button
                 type="submit"
                 disabled={isSaving}
-                className="min-h-[42px] bg-primary text-primary-foreground hover:bg-primary/90"
+                className="min-h-[44px] craft-button bg-primary text-primary-foreground hover:bg-primary-hover"
               >
                 {isSaving ? "Saving..." : editingEvent ? "Save Changes" : "Create Event"}
               </Button>
@@ -417,7 +361,7 @@ export function EventsPanel({ events, onChange }: EventsPanelProps) {
       </Dialog>
 
       <AlertDialog open={!!deleteTarget} onOpenChange={(open) => !open && setDeleteTarget(null)}>
-        <AlertDialogContent className="w-[calc(100vw-2rem)] rounded-lg bg-card border-border">
+        <AlertDialogContent className="bg-card border-2 border-border-strong rounded-organic-lg shadow-elevated">
           <AlertDialogHeader>
             <AlertDialogTitle className="font-serif">Delete Event?</AlertDialogTitle>
             <AlertDialogDescription>
@@ -425,10 +369,10 @@ export function EventsPanel({ events, onChange }: EventsPanelProps) {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel className="min-h-[42px]">Cancel</AlertDialogCancel>
+            <AlertDialogCancel className="min-h-[44px] craft-button-outline bg-background">Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={confirmDelete}
-              className="min-h-[42px] bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              className="min-h-[44px] rounded-organic-sm bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
               Delete
             </AlertDialogAction>

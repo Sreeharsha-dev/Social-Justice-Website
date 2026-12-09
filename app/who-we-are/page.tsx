@@ -1,3 +1,5 @@
+"use client"
+
 import Image from "next/image"
 import { Reveal } from "@/components/motion-reveal"
 import { HandUnderline, CraftTape, CraftStamp } from "@/components/handmade-marks"
@@ -101,8 +103,8 @@ const leadershipTeam = [
 
 export default function WhoWeArePage() {
   return (
-    <main className="pt-16 md:pt-[78px]">
-      <header className="py-14 md:py-20 bg-surface-subtle border-b border-border">
+    <main className="min-h-screen pt-16 md:pt-[78px]">
+      <header className="py-14 md:py-20 bg-surface-subtle khadi-ruled border-b border-border">
         <div className="container mx-auto">
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-3 mb-4">
@@ -196,7 +198,7 @@ export default function WhoWeArePage() {
       </section>
 
       {/* Mission & Vision */}
-      <section className="py-16 md:py-24 bg-surface-subtle border-b border-border">
+      <section className="py-16 md:py-24 bg-surface-subtle khadi-ruled border-b border-border">
         <div className="container mx-auto">
           <Reveal durationMs={410} className="max-w-2xl mb-10">
             <p className="type-overline text-cta-text mb-2">

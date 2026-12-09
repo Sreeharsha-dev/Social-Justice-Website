@@ -101,7 +101,7 @@ function ThankYouReceipt() {
 
 export default function ThankYouPage() {
   return (
-    <main className="pt-16 md:pt-[78px] bg-surface-subtle">
+    <main className="min-h-screen pt-16 md:pt-[78px] bg-surface-subtle khadi-ruled">
       <section className="py-16 md:py-24">
         <div className="container mx-auto">
           <Suspense

@@ -8,7 +8,7 @@ import ContactCta from "@/components/contact-cta"
 
 export default function Home() {
   return (
-    <main>
+    <main className="min-h-screen">
       <Hero />
       <About />
       <Statistics />

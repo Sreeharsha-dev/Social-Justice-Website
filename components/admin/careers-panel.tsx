@@ -186,9 +186,10 @@ export function CareersPanel({ careers, onChange }: CareersPanelProps) {
   }
 
   return (
-    <div className="rounded-lg border border-border bg-card shadow-card">
-      <div className="p-5 sm:p-6 border-b border-border flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div className="craft-card overflow-hidden">
+      <div className="p-5 sm:p-6 border-b border-dashed border-border-strong/70 bg-surface-subtle khadi-ruled flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
+          <p className="type-hand text-cta-text text-base mb-0.5">Opportunity Registry</p>
           <h2 className="font-serif text-xl font-semibold text-card-foreground">
             Careers Management
           </h2>
@@ -196,35 +197,35 @@ export function CareersPanel({ careers, onChange }: CareersPanelProps) {
             Manage open employment postings and volunteer roles.
           </p>
         </div>
-        <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:flex lg:items-center gap-2 w-full lg:w-auto">
+        <div className="flex flex-wrap items-center gap-2">
           <Button
             type="button"
             variant="outline"
             onClick={() => openCreateDialog("volunteer")}
-            className="min-h-[42px] border-border-strong whitespace-nowrap"
+            className="min-h-[44px] craft-button-outline bg-card whitespace-nowrap"
           >
-            <Users className="h-4 w-4 mr-2 shrink-0" aria-hidden="true" />
+            <Users className="h-4 w-4 mr-2" aria-hidden="true" />
             Add Volunteer Role
           </Button>
           <Button
             type="button"
             onClick={() => openCreateDialog("job")}
-            className="min-h-[42px] bg-primary text-primary-foreground hover:bg-primary/90 whitespace-nowrap"
+            className="min-h-[44px] craft-button bg-primary text-primary-foreground hover:bg-primary-hover whitespace-nowrap"
           >
-            <Plus className="h-4 w-4 mr-2 shrink-0" aria-hidden="true" />
+            <Plus className="h-4 w-4 mr-2" aria-hidden="true" />
             Add Job Posting
           </Button>
         </div>
       </div>
 
-      <div className="p-4 sm:p-6">
+      <div className="p-5 sm:p-6">
         {careers.length === 0 ? (
-          <div className="py-12 text-center">
-            <p className="font-serif text-lg font-medium text-foreground mb-1">No career listings yet</p>
-            <p className="text-sm text-muted-foreground mb-5">
+          <div className="craft-note py-10 px-6 text-center max-w-md mx-auto">
+            <p className="font-serif text-lg font-medium mb-1">No career listings yet</p>
+            <p className="text-sm opacity-90 mb-5">
               Post an employment or volunteer opportunity to begin receiving applications.
             </p>
-            <Button type="button" variant="outline" onClick={() => openCreateDialog("job")} className="min-h-[42px]">
+            <Button type="button" variant="outline" onClick={() => openCreateDialog("job")} className="min-h-[44px] craft-button-outline bg-card text-foreground">
               Add First Opportunity
             </Button>
           </div>
@@ -233,38 +234,33 @@ export function CareersPanel({ careers, onChange }: CareersPanelProps) {
             {careers.map((career) => (
               <article
                 key={career.id}
-                className="rounded-lg border border-border bg-background p-4 sm:p-5 flex flex-col md:flex-row md:items-start justify-between gap-4"
+                className="craft-card bg-background p-5 flex flex-col md:flex-row md:items-start justify-between gap-4"
               >
                 <div className="space-y-2 flex-1 min-w-0">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                    <span
-                      className={`px-2 py-0.5 rounded-sm font-semibold ${
-                        career.type === "job"
-                          ? "bg-highlight text-highlight-foreground"
-                          : "bg-surface-subtle text-primary border border-border"
-                      }`}
-                    >
+                  <div className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground tabular-figures">
+                    <span className="font-semibold text-cta-text">
                       {career.type === "job" ? "Employment" : "Volunteer"}
                     </span>
+                    <span aria-hidden="true">·</span>
                     <span>{career.department}</span>
                     <span aria-hidden="true">·</span>
                     <span>Posted {career.postedDate}</span>
                   </div>
                   <h3 className="font-serif text-lg font-semibold text-foreground">{career.title}</h3>
                   <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                    <MapPin className="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
+                    <MapPin className="h-3.5 w-3.5 text-secondary-brand shrink-0" aria-hidden="true" />
                     <span>{career.location}</span>
                   </p>
                   <p className="text-sm text-muted-foreground leading-relaxed">{career.description}</p>
                 </div>
 
-                <div className="grid grid-cols-2 md:flex md:items-center gap-2 shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-border">
+                <div className="flex items-center gap-2 shrink-0">
                   <Button
                     type="button"
                     variant="outline"
                     size="sm"
                     onClick={() => openEditDialog(career)}
-                    className="h-9 px-3.5"
+                    className="min-h-[44px] px-3.5 craft-button-outline bg-card"
                   >
                     <Pencil className="h-3.5 w-3.5 mr-1.5" aria-hidden="true" />
                     Edit
@@ -274,7 +270,7 @@ export function CareersPanel({ careers, onChange }: CareersPanelProps) {
                     variant="destructive"
                     size="sm"
                     onClick={() => setDeleteTarget(career)}
-                    className="h-9 px-3.5"
+                    className="min-h-[44px] px-3.5 rounded-organic-sm"
                   >
                     <Trash2 className="h-3.5 w-3.5 mr-1.5" aria-hidden="true" />
                     Delete
@@ -287,7 +283,7 @@ export function CareersPanel({ careers, onChange }: CareersPanelProps) {
       </div>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="w-[calc(100vw-2rem)] sm:max-w-[580px] rounded-lg max-h-[90vh] overflow-y-auto bg-card border-border">
+        <DialogContent className="sm:max-w-[580px] max-h-[90vh] overflow-y-auto bg-card border-2 border-border-strong rounded-organic-lg shadow-elevated">
           <DialogHeader>
             <DialogTitle className="font-serif text-xl">
               {editingCareer ? "Edit Opportunity" : "Add Opportunity"}
@@ -306,7 +302,7 @@ export function CareersPanel({ careers, onChange }: CareersPanelProps) {
                   value={form.title}
                   onChange={(e) => setForm((prev) => ({ ...prev, title: e.target.value }))}
                   placeholder="Legal Associate"
-                  className="min-h-[42px]"
+                  className="min-h-[44px] bg-background border-border-strong rounded-organic-sm"
                   required
                 />
               </div>
@@ -317,7 +313,7 @@ export function CareersPanel({ careers, onChange }: CareersPanelProps) {
                   value={form.type}
                   onValueChange={(value) => setForm((prev) => ({ ...prev, type: value as "job" | "volunteer" }))}
                 >
-                  <SelectTrigger id="career-type" className="min-h-[42px]">
+                  <SelectTrigger id="career-type" className="min-h-[44px] bg-background border-border-strong rounded-organic-sm">
                     <div className="flex items-center gap-2">
                       <Briefcase className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
                       <SelectValue />
@@ -339,7 +335,7 @@ export function CareersPanel({ careers, onChange }: CareersPanelProps) {
                   value={form.department}
                   onChange={(e) => setForm((prev) => ({ ...prev, department: e.target.value }))}
                   placeholder="Legal"
-                  className="min-h-[42px]"
+                  className="min-h-[44px] bg-background border-border-strong rounded-organic-sm"
                 />
               </div>
 
@@ -350,7 +346,7 @@ export function CareersPanel({ careers, onChange }: CareersPanelProps) {
                   value={form.location}
                   onChange={(e) => setForm((prev) => ({ ...prev, location: e.target.value }))}
                   placeholder="Tirupati, Andhra Pradesh"
-                  className="min-h-[42px]"
+                  className="min-h-[44px] bg-background border-border-strong rounded-organic-sm"
                 />
               </div>
             </div>
@@ -361,6 +357,7 @@ export function CareersPanel({ careers, onChange }: CareersPanelProps) {
                 id="career-description"
                 value={form.description}
                 onChange={(e) => setForm((prev) => ({ ...prev, description: e.target.value }))}
+                className="bg-background border-border-strong rounded-organic-sm"
                 rows={3}
                 required
               />
@@ -373,6 +370,7 @@ export function CareersPanel({ careers, onChange }: CareersPanelProps) {
                 value={form.responsibilitiesText}
                 onChange={(e) => setForm((prev) => ({ ...prev, responsibilitiesText: e.target.value }))}
                 placeholder="Provide legal guidance to residents&#10;Coordinate awareness workshops"
+                className="bg-background border-border-strong rounded-organic-sm"
                 rows={4}
                 required
               />
@@ -385,19 +383,20 @@ export function CareersPanel({ careers, onChange }: CareersPanelProps) {
                 value={form.requirementsText}
                 onChange={(e) => setForm((prev) => ({ ...prev, requirementsText: e.target.value }))}
                 placeholder="Strong communication skills&#10;Commitment to social justice"
+                className="bg-background border-border-strong rounded-organic-sm"
                 rows={4}
                 required
               />
             </div>
 
-            <DialogFooter className="flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-2">
-              <Button type="button" variant="outline" onClick={() => setDialogOpen(false)} className="min-h-[42px]">
+            <DialogFooter className="gap-2 pt-2">
+              <Button type="button" variant="outline" onClick={() => setDialogOpen(false)} className="min-h-[44px] craft-button-outline bg-background">
                 Cancel
               </Button>
               <Button
                 type="submit"
                 disabled={isSaving}
-                className="min-h-[42px] bg-primary text-primary-foreground hover:bg-primary/90"
+                className="min-h-[44px] craft-button bg-primary text-primary-foreground hover:bg-primary-hover"
               >
                 {isSaving ? "Saving..." : editingCareer ? "Save Changes" : "Publish Opportunity"}
               </Button>
@@ -407,7 +406,7 @@ export function CareersPanel({ careers, onChange }: CareersPanelProps) {
       </Dialog>
 
       <AlertDialog open={!!deleteTarget} onOpenChange={(open) => !open && setDeleteTarget(null)}>
-        <AlertDialogContent className="w-[calc(100vw-2rem)] rounded-lg bg-card border-border">
+        <AlertDialogContent className="bg-card border-2 border-border-strong rounded-organic-lg shadow-elevated">
           <AlertDialogHeader>
             <AlertDialogTitle className="font-serif">Delete Opportunity?</AlertDialogTitle>
             <AlertDialogDescription>
@@ -415,10 +414,10 @@ export function CareersPanel({ careers, onChange }: CareersPanelProps) {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel className="min-h-[42px]">Cancel</AlertDialogCancel>
+            <AlertDialogCancel className="min-h-[44px] craft-button-outline bg-background">Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={confirmDelete}
-              className="min-h-[42px] bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              className="min-h-[44px] rounded-organic-sm bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
               Delete
             </AlertDialogAction>

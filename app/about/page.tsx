@@ -9,8 +9,8 @@ import { HandUnderline, CraftStamp } from "@/components/handmade-marks"
 
 export default function AboutPage() {
   return (
-    <main className="pt-16 md:pt-[78px]">
-      <header className="py-14 md:py-20 bg-surface-subtle border-b border-border">
+    <main className="min-h-screen pt-16 md:pt-[78px]">
+      <header className="py-14 md:py-20 bg-surface-subtle khadi-ruled border-b border-border">
         <div className="container mx-auto">
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-3 mb-4">

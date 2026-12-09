@@ -97,7 +97,7 @@ export default function AdminPage() {
   }
 
   return (
-    <main className="pt-28 pb-14 bg-surface-subtle flex items-center justify-center px-4">
+    <main className="min-h-screen pt-24 pb-16 bg-surface-subtle khadi-ruled flex items-center justify-center px-4">
       <div className="w-full max-w-md space-y-6">
         <div className="text-center space-y-2.5">
           <div className="inline-flex h-12 w-12 items-center justify-center rounded-organic-sm bg-highlight border border-dashed border-highlight-stroke/60 text-highlight-foreground shadow-card mb-1">
@@ -141,7 +141,7 @@ export default function AdminPage() {
                     autoComplete="email"
                     value={credentials.email}
                     onChange={handleChange}
-                    placeholder="Enter your email address"
+                    placeholder="admin@example.com"
                     className="min-h-[44px] pl-10 bg-background border-border-strong rounded-organic-sm"
                     required
                   />
@@ -185,6 +185,13 @@ export default function AdminPage() {
                 {isLoggingIn ? "Signing in..." : "Sign In"}
               </Button>
             </form>
+
+            <div className="mt-6 pt-5 border-t border-dashed border-border-strong/60 text-center">
+              <p className="text-xs text-muted-foreground">
+                Demo credentials: <span className="font-mono text-foreground">admin@example.com</span> /{" "}
+                <span className="font-mono text-foreground">password</span>
+              </p>
+            </div>
           </div>
         </div>
 

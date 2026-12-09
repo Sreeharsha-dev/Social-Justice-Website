@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
@@ -35,16 +35,11 @@ const serviceLinks = [
 export default function Navbar() {
   const pathname = usePathname()
   const [isScrolled, setIsScrolled] = useState(false)
-  const isScrolledRef = useRef(false)
   const [isOpen, setIsOpen] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
-      const next = window.scrollY > 24
-      if (next !== isScrolledRef.current) {
-        isScrolledRef.current = next
-        setIsScrolled(next)
-      }
+      setIsScrolled(window.scrollY > 24)
     }
 
     handleScroll()
@@ -58,7 +53,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 border-b surface-navbar transition-[box-shadow,background-color] duration-base ease-standard ${
+      className={`navbar-enter fixed top-0 left-0 right-0 z-50 border-b surface-navbar backdrop-blur-md transition-[box-shadow,background-color] duration-base ease-standard ${
         isScrolled ? "shadow-card" : ""
       }`}
     >
@@ -71,22 +66,22 @@ export default function Navbar() {
           {/* Zone 1: Brand Emblem & Wordmark */}
           <Link
             href="/"
-            className="group flex items-center gap-2.5 min-h-[44px] min-w-0 shrink-0 rounded-md"
+            className="group flex items-center gap-3 min-h-[44px] min-w-0 shrink-0 rounded-organic-sm"
           >
             <div
-              className={`relative shrink-0 overflow-hidden rounded-organic-sm border border-border-strong bg-card shadow-sm transition-transform duration-fast ease-standard group-hover:-rotate-2 ${
-                isScrolled ? "h-8 w-8" : "h-9 w-9"
+              className={`relative shrink-0 overflow-hidden rounded-full border-2 border-secondary-brand/80 bg-hero-surface shadow-sm transition-transform duration-fast ease-standard group-hover:-rotate-3 ${
+                isScrolled ? "h-9 w-9" : "h-10 w-10"
               }`}
             >
               <Image
                 src="/images/Logo.jpg"
                 alt="Social Justice and Legal Rights Forum emblem"
                 fill
-                sizes="36px"
-                className="object-cover"
+                sizes="40px"
+                className="object-cover scale-[1.68]"
               />
             </div>
-            <span className="font-serif text-base sm:text-lg font-semibold tracking-tight text-foreground whitespace-nowrap truncate max-w-[165px] sm:max-w-[260px] xl:max-w-none">
+            <span className="font-serif text-base sm:text-lg font-bold tracking-tight text-foreground whitespace-nowrap truncate max-w-[165px] sm:max-w-[260px] xl:max-w-none">
               Social Justice Forum
             </span>
           </Link>
@@ -114,13 +109,14 @@ export default function Navbar() {
                       fill="none"
                       aria-hidden="true"
                       preserveAspectRatio="none"
-                      className="pointer-events-none absolute bottom-2 left-0 w-full h-2 overflow-visible"
+                      className="pointer-events-none absolute bottom-1.5 left-0 w-full h-2 overflow-visible"
                     >
                       <path
                         d="M2 5.5C22 2.2 54 1.8 78 5"
                         stroke="hsl(var(--cta))"
-                        strokeWidth="2.4"
+                        strokeWidth="2.5"
                         strokeLinecap="round"
+                        className="nav-underline-animate"
                       />
                     </svg>
                   )}
@@ -129,7 +125,7 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Zone 3: Theme Toggle + Crafted Sienna Donate CTA + Mobile Drawer */}
+          {/* Zone 3: Theme Toggle + Wax-Seal Donate CTA + Mobile Drawer */}
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <ThemeToggle />
 
@@ -154,11 +150,11 @@ export default function Navbar() {
               </SheetTrigger>
               <SheetContent
                 side="right"
-                className="w-[min(88vw,340px)] bg-background border-l border-border-strong p-6 flex flex-col justify-between overflow-y-auto"
+                className="w-[min(88vw,340px)] bg-background border-l-2 border-border-strong p-6 flex flex-col justify-between overflow-y-auto"
               >
                 <div>
-                  <SheetHeader className="text-left pb-5 border-b border-border">
-                    <SheetTitle className="font-serif text-lg font-semibold text-foreground">
+                  <SheetHeader className="text-left pb-5 border-b border-dashed border-border-strong/70">
+                    <SheetTitle className="font-serif text-lg font-bold text-foreground">
                       Social Justice &amp; Legal Rights Forum
                     </SheetTitle>
                     <SheetDescription className="text-xs text-muted-foreground">
@@ -178,23 +174,22 @@ export default function Navbar() {
                           onClick={() => setIsOpen(false)}
                           className={`flex min-h-[44px] items-center justify-between rounded-organic-sm px-3.5 text-base font-medium transition-colors duration-fast ${
                             isActive
-                              ? "bg-highlight text-highlight-foreground font-semibold border border-dashed border-cta/50"
+                              ? "bg-highlight text-highlight-foreground font-semibold border border-dashed border-highlight-stroke/70"
                               : "text-foreground hover:bg-secondary/75"
                           }`}
                         >
                           <span>{item.label}</span>
                           {isActive && (
-                            <span
-                              className="h-2 w-2 rounded-full bg-cta shrink-0"
-                              aria-hidden="true"
-                            />
+                            <span className="type-hand text-sm text-cta-text" aria-hidden="true">
+                              Here
+                            </span>
                           )}
                         </Link>
                       )
                     })}
                   </nav>
 
-                  <div className="mt-6 pt-5 border-t border-border">
+                  <div className="mt-6 pt-5 border-t border-dashed border-border-strong/70">
                     <p className="px-3 mb-2 type-overline text-muted-foreground">
                       Programs &amp; Information
                     </p>
@@ -220,7 +215,7 @@ export default function Navbar() {
                   </div>
                 </div>
 
-                <div className="pt-6 border-t border-border flex flex-col gap-2.5">
+                <div className="pt-6 border-t border-dashed border-border-strong/70 flex flex-col gap-2.5">
                   <Button
                     asChild
                     className="w-full min-h-[44px] craft-button bg-cta text-cta-foreground hover:bg-cta-hover active:bg-cta-active font-semibold"

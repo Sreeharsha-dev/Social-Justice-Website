@@ -9,6 +9,8 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { useToast } from "@/hooks/use-toast"
+import { Reveal } from "@/components/motion-reveal"
+import { HandUnderline, CraftTape } from "@/components/handmade-marks"
 
 export default function Contact() {
   const searchParams = useSearchParams()
@@ -77,49 +79,52 @@ export default function Contact() {
   return (
     <section id="contact" className="py-16 md:py-24 bg-background">
       <div className="container mx-auto">
-        <div className="max-w-3xl mb-12">
-          <p className="text-xs font-medium tracking-wider text-primary mb-3">
+        <Reveal durationMs={410} className="max-w-3xl mb-12">
+          <p className="type-overline text-cta-text mb-3">
             Reach Our Team
           </p>
-          <h2 className="font-serif text-3xl md:text-4xl font-semibold text-foreground mb-3">
-            Contact Us
+          <h2 className="type-h2 text-foreground mb-4">
+            <span className="relative inline-block">
+              <span>Contact Us</span>
+              <HandUnderline durationMs={640} className="absolute -bottom-1.5 left-0 w-full" />
+            </span>
           </h2>
-          <p className="text-base leading-relaxed text-muted-foreground">
+          <p className="type-lead text-muted-foreground prose-measure">
             Have questions or want to get involved? Reach out using the form below or contact us directly.
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-          <div className="lg:col-span-5 rounded-lg border border-border bg-surface-subtle p-6 sm:p-8 space-y-6">
-            <h3 className="font-serif text-2xl font-semibold text-foreground">Get in Touch</h3>
+          <Reveal durationMs={420} className="lg:col-span-5 craft-card p-6 sm:p-8 space-y-6">
+            <h3 className="type-h3 text-foreground">Get in Touch</h3>
             <div className="space-y-4 text-sm text-muted-foreground">
               <div className="flex items-start gap-3">
-                <Mail className="h-5 w-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <Mail className="h-5 w-5 text-secondary-brand shrink-0 mt-0.5" aria-hidden="true" />
                 <span className="break-all">contact@socialjusticeandlegalrightsforum.com</span>
               </div>
               <div className="flex items-start gap-3">
-                <Phone className="h-5 w-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <Phone className="h-5 w-5 text-secondary-brand shrink-0 mt-0.5" aria-hidden="true" />
                 <span className="tabular-figures">(+91) 87119 66999</span>
               </div>
               <div className="flex items-start gap-3">
-                <MapPin className="h-5 w-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <MapPin className="h-5 w-5 text-secondary-brand shrink-0 mt-0.5" aria-hidden="true" />
                 <span>Tirupati, Andhra Pradesh, India</span>
               </div>
             </div>
 
-            <div className="pt-5 border-t border-border">
+            <div className="pt-5 border-t border-dashed border-border-strong/60">
               <div className="flex items-center gap-2 mb-3">
-                <Clock className="h-4 w-4 text-primary" aria-hidden="true" />
-                <h4 className="font-serif text-lg font-semibold text-foreground">Office Hours</h4>
+                <Clock className="h-4 w-4 text-secondary-brand" aria-hidden="true" />
+                <h4 className="type-h4 text-foreground">Office Hours</h4>
               </div>
               <dl className="space-y-1.5 text-sm">
                 <div className="flex justify-between gap-4">
                   <dt className="text-muted-foreground">Monday to Friday</dt>
-                  <dd className="font-medium text-foreground">9:00 AM to 5:00 PM</dd>
+                  <dd className="font-medium text-foreground tabular-figures">9:00 AM to 5:00 PM</dd>
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt className="text-muted-foreground">Saturday</dt>
-                  <dd className="font-medium text-foreground">10:00 AM to 2:00 PM</dd>
+                  <dd className="font-medium text-foreground tabular-figures">10:00 AM to 2:00 PM</dd>
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt className="text-muted-foreground">Sunday</dt>
@@ -127,83 +132,87 @@ export default function Contact() {
                 </div>
               </dl>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-7 rounded-lg border border-border bg-card p-6 sm:p-8 shadow-card">
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <Reveal delayMs={80} durationMs={445} className="lg:col-span-7 relative pt-2">
+            <CraftTape position="top-right" />
+            <div className="craft-card-featured p-6 sm:p-8">
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="space-y-2">
+                    <Label htmlFor="contact-name">Name</Label>
+                    <Input
+                      id="contact-name"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      placeholder="Your name"
+                      className="min-h-[44px] bg-background border-border-strong rounded-organic-sm"
+                      required
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="contact-email">Email</Label>
+                    <Input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="Your email"
+                      className="min-h-[44px] bg-background border-border-strong rounded-organic-sm"
+                      required
+                    />
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="space-y-2">
+                    <Label htmlFor="contact-phone">Phone</Label>
+                    <Input
+                      id="contact-phone"
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      placeholder="Your phone number"
+                      className="min-h-[44px] bg-background border-border-strong rounded-organic-sm"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="contact-subject">Subject</Label>
+                    <Input
+                      id="contact-subject"
+                      name="subject"
+                      value={formData.subject}
+                      onChange={handleChange}
+                      placeholder="Subject"
+                      className="min-h-[44px] bg-background border-border-strong rounded-organic-sm"
+                      required
+                    />
+                  </div>
+                </div>
                 <div className="space-y-2">
-                  <Label htmlFor="contact-name">Name</Label>
-                  <Input
-                    id="contact-name"
-                    name="name"
-                    value={formData.name}
+                  <Label htmlFor="contact-message">Message</Label>
+                  <Textarea
+                    id="contact-message"
+                    name="message"
+                    value={formData.message}
                     onChange={handleChange}
-                    placeholder="Your name"
-                    className="min-h-[44px]"
+                    placeholder="Your message"
+                    rows={6}
+                    className="bg-background border-border-strong rounded-organic-sm"
                     required
                   />
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="contact-email">Email</Label>
-                  <Input
-                    id="contact-email"
-                    name="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="Your email"
-                    className="min-h-[44px]"
-                    required
-                  />
-                </div>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div className="space-y-2">
-                  <Label htmlFor="contact-phone">Phone</Label>
-                  <Input
-                    id="contact-phone"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    placeholder="Your phone number"
-                    className="min-h-[44px]"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="contact-subject">Subject</Label>
-                  <Input
-                    id="contact-subject"
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    placeholder="Subject"
-                    className="min-h-[44px]"
-                    required
-                  />
-                </div>
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="contact-message">Message</Label>
-                <Textarea
-                  id="contact-message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  placeholder="Your message"
-                  rows={6}
-                  required
-                />
-              </div>
-              <Button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full min-h-[48px] bg-primary text-primary-foreground hover:bg-primary/90 font-medium"
-              >
-                {isSubmitting ? "Sending..." : "Send Message"}
-              </Button>
-            </form>
-          </div>
+                <Button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full min-h-[48px] craft-button bg-cta text-cta-foreground hover:bg-cta-hover font-semibold"
+                >
+                  {isSubmitting ? "Sending..." : "Send Message"}
+                </Button>
+              </form>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

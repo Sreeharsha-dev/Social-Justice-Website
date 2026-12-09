@@ -47,8 +47,8 @@ export default function DonatePage() {
   const actualAmount = getActualAmount()
 
   return (
-    <main className="pt-16 md:pt-[78px]">
-      <header className="py-14 md:py-20 bg-surface-subtle border-b border-border">
+    <main className="min-h-screen pt-16 md:pt-[78px]">
+      <header className="py-14 md:py-20 bg-surface-subtle khadi-ruled border-b border-border">
         <div className="container mx-auto">
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-3 mb-4">
@@ -417,7 +417,7 @@ export default function DonatePage() {
                     </Button>
                   ) : (
                     <span className="inline-flex items-center gap-2 text-xs text-muted-foreground">
-                      <ShieldCheck className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+                      <ShieldCheck className="h-4 w-4 text-secondary-brand shrink-0" aria-hidden="true" />
                       Secured via Razorpay India
                     </span>
                   )}
@@ -492,7 +492,7 @@ export default function DonatePage() {
                 </div>
 
                 <div className="pt-4 border-t border-dashed border-border-strong/60 flex items-start gap-3">
-                  <Users className="h-5 w-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                  <Users className="h-5 w-5 text-secondary-brand shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
                     <h3 className="font-serif text-base font-semibold text-foreground">Who We Help</h3>
                     <p className="text-xs sm:text-sm text-muted-foreground mt-1 leading-relaxed">
@@ -503,7 +503,7 @@ export default function DonatePage() {
                 </div>
 
                 <div className="pt-4 border-t border-dashed border-border-strong/60 flex items-start gap-3">
-                  <Building className="h-5 w-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                  <Building className="h-5 w-5 text-secondary-brand shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
                     <h3 className="font-serif text-base font-semibold text-foreground">Registered Non-Profit</h3>
                     <p className="text-xs sm:text-sm text-muted-foreground mt-1 leading-relaxed">

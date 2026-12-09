@@ -173,7 +173,7 @@ function ContactFormSection() {
 
               <div className="pt-6 border-t border-dashed border-border-strong/60">
                 <div className="flex items-center gap-2 mb-4">
-                  <Clock className="h-4 w-4 text-primary" aria-hidden="true" />
+                  <Clock className="h-4 w-4 text-secondary-brand" aria-hidden="true" />
                   <h3 className="type-h4 text-foreground">Office Hours</h3>
                 </div>
                 <dl className="space-y-2 text-sm">
@@ -351,8 +351,8 @@ function ContactFormSection() {
 
 export default function ContactPage() {
   return (
-    <main className="pt-16 md:pt-[78px]">
-      <header className="py-14 md:py-20 bg-surface-subtle border-b border-border">
+    <main className="min-h-screen pt-16 md:pt-[78px]">
+      <header className="py-14 md:py-20 bg-surface-subtle khadi-ruled border-b border-border">
         <div className="container mx-auto">
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-3 mb-4">

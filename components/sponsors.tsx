@@ -30,7 +30,7 @@ export default function Sponsors() {
   }
 
   return (
-    <section aria-labelledby="sponsors-heading" className="py-16 md:py-20 bg-surface-subtle border-b border-border">
+    <section aria-labelledby="sponsors-heading" className="py-16 md:py-20 bg-surface-subtle khadi-ruled border-b border-border">
       <div className="container mx-auto">
         <Reveal durationMs={410} className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8">
           <div className="max-w-2xl">
@@ -94,7 +94,7 @@ export default function Sponsors() {
               className="flex-shrink-0 w-60 snap-start craft-card p-5 flex flex-col justify-between gap-3"
             >
               <div className="flex items-center justify-between">
-                <Building2 className="h-5 w-5 text-primary" aria-hidden="true" />
+                <Building2 className="h-5 w-5 text-secondary-brand" aria-hidden="true" />
                 <span className="type-hand text-muted-foreground text-sm">Partner</span>
               </div>
               <div>

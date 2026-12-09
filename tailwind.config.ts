@@ -64,6 +64,7 @@ const config = {
         highlight: {
           DEFAULT: "hsl(var(--highlight))",
           foreground: "hsl(var(--highlight-foreground))",
+          stroke: "hsl(var(--highlight-stroke))",
         },
         destructive: {
           DEFAULT: "hsl(var(--destructive))",
@@ -108,6 +109,7 @@ const config = {
         hero: {
           surface: "hsl(var(--hero-surface))",
           foreground: "hsl(var(--hero-foreground))",
+          gold: "hsl(var(--hero-gold))",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
@@ -125,6 +127,9 @@ const config = {
         md: "var(--radius-md)",
         sm: "var(--radius-sm)",
         image: "var(--radius-image)",
+        "organic-sm": "var(--radius-sm)",
+        "organic-md": "var(--radius-md)",
+        "organic-lg": "var(--radius-lg)",
       },
       boxShadow: {
         card: "var(--shadow-card)",

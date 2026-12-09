@@ -1,22 +1,21 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Fraunces, Plus_Jakarta_Sans, Caveat } from "next/font/google"
+import { Playfair_Display, DM_Sans, Kalam } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { AppShell } from "@/components/app-shell"
-import Footer from "@/components/footer"
 import { Toaster } from "@/components/ui/toaster"
 
-const fraunces = Fraunces({
+const playfairDisplay = Playfair_Display({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",
   adjustFontFallback: true,
 })
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const dmSans = DM_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
@@ -24,9 +23,9 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   adjustFontFallback: true,
 })
 
-const caveat = Caveat({
+const kalam = Kalam({
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: ["400", "700"],
   variable: "--font-hand",
   display: "swap",
   adjustFontFallback: true,
@@ -53,7 +52,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${fraunces.variable} ${plusJakartaSans.variable} ${caveat.variable}`}
+      className={`${playfairDisplay.variable} ${dmSans.variable} ${kalam.variable}`}
     >
       <body className="font-sans bg-background text-foreground paper-grain">
         <a href="#main-content" className="skip-link">
@@ -65,7 +64,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <AppShell footer={<Footer />}>{children}</AppShell>
+          <AppShell>{children}</AppShell>
           <Toaster />
         </ThemeProvider>
       </body>

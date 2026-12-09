@@ -6,8 +6,8 @@ import { HandUnderline, CraftTape, CraftStamp } from "@/components/handmade-mark
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="pt-16 md:pt-[78px]">
-      <header className="py-14 md:py-20 bg-surface-subtle border-b border-border">
+    <main className="min-h-screen pt-16 md:pt-[78px]">
+      <header className="py-14 md:py-20 bg-surface-subtle khadi-ruled border-b border-border">
         <div className="container mx-auto">
           <div className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-3 mb-4">

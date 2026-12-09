@@ -29,16 +29,11 @@ function resolveEventImage(src?: string) {
 
 export default function HomeEvents() {
   const [selectedEvent, setSelectedEvent] = useState<(typeof eventsData)[0] | null>(null)
-  const isSingleEvent = displayedEvents.length === 1
-  const gridColsClass =
-    displayedEvents.length === 2
-      ? "grid grid-cols-1 md:grid-cols-2 gap-6"
-      : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
 
   return (
-    <section aria-labelledby="upcoming-events-heading" className="py-12 md:py-16 bg-background border-b border-border">
+    <section aria-labelledby="upcoming-events-heading" className="py-16 md:py-24 bg-background border-b border-border">
       <div className="container mx-auto">
-        <Reveal durationMs={415} className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 md:mb-10">
+        <Reveal durationMs={415} className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
             <p className="type-overline text-cta-text mb-3">
               Public Programs
@@ -67,135 +62,65 @@ export default function HomeEvents() {
           </Button>
         </Reveal>
 
-        {isSingleEvent ? (
-          (() => {
-            const event = displayedEvents[0]
-            return (
-              <Reveal durationMs={415} className="relative pt-2">
-                <CraftTape position="top-left" />
-                <article className="group craft-card overflow-hidden grid grid-cols-1 md:grid-cols-12">
-                  <div className="relative md:col-span-5 aspect-[16/10] md:aspect-auto md:min-h-[280px] w-full overflow-hidden bg-surface-placeholder photo-veil border-b md:border-b-0 md:border-r border-border">
-                    <Image
-                      src={resolveEventImage(event.image)}
-                      alt={`${event.title} community event in ${event.location}`}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 42vw"
-                      className="object-cover photo-grade group-hover:scale-[1.03]"
-                    />
-                  </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          {displayedEvents.map((event, idx) => (
+            <Reveal
+              key={event.id}
+              as="article"
+              delayMs={organicStaggers[idx % organicStaggers.length]}
+              durationMs={organicDurations[idx % organicDurations.length]}
+              className="group relative flex flex-col craft-card pt-0"
+            >
+              <CraftTape position={idx % 2 === 0 ? "top-left" : "top-right"} />
 
-                  <div className="md:col-span-7 flex flex-col justify-between p-6 sm:p-8">
-                    <div>
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 type-caption text-muted-foreground mb-3 tabular-figures">
-                        <span className="inline-flex items-center gap-1.5">
-                          <Calendar className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                          {event.date}
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span className="inline-flex items-center gap-1.5">
-                          <Clock className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                          {event.time}
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span className="inline-flex items-center gap-1.5">
-                          <MapPin className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                          {event.location}
-                        </span>
-                      </div>
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-t-[12px] bg-surface-placeholder photo-veil border-b border-border">
+                <Image
+                  src={resolveEventImage(event.image)}
+                  alt={`${event.title} community event in ${event.location}`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover photo-grade group-hover:scale-[1.03]"
+                />
+              </div>
 
-                      <h3 className="type-h3 text-card-foreground mb-3">
-                        {event.title}
-                      </h3>
-
-                      <p className="type-body text-muted-foreground prose-measure mb-6">
-                        {event.description}
-                      </p>
-                    </div>
-
-                    <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-dashed border-border-strong/60">
-                      <Button
-                        type="button"
-                        variant="outline"
-                        className="min-h-[44px] px-5 craft-button-outline bg-background hover:bg-secondary"
-                        onClick={() => setSelectedEvent(event)}
-                      >
-                        View Details
-                      </Button>
-                      <Button
-                        className="min-h-[44px] px-5 craft-button bg-cta text-cta-foreground hover:bg-cta-hover active:bg-cta-active font-semibold"
-                        asChild
-                      >
-                        <Link href={`/contact?subject=${encodeURIComponent(`Event Registration: ${event.title}`)}`}>
-                          Register Now
-                        </Link>
-                      </Button>
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
-            )
-          })()
-        ) : (
-          <div className={gridColsClass}>
-            {displayedEvents.map((event, idx) => (
-              <Reveal
-                key={event.id}
-                as="article"
-                delayMs={organicStaggers[idx % organicStaggers.length]}
-                durationMs={organicDurations[idx % organicDurations.length]}
-                className="group relative flex flex-col craft-card pt-0"
-              >
-                <CraftTape position={idx % 2 === 0 ? "top-left" : "top-right"} />
-
-                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-t-[12px] bg-surface-placeholder photo-veil border-b border-border">
-                  <Image
-                    src={resolveEventImage(event.image)}
-                    alt={`${event.title} community event in ${event.location}`}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover photo-grade group-hover:scale-[1.03]"
-                  />
+              <div className="flex flex-1 flex-col p-6">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 type-caption text-muted-foreground mb-3 tabular-figures">
+                  <span className="inline-flex items-center gap-1">
+                    <Calendar className="h-3.5 w-3.5 text-secondary-brand" aria-hidden="true" />
+                    {event.date}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span className="inline-flex items-center gap-1">
+                    <Clock className="h-3.5 w-3.5 text-secondary-brand" aria-hidden="true" />
+                    {event.time}
+                  </span>
                 </div>
 
-                <div className="flex flex-1 flex-col p-6">
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 type-caption text-muted-foreground mb-3 tabular-figures">
-                    <span className="inline-flex items-center gap-1">
-                      <Calendar className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                      {event.date}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span className="inline-flex items-center gap-1">
-                      <Clock className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                      {event.time}
-                    </span>
-                  </div>
+                <h3 className="type-h4 text-card-foreground mb-2">
+                  {event.title}
+                </h3>
 
-                  <h3 className="type-h4 text-card-foreground mb-2">
-                    {event.title}
-                  </h3>
+                <p className="flex items-start gap-1.5 type-caption text-muted-foreground mb-4">
+                  <MapPin className="h-4 w-4 text-secondary-brand shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{event.location}</span>
+                </p>
 
-                  <p className="flex items-start gap-1.5 type-caption text-muted-foreground mb-4">
-                    <MapPin className="h-4 w-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
-                    <span>{event.location}</span>
-                  </p>
+                <p className="type-caption text-muted-foreground line-clamp-3 mb-6 flex-1">
+                  {event.description}
+                </p>
 
-                  <p className="type-caption text-muted-foreground line-clamp-3 mb-6 flex-1">
-                    {event.description}
-                  </p>
-
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className="w-full min-h-[44px] craft-button-outline bg-background hover:bg-secondary"
-                    onClick={() => setSelectedEvent(event)}
-                  >
-                    View Details
-                  </Button>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        )}
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="w-full min-h-[44px] craft-button-outline bg-background hover:bg-secondary"
+                  onClick={() => setSelectedEvent(event)}
+                >
+                  View Details
+                </Button>
+              </div>
+            </Reveal>
+          ))}
+        </div>
 
         {/* Event Details Dialog */}
         <Dialog open={!!selectedEvent} onOpenChange={(open) => !open && setSelectedEvent(null)}>
@@ -208,15 +133,15 @@ export default function HomeEvents() {
                 <DialogDescription asChild>
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 type-caption text-muted-foreground tabular-figures">
                     <span className="inline-flex items-center gap-1.5">
-                      <Calendar className="h-4 w-4 text-primary" aria-hidden="true" />
+                      <Calendar className="h-4 w-4 text-secondary-brand" aria-hidden="true" />
                       {selectedEvent.date}
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <Clock className="h-4 w-4 text-primary" aria-hidden="true" />
+                      <Clock className="h-4 w-4 text-secondary-brand" aria-hidden="true" />
                       {selectedEvent.time}
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="h-4 w-4 text-primary" aria-hidden="true" />
+                      <MapPin className="h-4 w-4 text-secondary-brand" aria-hidden="true" />
                       {selectedEvent.location}
                     </span>
                   </div>

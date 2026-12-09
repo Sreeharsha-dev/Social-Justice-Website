@@ -1,3 +1,5 @@
+"use client"
+
 import Link from "next/link"
 import { ArrowRight, Heart } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -6,12 +8,12 @@ import { HandUnderline, HandArrow, CraftTape, CraftStamp } from "@/components/ha
 
 export default function ContactCta() {
   return (
-    <section aria-labelledby="cta-heading" className="py-10 md:py-14 bg-background">
+    <section aria-labelledby="cta-heading" className="py-16 md:py-24 bg-background">
       <div className="container mx-auto">
         <Reveal durationMs={435} className="relative pt-3">
           <CraftTape position="top-left" />
           <CraftTape position="top-right" />
-          <div className="craft-card-featured p-6 sm:p-10 md:p-12">
+          <div className="craft-card-featured khadi-ruled p-8 sm:p-12 md:p-16">
             <div className="max-w-3xl mx-auto text-center">
               <div className="flex flex-wrap items-center justify-center gap-3 mb-4">
                 <p className="type-overline text-cta-text">
@@ -28,7 +30,7 @@ export default function ContactCta() {
                 </span>{" "}
                 and Equality?
               </h2>
-              <p className="type-lead text-muted-foreground prose-measure mx-auto mb-7">
+              <p className="type-lead text-muted-foreground prose-measure mx-auto mb-9">
                 Whether you wish to fund pro bono legal aid, volunteer at a community clinic, or seek guidance from our
                 Tirupati team, your participation directly strengthens underserved families.
               </p>
