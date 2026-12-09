@@ -49,14 +49,14 @@ const socialLinks = [
 export default function Footer() {
   return (
     <footer className="surface-footer khadi-ruled border-t-2 border-border-strong text-foreground">
-      <div className="container mx-auto pt-12 pb-16 md:pt-16 md:pb-20">
-        <div className="flex justify-center mb-10 md:mb-12">
+      <div className="container mx-auto pt-10 pb-12 md:pt-14 md:pb-16">
+        <div className="flex justify-center mb-8 md:mb-10">
           <HandDivider />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-x-8 lg:grid-cols-12 lg:gap-8">
           {/* Column 1: Institutional Identity */}
-          <Reveal delayMs={0} durationMs={410} className="lg:col-span-4 space-y-4">
+          <Reveal delayMs={0} durationMs={410} className="col-span-2 lg:col-span-4 space-y-3">
             <Link href="/" className="group inline-flex items-center gap-3 min-h-[44px] rounded-organic-sm">
               <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border-2 border-secondary-brand/80 bg-hero-surface shadow-sm transition-transform duration-fast group-hover:-rotate-3">
                 <Image
@@ -99,8 +99,8 @@ export default function Footer() {
           </Reveal>
 
           {/* Column 2: Quick Links */}
-          <Reveal delayMs={65} durationMs={445} className="lg:col-span-2">
-            <h2 className="font-serif text-base font-bold text-foreground mb-4">Quick Links</h2>
+          <Reveal delayMs={65} durationMs={445} className="col-span-1 lg:col-span-2">
+            <h2 className="font-serif text-base font-bold text-foreground mb-3">Quick Links</h2>
             <ul className="space-y-0.5">
               {quickLinks.map((item) => (
                 <li key={item.href}>
@@ -116,8 +116,8 @@ export default function Footer() {
           </Reveal>
 
           {/* Column 3: Services & Support */}
-          <Reveal delayMs={135} durationMs={395} className="lg:col-span-3">
-            <h2 className="font-serif text-base font-bold text-foreground mb-4">Our Services</h2>
+          <Reveal delayMs={135} durationMs={395} className="col-span-1 lg:col-span-3">
+            <h2 className="font-serif text-base font-bold text-foreground mb-3">Our Services</h2>
             <ul className="space-y-0.5">
               {serviceLinks.map((item) => (
                 <li key={item.href}>
@@ -137,8 +137,8 @@ export default function Footer() {
           </Reveal>
 
           {/* Column 4: Contact Details */}
-          <Reveal delayMs={200} durationMs={460} className="lg:col-span-3">
-            <h2 className="font-serif text-base font-bold text-foreground mb-4">Contact</h2>
+          <Reveal delayMs={200} durationMs={460} className="col-span-2 lg:col-span-3">
+            <h2 className="font-serif text-base font-bold text-foreground mb-3">Contact</h2>
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li className="flex items-start gap-2.5">
                 <Mail className="h-4 w-4 mt-1 shrink-0 text-secondary-brand" aria-hidden="true" />
@@ -166,7 +166,7 @@ export default function Footer() {
           </Reveal>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-dashed border-border-strong/75 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-8 pt-5 border-t border-dashed border-border-strong/75 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4">
           <p className="type-caption text-muted-foreground text-center sm:text-left">
             &copy; {new Date().getFullYear()} Social Justice &amp; Legal Rights Forum. All rights reserved.
           </p>
