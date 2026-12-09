@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react"
 import { Reveal } from "@/components/motion-reveal"
 import { HandCircle } from "@/components/handmade-marks"
+import { useSiteData } from "@/lib/use-site-data"
 
 export interface ImpactStat {
   id?: string
@@ -11,19 +12,12 @@ export interface ImpactStat {
   suffix: string
 }
 
-const defaultStats: ImpactStat[] = [
-  { id: "cases", value: 5000, label: "Cases Handled", suffix: "+" },
-  { id: "volunteers", value: 200, label: "Volunteers", suffix: "+" },
-  { id: "partners", value: 50, label: "Community Partners", suffix: "" },
-  { id: "years", value: 12, label: "Years of Service", suffix: "" },
-]
-
 const organicStaggers = [0, 75, 165, 240]
 
 export default function Statistics() {
   const sectionRef = useRef<HTMLElement | null>(null)
   const [inView, setInView] = useState(false)
-  const [stats, setStats] = useState<ImpactStat[]>(defaultStats)
+  const { statistics } = useSiteData()
 
   useEffect(() => {
     const el = sectionRef.current
@@ -44,28 +38,6 @@ export default function Statistics() {
 
     observer.observe(el)
     return () => observer.disconnect()
-  }, [])
-
-  useEffect(() => {
-    let isMounted = true
-
-    async function fetchStatistics() {
-      try {
-        const res = await fetch("/api/admin/statistics")
-        if (!res.ok) return
-        const payload = await res.json()
-        if (isMounted && Array.isArray(payload?.statistics) && payload.statistics.length > 0) {
-          setStats(payload.statistics)
-        }
-      } catch {
-        // Retain default baseline metrics if endpoint is unavailable
-      }
-    }
-
-    fetchStatistics()
-    return () => {
-      isMounted = false
-    }
   }, [])
 
   return (
@@ -89,9 +61,9 @@ export default function Statistics() {
         </Reveal>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-          {stats.map((stat, index) => (
+          {statistics.map((stat, index) => (
             <StatCounter
-              key={stat.id ?? `${stat.label}-${index}`}
+              key={`${stat.id}-${stat.value}-${stat.label}-${stat.suffix}-${index}`}
               value={stat.value}
               label={stat.label}
               suffix={stat.suffix}

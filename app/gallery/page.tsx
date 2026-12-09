@@ -8,20 +8,21 @@ import { Input } from "@/components/ui/input"
 import { AccessibleLightbox } from "@/components/accessible-lightbox"
 import { Reveal } from "@/components/motion-reveal"
 import { HandUnderline, CraftTape, CraftStamp } from "@/components/handmade-marks"
-import { galleryData } from "@/lib/gallery-data"
+import { useSiteData } from "@/lib/use-site-data"
 
 export default function GalleryPage() {
+  const { galleryItems } = useSiteData()
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedLocation, setSelectedLocation] = useState("all")
 
   const locations = useMemo(() => {
     const unique = new Set<string>()
-    galleryData.forEach((item) => unique.add(item.location))
+    galleryItems.forEach((item) => unique.add(item.location))
     return Array.from(unique)
-  }, [])
+  }, [galleryItems])
 
-  const filteredGallery = galleryData.filter((item) => {
+  const filteredGallery = galleryItems.filter((item) => {
     const query = searchQuery.trim().toLowerCase()
     const matchesSearch =
       !query ||
@@ -127,7 +128,7 @@ export default function GalleryPage() {
 
           <div className="flex items-center justify-between type-caption text-muted-foreground mb-8 pb-4 border-b border-dashed border-border-strong/70">
             <p className="tabular-figures">
-              Showing {filteredGallery.length} of {galleryData.length} items
+              Showing {filteredGallery.length} of {galleryItems.length} items
             </p>
             {hasActiveFilters && (
               <Button type="button" variant="ghost" size="sm" onClick={resetFilters} className="min-h-[44px] text-xs">

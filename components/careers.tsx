@@ -7,56 +7,13 @@ import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Reveal } from "@/components/motion-reveal"
 import { HandUnderline, CraftTape } from "@/components/handmade-marks"
-
-const careersData = [
-  {
-    id: 1,
-    title: "Legal Associate",
-    type: "job" as const,
-    location: "Tirupati, Andhra Pradesh, India",
-    department: "Legal",
-    postedDate: "May 15, 2025",
-    description:
-      "We are seeking a Legal Associate to join our team with experience in civil rights and consumer protection advocacy.",
-    responsibilities: [
-      "Provide legal assistance to clients",
-      "Conduct legal research and analysis",
-      "Draft legal documents and correspondence",
-      "Represent clients in proceedings",
-    ],
-    requirements: [
-      "Law degree (LL.B. or J.D.)",
-      "Active bar council enrollment",
-      "1 to 3 years of experience in civil rights law",
-      "Strong research and writing skills",
-    ],
-  },
-  {
-    id: 2,
-    title: "Legal Clinic Volunteer",
-    type: "volunteer" as const,
-    location: "Tirupati & Nearby Mandals",
-    department: "Legal Aid",
-    postedDate: "May 20, 2025",
-    description:
-      "Assist with community legal clinics through client intake, workshop support, and documentation.",
-    responsibilities: [
-      "Assist with resident intake and screening",
-      "Provide coordination support to volunteer advocates",
-      "Help organize legal awareness camps",
-    ],
-    requirements: [
-      "Interest in legal aid and social justice",
-      "Strong communication skills",
-      "Ability to maintain confidentiality",
-    ],
-  },
-]
+import { useSiteData } from "@/lib/use-site-data"
 
 export default function Careers() {
+  const { careers } = useSiteData()
   const [activeTab, setActiveTab] = useState("all")
 
-  const filteredCareers = careersData.filter((career) => {
+  const filteredCareers = careers.filter((career) => {
     if (activeTab === "all") return true
     return career.type === activeTab
   })

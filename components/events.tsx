@@ -14,7 +14,8 @@ import {
 } from "@/components/ui/dialog"
 import { Reveal } from "@/components/motion-reveal"
 import { HandUnderline, CraftTape } from "@/components/handmade-marks"
-import { eventsData } from "@/lib/events-data"
+import { useSiteData } from "@/lib/use-site-data"
+import type { SiteEvent } from "@/lib/site-types"
 
 function resolveEventImage(src?: string) {
   if (!src || src.startsWith("/placeholder")) {
@@ -24,7 +25,8 @@ function resolveEventImage(src?: string) {
 }
 
 export default function Events() {
-  const [selectedEvent, setSelectedEvent] = useState<(typeof eventsData)[number] | null>(null)
+  const { events } = useSiteData()
+  const [selectedEvent, setSelectedEvent] = useState<SiteEvent | null>(null)
 
   return (
     <section id="events" className="py-16 md:py-24 bg-surface-subtle khadi-ruled border-b border-border">
@@ -55,7 +57,7 @@ export default function Events() {
         </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 pt-2">
-          {eventsData.map((event, idx) => (
+          {events.map((event, idx) => (
             <Reveal
               key={event.id}
               as="article"

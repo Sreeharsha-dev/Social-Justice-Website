@@ -49,6 +49,7 @@ export function GalleryPanel({ items, onChange }: GalleryPanelProps) {
   const [deleteTarget, setDeleteTarget] = useState<AdminGalleryItem | null>(null)
   const [form, setForm] = useState(emptyForm)
   const [isSaving, setIsSaving] = useState(false)
+  const [isDeleting, setIsDeleting] = useState(false)
 
   const openCreateDialog = () => {
     setEditingItem(null)
@@ -81,44 +82,40 @@ export function GalleryPanel({ items, onChange }: GalleryPanelProps) {
 
     setIsSaving(true)
     try {
+      const payloadBody = {
+        title: form.title.trim(),
+        date: form.date.trim() || new Date().toLocaleDateString("en-IN"),
+        location: form.location.trim() || "Tirupati",
+        image: form.image.trim(),
+        description: form.description.trim(),
+      }
+
+      const response = await fetch("/api/admin/gallery", {
+        method: editingItem ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(
+          editingItem ? { id: editingItem.id, ...payloadBody } : payloadBody,
+        ),
+      })
+
+      const payload = await response.json().catch(() => ({}))
+      if (!response.ok || !payload?.data) {
+        throw new Error(payload.error || "Failed to save gallery item")
+      }
+
+      const saved = payload.data as AdminGalleryItem
+
       if (editingItem) {
-        onChange((prev) =>
-          prev.map((item) => (item.id === editingItem.id ? { ...editingItem, ...form } : item)),
-        )
+        onChange((prev) => prev.map((item) => (item.id === editingItem.id ? saved : item)))
         toast({
           title: "Gallery Item Updated",
-          description: `"${form.title}" has been updated.`,
+          description: `"${saved.title}" has been updated.`,
         })
       } else {
-        const response = await fetch("/api/admin/gallery", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            title: form.title.trim(),
-            date: form.date.trim() || new Date().toLocaleDateString("en-IN"),
-            location: form.location.trim() || "Tirupati",
-            image: form.image.trim(),
-            description: form.description.trim(),
-          }),
-        })
-
-        const payload = await response.json()
-        if (!response.ok) {
-          throw new Error(payload.error || "Failed to create gallery item")
-        }
-
-        const created: AdminGalleryItem = {
-          id: String(payload.data?.id ?? Date.now()),
-          title: form.title.trim(),
-          date: form.date.trim() || new Date().toLocaleDateString("en-IN"),
-          location: form.location.trim() || "Tirupati",
-          image: form.image.trim(),
-          description: form.description.trim(),
-        }
-        onChange((prev) => [created, ...prev])
+        onChange((prev) => [saved, ...prev])
         toast({
           title: "Gallery Item Added",
-          description: `"${created.title}" has been published to the gallery.`,
+          description: `"${saved.title}" has been published to the gallery.`,
         })
       }
       setDialogOpen(false)
@@ -133,14 +130,35 @@ export function GalleryPanel({ items, onChange }: GalleryPanelProps) {
     }
   }
 
-  const confirmDelete = () => {
+  const confirmDelete = async () => {
     if (!deleteTarget) return
-    onChange((prev) => prev.filter((item) => item.id !== deleteTarget.id))
-    toast({
-      title: "Gallery Item Removed",
-      description: `"${deleteTarget.title}" was deleted.`,
-    })
-    setDeleteTarget(null)
+    const target = deleteTarget
+    setIsDeleting(true)
+
+    try {
+      const response = await fetch(`/api/admin/gallery?id=${encodeURIComponent(target.id)}`, {
+        method: "DELETE",
+      })
+      const payload = await response.json().catch(() => ({}))
+      if (!response.ok) {
+        throw new Error(payload.error || "Failed to delete gallery item")
+      }
+
+      onChange((prev) => prev.filter((item) => item.id !== target.id))
+      toast({
+        title: "Gallery Item Removed",
+        description: `"${target.title}" was deleted.`,
+      })
+      setDeleteTarget(null)
+    } catch (error) {
+      toast({
+        title: "Delete Failed",
+        description: error instanceof Error ? error.message : "Could not delete gallery item.",
+        variant: "destructive",
+      })
+    } finally {
+      setIsDeleting(false)
+    }
   }
 
   return (
@@ -344,9 +362,10 @@ export function GalleryPanel({ items, onChange }: GalleryPanelProps) {
             <AlertDialogCancel className="min-h-[44px] craft-button-outline bg-background">Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={confirmDelete}
+              disabled={isDeleting}
               className="min-h-[44px] rounded-organic-sm bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              Delete
+              {isDeleting ? "Deleting..." : "Delete"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

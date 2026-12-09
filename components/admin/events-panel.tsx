@@ -50,6 +50,7 @@ export function EventsPanel({ events, onChange }: EventsPanelProps) {
   const [deleteTarget, setDeleteTarget] = useState<AdminEventItem | null>(null)
   const [form, setForm] = useState(emptyEventForm)
   const [isSaving, setIsSaving] = useState(false)
+  const [isDeleting, setIsDeleting] = useState(false)
 
   const openCreateDialog = () => {
     setEditingEvent(null)
@@ -84,48 +85,42 @@ export function EventsPanel({ events, onChange }: EventsPanelProps) {
 
     setIsSaving(true)
     try {
+      const payloadBody = {
+        title: form.title.trim(),
+        date: form.date.trim(),
+        time: form.time.trim(),
+        location: form.location.trim(),
+        image: form.image.trim() || "/images/gallery-1.jpg",
+        description: form.description.trim(),
+        details: form.details.trim(),
+      }
+
+      const response = await fetch("/api/admin/events", {
+        method: editingEvent ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(
+          editingEvent ? { id: editingEvent.id, ...payloadBody } : payloadBody,
+        ),
+      })
+
+      const payload = await response.json().catch(() => ({}))
+      if (!response.ok || !payload?.data) {
+        throw new Error(payload.error || "Failed to save event")
+      }
+
+      const saved = payload.data as AdminEventItem
+
       if (editingEvent) {
-        onChange((prev) =>
-          prev.map((ev) => (ev.id === editingEvent.id ? { ...editingEvent, ...form } : ev)),
-        )
+        onChange((prev) => prev.map((ev) => (ev.id === editingEvent.id ? saved : ev)))
         toast({
           title: "Event Updated",
-          description: `"${form.title}" has been updated.`,
+          description: `"${saved.title}" has been updated.`,
         })
       } else {
-        const response = await fetch("/api/admin/events", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            title: form.title.trim(),
-            date: form.date.trim(),
-            time: form.time.trim(),
-            location: form.location.trim(),
-            image: form.image.trim() || "/images/gallery-1.jpg",
-            description: form.description.trim(),
-            details: form.details.trim(),
-          }),
-        })
-
-        const payload = await response.json()
-        if (!response.ok) {
-          throw new Error(payload.error || "Failed to create event")
-        }
-
-        const created: AdminEventItem = {
-          id: String(payload.data?.id ?? Date.now()),
-          title: form.title.trim(),
-          date: form.date.trim(),
-          time: form.time.trim(),
-          location: form.location.trim(),
-          image: form.image.trim() || "/images/gallery-1.jpg",
-          description: form.description.trim(),
-          details: form.details.trim(),
-        }
-        onChange((prev) => [created, ...prev])
+        onChange((prev) => [saved, ...prev])
         toast({
           title: "Event Created",
-          description: `"${created.title}" has been added to the schedule.`,
+          description: `"${saved.title}" has been added to the schedule.`,
         })
       }
       setDialogOpen(false)
@@ -140,14 +135,35 @@ export function EventsPanel({ events, onChange }: EventsPanelProps) {
     }
   }
 
-  const confirmDelete = () => {
+  const confirmDelete = async () => {
     if (!deleteTarget) return
-    onChange((prev) => prev.filter((ev) => ev.id !== deleteTarget.id))
-    toast({
-      title: "Event Deleted",
-      description: `"${deleteTarget.title}" was removed.`,
-    })
-    setDeleteTarget(null)
+    const target = deleteTarget
+    setIsDeleting(true)
+
+    try {
+      const response = await fetch(`/api/admin/events?id=${encodeURIComponent(target.id)}`, {
+        method: "DELETE",
+      })
+      const payload = await response.json().catch(() => ({}))
+      if (!response.ok) {
+        throw new Error(payload.error || "Failed to delete event")
+      }
+
+      onChange((prev) => prev.filter((ev) => ev.id !== target.id))
+      toast({
+        title: "Event Deleted",
+        description: `"${target.title}" was removed.`,
+      })
+      setDeleteTarget(null)
+    } catch (error) {
+      toast({
+        title: "Delete Failed",
+        description: error instanceof Error ? error.message : "Could not delete event.",
+        variant: "destructive",
+      })
+    } finally {
+      setIsDeleting(false)
+    }
   }
 
   return (
@@ -372,9 +388,10 @@ export function EventsPanel({ events, onChange }: EventsPanelProps) {
             <AlertDialogCancel className="min-h-[44px] craft-button-outline bg-background">Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={confirmDelete}
+              disabled={isDeleting}
               className="min-h-[44px] rounded-organic-sm bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              Delete
+              {isDeleting ? "Deleting..." : "Delete"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

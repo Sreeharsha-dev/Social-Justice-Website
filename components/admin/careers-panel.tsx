@@ -73,6 +73,7 @@ export function CareersPanel({ careers, onChange }: CareersPanelProps) {
   const [deleteTarget, setDeleteTarget] = useState<AdminCareerItem | null>(null)
   const [form, setForm] = useState<CareerFormState>(createEmptyCareerForm("job"))
   const [isSaving, setIsSaving] = useState(false)
+  const [isDeleting, setIsDeleting] = useState(false)
 
   const openCreateDialog = (type: "job" | "volunteer") => {
     setEditingCareer(null)
@@ -133,34 +134,32 @@ export function CareersPanel({ careers, onChange }: CareersPanelProps) {
         requirements,
       }
 
+      const response = await fetch("/api/admin/careers", {
+        method: editingCareer ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(
+          editingCareer ? { id: editingCareer.id, ...payloadBody } : payloadBody,
+        ),
+      })
+
+      const payload = await response.json().catch(() => ({}))
+      if (!response.ok || !payload?.data) {
+        throw new Error(payload.error || "Failed to save opportunity")
+      }
+
+      const saved = payload.data as AdminCareerItem
+
       if (editingCareer) {
-        onChange((prev) =>
-          prev.map((c) => (c.id === editingCareer.id ? { ...editingCareer, ...payloadBody } : c)),
-        )
+        onChange((prev) => prev.map((c) => (c.id === editingCareer.id ? saved : c)))
         toast({
           title: "Opportunity Updated",
-          description: `"${payloadBody.title}" has been updated.`,
+          description: `"${saved.title}" has been updated.`,
         })
       } else {
-        const response = await fetch("/api/admin/careers", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payloadBody),
-        })
-
-        const payload = await response.json()
-        if (!response.ok) {
-          throw new Error(payload.error || "Failed to create opportunity")
-        }
-
-        const created: AdminCareerItem = {
-          id: String(payload.data?.id ?? Date.now()),
-          ...payloadBody,
-        }
-        onChange((prev) => [created, ...prev])
+        onChange((prev) => [saved, ...prev])
         toast({
           title: "Opportunity Published",
-          description: `"${created.title}" has been added to Careers.`,
+          description: `"${saved.title}" has been added to Careers.`,
         })
       }
       setDialogOpen(false)
@@ -175,14 +174,35 @@ export function CareersPanel({ careers, onChange }: CareersPanelProps) {
     }
   }
 
-  const confirmDelete = () => {
+  const confirmDelete = async () => {
     if (!deleteTarget) return
-    onChange((prev) => prev.filter((c) => c.id !== deleteTarget.id))
-    toast({
-      title: "Opportunity Removed",
-      description: `"${deleteTarget.title}" was deleted.`,
-    })
-    setDeleteTarget(null)
+    const target = deleteTarget
+    setIsDeleting(true)
+
+    try {
+      const response = await fetch(`/api/admin/careers?id=${encodeURIComponent(target.id)}`, {
+        method: "DELETE",
+      })
+      const payload = await response.json().catch(() => ({}))
+      if (!response.ok) {
+        throw new Error(payload.error || "Failed to delete opportunity")
+      }
+
+      onChange((prev) => prev.filter((c) => c.id !== target.id))
+      toast({
+        title: "Opportunity Removed",
+        description: `"${target.title}" was deleted.`,
+      })
+      setDeleteTarget(null)
+    } catch (error) {
+      toast({
+        title: "Delete Failed",
+        description: error instanceof Error ? error.message : "Could not delete opportunity.",
+        variant: "destructive",
+      })
+    } finally {
+      setIsDeleting(false)
+    }
   }
 
   return (
@@ -417,9 +437,10 @@ export function CareersPanel({ careers, onChange }: CareersPanelProps) {
             <AlertDialogCancel className="min-h-[44px] craft-button-outline bg-background">Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={confirmDelete}
+              disabled={isDeleting}
               className="min-h-[44px] rounded-organic-sm bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              Delete
+              {isDeleting ? "Deleting..." : "Delete"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

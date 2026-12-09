@@ -19,8 +19,6 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { Skeleton } from "@/components/ui/skeleton"
 import { ThemeToggle } from "@/components/theme-provider"
 import { useToast } from "@/hooks/use-toast"
-import { eventsData } from "@/lib/events-data"
-import { galleryData } from "@/lib/gallery-data"
 import {
   clearAdminSession,
   getAdminSession,
@@ -47,108 +45,23 @@ const navItems = [
   { id: "messages", label: "Messages", icon: Mail },
 ] as const
 
-const initialGallery: AdminGalleryItem[] = galleryData.map((item) => ({
-  id: String(item.id),
-  title: item.title,
-  date: item.date,
-  location: item.location,
-  image: item.image,
-  description: item.description,
-}))
+function formatMessageDate(value: string): string {
+  if (!value) return ""
+  const parsed = new Date(value)
+  if (Number.isNaN(parsed.getTime())) return value
+  return parsed.toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  })
+}
 
-const initialEvents: AdminEventItem[] = eventsData.map((event) => ({
-  id: String(event.id),
-  title: event.title,
-  date: event.date,
-  time: event.time,
-  location: event.location,
-  image: event.image.startsWith("/placeholder") ? "/images/gallery-1.jpg" : event.image,
-  description: event.description,
-  details: event.details,
-}))
-
-const initialCareers: AdminCareerItem[] = [
-  {
-    id: "career-1",
-    title: "Legal Associate",
-    type: "job",
-    location: "Tirupati, Andhra Pradesh, India",
-    department: "Legal",
-    postedDate: "May 15, 2025",
-    description:
-      "Provide legal assistance, conduct research, and represent underserved clients in civil and consumer rights matters.",
-    responsibilities: [
-      "Provide legal assistance to clients",
-      "Conduct legal research and analysis",
-      "Draft legal documents and correspondence",
-    ],
-    requirements: [
-      "Law degree (LL.B. or J.D.)",
-      "Active bar council enrollment",
-      "1 to 3 years of experience in civil rights law",
-    ],
-  },
-  {
-    id: "career-2",
-    title: "Community Legal Clinic Volunteer",
-    type: "volunteer",
-    location: "Tirupati & Yerravari Palle, Andhra Pradesh",
-    department: "Outreach",
-    postedDate: "May 20, 2025",
-    description:
-      "Assist with resident intake, educational material distribution, and logistics during community awareness clinics.",
-    responsibilities: [
-      "Assist with resident intake during outreach camps",
-      "Coordinate educational workshop materials",
-    ],
-    requirements: [
-      "Interest in legal rights and social justice",
-      "Strong communication skills in Telugu or English",
-    ],
-  },
-]
-
-const initialStatistics: AdminStatisticItem[] = [
-  { id: "stat-cases", value: 5000, label: "Cases Handled", suffix: "+" },
-  { id: "stat-volunteers", value: 200, label: "Volunteers", suffix: "+" },
-  { id: "stat-partners", value: 50, label: "Community Partners", suffix: "" },
-  { id: "stat-years", value: 12, label: "Years of Service", suffix: "" },
-]
-
-const initialMessages: AdminMessageItem[] = [
-  {
-    id: "msg-1",
-    name: "Ramesh Naidu",
-    email: "ramesh.naidu@example.com",
-    phone: "+91 98480 12345",
-    subject: "Volunteer Application: Community Legal Clinic",
-    message:
-      "I am a final-year law student in Tirupati interested in volunteering for upcoming weekend legal awareness camps.",
-    createdAt: "May 18, 2025",
-    read: false,
-  },
-  {
-    id: "msg-2",
-    name: "Lakshmi Devi",
-    email: "lakshmi.d@example.com",
-    phone: "+91 94401 67890",
-    subject: "Consumer Rights Consultation Inquiry",
-    message:
-      "Seeking guidance on filing a consumer protection complaint regarding unfair billing by a local service provider.",
-    createdAt: "May 16, 2025",
-    read: false,
-  },
-  {
-    id: "msg-3",
-    name: "Kiran Kumar",
-    email: "kiran.kumar@example.com",
-    subject: "Workshop Request for Government School",
-    message:
-      "We would like to request a legal literacy and student guidance session at our high school next month.",
-    createdAt: "May 12, 2025",
-    read: true,
-  },
-]
+function normalizeMessages(submissions: AdminMessageItem[]): AdminMessageItem[] {
+  return submissions.map((item) => ({
+    ...item,
+    createdAt: formatMessageDate(item.createdAt),
+  }))
+}
 
 export default function AdminDashboard() {
   const router = useRouter()
@@ -159,11 +72,11 @@ export default function AdminDashboard() {
   const [activeTab, setActiveTab] = useState<string>("overview")
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
 
-  const [galleryItems, setGalleryItems] = useState<AdminGalleryItem[]>(initialGallery)
-  const [events, setEvents] = useState<AdminEventItem[]>(initialEvents)
-  const [careers, setCareers] = useState<AdminCareerItem[]>(initialCareers)
-  const [statistics, setStatistics] = useState<AdminStatisticItem[]>(initialStatistics)
-  const [messages, setMessages] = useState<AdminMessageItem[]>(initialMessages)
+  const [galleryItems, setGalleryItems] = useState<AdminGalleryItem[]>([])
+  const [events, setEvents] = useState<AdminEventItem[]>([])
+  const [careers, setCareers] = useState<AdminCareerItem[]>([])
+  const [statistics, setStatistics] = useState<AdminStatisticItem[]>([])
+  const [messages, setMessages] = useState<AdminMessageItem[]>([])
 
   useEffect(() => {
     const activeSession = getAdminSession()
@@ -182,34 +95,31 @@ export default function AdminDashboard() {
 
     async function hydrateFromApi() {
       const [gRes, eRes, cRes, sRes, mRes] = await Promise.allSettled([
-        fetch("/api/admin/gallery").then((r) => (r.ok ? r.json() : null)),
-        fetch("/api/admin/events").then((r) => (r.ok ? r.json() : null)),
-        fetch("/api/admin/careers").then((r) => (r.ok ? r.json() : null)),
-        fetch("/api/admin/statistics").then((r) => (r.ok ? r.json() : null)),
-        fetch("/api/admin/messages").then((r) => (r.ok ? r.json() : null)),
+        fetch("/api/admin/gallery", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)),
+        fetch("/api/admin/events", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)),
+        fetch("/api/admin/careers", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)),
+        fetch("/api/admin/statistics", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)),
+        fetch("/api/admin/messages", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)),
       ])
 
       if (!isMounted) return
 
-      if (gRes.status === "fulfilled" && Array.isArray(gRes.value?.galleryItems) && gRes.value.galleryItems.length > 0) {
+      // Always replace local state, including empty arrays. This is what makes
+      // deletes and cleared lists survive a page refresh.
+      if (gRes.status === "fulfilled" && Array.isArray(gRes.value?.galleryItems)) {
         setGalleryItems(gRes.value.galleryItems)
       }
-      if (eRes.status === "fulfilled" && Array.isArray(eRes.value?.events) && eRes.value.events.length > 0) {
+      if (eRes.status === "fulfilled" && Array.isArray(eRes.value?.events)) {
         setEvents(eRes.value.events)
       }
-      if (cRes.status === "fulfilled" && Array.isArray(cRes.value?.careers) && cRes.value.careers.length > 0) {
+      if (cRes.status === "fulfilled" && Array.isArray(cRes.value?.careers)) {
         setCareers(cRes.value.careers)
       }
-      if (sRes.status === "fulfilled" && Array.isArray(sRes.value?.statistics) && sRes.value.statistics.length > 0) {
+      if (sRes.status === "fulfilled" && Array.isArray(sRes.value?.statistics)) {
         setStatistics(sRes.value.statistics)
       }
-      if (mRes.status === "fulfilled" && Array.isArray(mRes.value?.submissions) && mRes.value.submissions.length > 0) {
-        setMessages(
-          mRes.value.submissions.map((item: AdminMessageItem) => ({
-            ...item,
-            createdAt: item.createdAt ? new Date(item.createdAt).toLocaleDateString("en-IN") : "",
-          })),
-        )
+      if (mRes.status === "fulfilled" && Array.isArray(mRes.value?.submissions)) {
+        setMessages(normalizeMessages(mRes.value.submissions))
       }
     }
 
@@ -217,6 +127,52 @@ export default function AdminDashboard() {
     return () => {
       isMounted = false
     }
+  }, [authChecked])
+
+  // Refresh messages whenever the user opens the inbox or overview.
+  useEffect(() => {
+    if (!authChecked || (activeTab !== "messages" && activeTab !== "overview")) return
+
+    let isMounted = true
+
+    async function refreshMessages() {
+      try {
+        const response = await fetch("/api/admin/messages", { cache: "no-store" })
+        if (!response.ok) return
+        const payload = await response.json()
+        if (isMounted && Array.isArray(payload?.submissions)) {
+          setMessages(normalizeMessages(payload.submissions))
+        }
+      } catch {
+        // Keep the current list if the refresh request fails.
+      }
+    }
+
+    refreshMessages()
+    return () => {
+      isMounted = false
+    }
+  }, [authChecked, activeTab])
+
+  // Poll messages while the dashboard is open so new contact-form inquiries
+  // appear without needing a manual refresh.
+  useEffect(() => {
+    if (!authChecked) return
+
+    const interval = window.setInterval(async () => {
+      try {
+        const response = await fetch("/api/admin/messages", { cache: "no-store" })
+        if (!response.ok) return
+        const payload = await response.json()
+        if (Array.isArray(payload?.submissions)) {
+          setMessages(normalizeMessages(payload.submissions))
+        }
+      } catch {
+        // Ignore background refresh failures and retry on the next tick.
+      }
+    }, 20000)
+
+    return () => window.clearInterval(interval)
   }, [authChecked])
 
   const handleLogout = () => {

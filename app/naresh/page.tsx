@@ -188,8 +188,7 @@ export default function AdminPage() {
 
             <div className="mt-6 pt-5 border-t border-dashed border-border-strong/60 text-center">
               <p className="text-xs text-muted-foreground">
-                Demo credentials: <span className="font-mono text-foreground">admin@example.com</span> /{" "}
-                <span className="font-mono text-foreground">password</span>
+                Authorised access only. Contact the site administrator if you need credentials.
               </p>
             </div>
           </div>

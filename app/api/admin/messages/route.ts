@@ -1,5 +1,11 @@
 import { NextResponse } from "next/server"
-import { getContactSubmissions, markContactSubmissionAsRead, deleteContactSubmission } from "@/lib/db"
+import {
+  deleteContactSubmission,
+  getContactSubmissions,
+  markContactSubmissionAsRead,
+} from "@/lib/db"
+
+export const dynamic = "force-dynamic"
 
 // GET: Fetch all contact submissions
 export async function GET() {
@@ -18,11 +24,14 @@ export async function PATCH(request: Request) {
   try {
     const data = await request.json()
 
-    if (!data.id) {
+    if (!data?.id || typeof data.id !== "string") {
       return NextResponse.json({ error: "Missing submission ID" }, { status: 400 })
     }
 
-    await markContactSubmissionAsRead(data.id)
+    const updated = await markContactSubmissionAsRead(data.id)
+    if (!updated) {
+      return NextResponse.json({ error: "Submission not found" }, { status: 404 })
+    }
 
     return NextResponse.json({ success: true })
   } catch (error) {
@@ -41,7 +50,10 @@ export async function DELETE(request: Request) {
       return NextResponse.json({ error: "Missing submission ID" }, { status: 400 })
     }
 
-    await deleteContactSubmission(id)
+    const deleted = await deleteContactSubmission(id)
+    if (!deleted) {
+      return NextResponse.json({ error: "Submission not found" }, { status: 404 })
+    }
 
     return NextResponse.json({ success: true })
   } catch (error) {
@@ -49,4 +61,3 @@ export async function DELETE(request: Request) {
     return NextResponse.json({ error: "Failed to delete contact submission" }, { status: 500 })
   }
 }
-

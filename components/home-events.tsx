@@ -14,9 +14,9 @@ import {
 } from "@/components/ui/dialog"
 import { Reveal } from "@/components/motion-reveal"
 import { HandUnderline, CraftTape } from "@/components/handmade-marks"
-import { eventsData } from "@/lib/events-data"
+import { useSiteData } from "@/lib/use-site-data"
+import type { SiteEvent } from "@/lib/site-types"
 
-const displayedEvents = eventsData.slice(0, 4)
 const organicStaggers = [0, 75, 160, 230]
 const organicDurations = [405, 445, 415, 460]
 
@@ -28,7 +28,9 @@ function resolveEventImage(src?: string) {
 }
 
 export default function HomeEvents() {
-  const [selectedEvent, setSelectedEvent] = useState<(typeof eventsData)[0] | null>(null)
+  const { events } = useSiteData()
+  const displayedEvents = events.slice(0, 4)
+  const [selectedEvent, setSelectedEvent] = useState<SiteEvent | null>(null)
 
   return (
     <section aria-labelledby="upcoming-events-heading" className="py-16 md:py-24 bg-background border-b border-border">
@@ -62,6 +64,14 @@ export default function HomeEvents() {
           </Button>
         </Reveal>
 
+        {displayedEvents.length === 0 ? (
+          <div className="craft-note p-8 text-center max-w-lg mx-auto">
+            <p className="type-hand text-xl mb-1">No Events Scheduled</p>
+            <p className="type-caption opacity-90">
+              New workshops and legal aid clinics will be posted here soon.
+            </p>
+          </div>
+        ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           {displayedEvents.map((event, idx) => (
             <Reveal
@@ -121,6 +131,7 @@ export default function HomeEvents() {
             </Reveal>
           ))}
         </div>
+        )}
 
         {/* Event Details Dialog */}
         <Dialog open={!!selectedEvent} onOpenChange={(open) => !open && setSelectedEvent(null)}>

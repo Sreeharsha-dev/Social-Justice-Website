@@ -22,9 +22,10 @@ import {
 } from "@/components/ui/select"
 import { Reveal } from "@/components/motion-reveal"
 import { HandUnderline, CraftTape, CraftStamp } from "@/components/handmade-marks"
-import { eventsData } from "@/lib/events-data"
+import { useSiteData } from "@/lib/use-site-data"
+import type { SiteEvent } from "@/lib/site-types"
 
-type EventRecord = (typeof eventsData)[number] & { category?: string }
+type EventRecord = SiteEvent & { category?: string }
 
 function inferEventCategory(event: EventRecord): string {
   if (event.category) return event.category
@@ -45,11 +46,12 @@ function resolveEventImage(src?: string) {
 }
 
 export default function EventsPage() {
+  const { events } = useSiteData()
   const [selectedEvent, setSelectedEvent] = useState<EventRecord | null>(null)
   const [searchQuery, setSearchQuery] = useState("")
   const [categoryFilter, setCategoryFilter] = useState("all")
 
-  const typedEvents: EventRecord[] = eventsData
+  const typedEvents: EventRecord[] = events
 
   const filteredEvents = typedEvents.filter((event) => {
     const query = searchQuery.trim().toLowerCase()

@@ -8,12 +8,13 @@ import { Button } from "@/components/ui/button"
 import { Reveal } from "@/components/motion-reveal"
 import { AccessibleLightbox } from "@/components/accessible-lightbox"
 import { HandUnderline, CraftTape } from "@/components/handmade-marks"
-import { galleryData } from "@/lib/gallery-data"
+import { useSiteData } from "@/lib/use-site-data"
 
-const displayedGalleryItems = galleryData.slice(0, 4)
 const organicStaggers = [0, 65, 145, 210]
 
 export default function HomeGallery() {
+  const { galleryItems } = useSiteData()
+  const displayedGalleryItems = galleryItems.slice(0, 4)
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
 
   return (
@@ -48,6 +49,14 @@ export default function HomeGallery() {
           </Button>
         </Reveal>
 
+        {displayedGalleryItems.length === 0 ? (
+          <div className="craft-note p-8 text-center max-w-lg mx-auto">
+            <p className="type-hand text-xl mb-1">Gallery Awaiting Photographs</p>
+            <p className="type-caption opacity-90">
+              Field photographs added by the team will appear here.
+            </p>
+          </div>
+        ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 pt-2">
           {displayedGalleryItems.map((item, idx) => (
             <Reveal
@@ -95,6 +104,7 @@ export default function HomeGallery() {
             </Reveal>
           ))}
         </div>
+        )}
 
         <AccessibleLightbox
           items={displayedGalleryItems}

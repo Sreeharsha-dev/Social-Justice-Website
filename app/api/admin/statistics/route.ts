@@ -1,11 +1,32 @@
 import { NextResponse } from "next/server"
+import { getStatistics, saveStatistics } from "@/lib/db"
+import type { SiteStatistic } from "@/lib/site-types"
+
+export const dynamic = "force-dynamic"
+
+function parseStatistics(data: unknown): SiteStatistic[] | null {
+  if (!data || typeof data !== "object") return null
+  const body = data as { statistics?: unknown }
+  if (!Array.isArray(body.statistics) || body.statistics.length === 0) return null
+
+  return body.statistics.map((item, index) => {
+    const record = (item ?? {}) as Record<string, unknown>
+    const parsedValue =
+      typeof record.value === "number" ? record.value : Number.parseInt(String(record.value ?? ""), 10)
+
+    return {
+      id: typeof record.id === "string" && record.id ? record.id : `stat-${index + 1}`,
+      value: Number.isFinite(parsedValue) ? parsedValue : 0,
+      label: typeof record.label === "string" ? record.label.trim() : "",
+      suffix: typeof record.suffix === "string" ? record.suffix.trim() : "",
+    }
+  })
+}
 
 // GET: Fetch all statistics
 export async function GET() {
   try {
-    // In a real application, you would fetch statistics from your database
-    const statistics = [] // Placeholder
-
+    const statistics = await getStatistics()
     return NextResponse.json({ statistics })
   } catch (error) {
     console.error("Error fetching statistics:", error)
@@ -17,22 +38,16 @@ export async function GET() {
 export async function PUT(request: Request) {
   try {
     const data = await request.json()
+    const statistics = parseStatistics(data)
 
-    // Validate the data
-    if (!Array.isArray(data.statistics)) {
+    if (!statistics) {
       return NextResponse.json({ error: "Invalid statistics data" }, { status: 400 })
     }
 
-    // In a real application, you would update these in your database
-    const updatedStatistics = data.statistics.map((stat: any) => ({
-      ...stat,
-      updatedAt: new Date(),
-    }))
-
+    const updatedStatistics = await saveStatistics(statistics)
     return NextResponse.json({ success: true, data: updatedStatistics })
   } catch (error) {
     console.error("Error updating statistics:", error)
     return NextResponse.json({ error: "Failed to update statistics" }, { status: 500 })
   }
 }
-

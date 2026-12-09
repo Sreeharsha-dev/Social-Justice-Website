@@ -47,6 +47,10 @@ export function StatisticsPanel({ statistics, onChange }: StatisticsPanelProps) 
         throw new Error(payload.error || "Failed to update statistics")
       }
 
+      if (Array.isArray(payload?.data)) {
+        onChange(payload.data as AdminStatisticItem[])
+      }
+
       toast({
         title: "Statistics Updated",
         description: "Homepage impact metrics have been saved successfully.",

@@ -6,9 +6,10 @@ import { MapPin } from "lucide-react"
 import { Reveal } from "@/components/motion-reveal"
 import { AccessibleLightbox } from "@/components/accessible-lightbox"
 import { HandUnderline, CraftTape } from "@/components/handmade-marks"
-import { galleryData } from "@/lib/gallery-data"
+import { useSiteData } from "@/lib/use-site-data"
 
 export default function Gallery() {
+  const { galleryItems } = useSiteData()
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
 
   return (
@@ -31,7 +32,7 @@ export default function Gallery() {
         </Reveal>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 pt-2">
-          {galleryData.map((item, idx) => (
+          {galleryItems.map((item, idx) => (
             <Reveal
               key={item.id}
               delayMs={(idx % 4) * 68}
@@ -79,7 +80,7 @@ export default function Gallery() {
         </div>
 
         <AccessibleLightbox
-          items={galleryData}
+          items={galleryItems}
           activeIndex={activeIndex}
           onClose={() => setActiveIndex(null)}
           onNavigate={(next) => setActiveIndex(next)}

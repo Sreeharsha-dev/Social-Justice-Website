@@ -1,35 +1,9 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Playfair_Display, DM_Sans, Kalam } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { AppShell } from "@/components/app-shell"
 import { Toaster } from "@/components/ui/toaster"
-
-const playfairDisplay = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-display",
-  display: "swap",
-  adjustFontFallback: true,
-})
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
-  display: "swap",
-  adjustFontFallback: true,
-})
-
-const kalam = Kalam({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-hand",
-  display: "swap",
-  adjustFontFallback: true,
-})
 
 export const metadata: Metadata = {
   title: "Social Justice & Legal Rights Forum",
@@ -49,11 +23,15 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${playfairDisplay.variable} ${dmSans.variable} ${kalam.variable}`}
-    >
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Kalam:wght@400;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap"
+        />
+      </head>
       <body className="font-sans bg-background text-foreground paper-grain">
         <a href="#main-content" className="skip-link">
           Skip to main content

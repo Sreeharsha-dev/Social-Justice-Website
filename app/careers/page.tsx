@@ -20,18 +20,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useToast } from "@/hooks/use-toast"
 import { Reveal } from "@/components/motion-reveal"
 import { HandUnderline, CraftTape, CraftStamp } from "@/components/handmade-marks"
-
-interface CareerOpportunity {
-  id: number
-  title: string
-  type: "job" | "volunteer"
-  location: string
-  department: string
-  postedDate: string
-  description: string
-  responsibilities: string[]
-  requirements: string[]
-}
+import { useSiteData } from "@/lib/use-site-data"
 
 interface ApplicationTarget {
   roleTitle: string
@@ -45,55 +34,6 @@ interface ApplicationFormErrors {
   phone?: string
   coverLetter?: string
 }
-
-const careersData: CareerOpportunity[] = [
-  {
-    id: 1,
-    title: "Legal Associate",
-    type: "job",
-    location: "Tirupati, Andhra Pradesh, India",
-    department: "Legal",
-    postedDate: "May 15, 2025",
-    description:
-      "We are seeking a Legal Associate to join our team. The ideal candidate will have experience in civil rights law and a passion for social justice.",
-    responsibilities: [
-      "Provide legal assistance to clients",
-      "Conduct legal research and analysis",
-      "Draft legal documents and correspondence",
-      "Represent clients in court proceedings",
-      "Collaborate with other team members on cases",
-    ],
-    requirements: [
-      "Law degree (LL.B. or J.D.)",
-      "Active bar council enrollment",
-      "1 to 3 years of experience in civil or consumer rights law",
-      "Strong research and writing skills",
-      "Commitment to social justice",
-    ],
-  },
-  {
-    id: 2,
-    title: "Community Legal Clinic Volunteer",
-    type: "volunteer",
-    location: "Tirupati & Yerravari Palle, Andhra Pradesh",
-    department: "Legal Aid & Outreach",
-    postedDate: "May 20, 2025",
-    description:
-      "Support our community legal clinics and awareness drives by assisting with resident intake, documentation, and local workshop coordination.",
-    responsibilities: [
-      "Assist with resident intake during outreach camps",
-      "Coordinate educational workshop materials and logistics",
-      "Support students during academic kit distributions",
-      "Maintain accurate attendance and feedback records",
-    ],
-    requirements: [
-      "Passion for civic rights and community service",
-      "Strong communication skills in Telugu or English",
-      "Ability to maintain strict confidentiality",
-      "Commitment of at least 4 hours per week",
-    ],
-  },
-]
 
 const initialApplicationForm = {
   name: "",
@@ -109,6 +49,7 @@ function CareersContent() {
   const searchParams = useSearchParams()
   const rawType = searchParams.get("type")
   const initialTab = rawType === "job" || rawType === "volunteer" ? rawType : "all"
+  const { careers } = useSiteData()
   const { toast } = useToast()
 
   const [activeTab, setActiveTab] = useState<string>(initialTab)
@@ -126,7 +67,7 @@ function CareersContent() {
     }
   }, [rawType])
 
-  const filteredCareers = careersData.filter((career) => {
+  const filteredCareers = careers.filter((career) => {
     const query = searchQuery.trim().toLowerCase()
     const matchesSearch =
       !query ||
@@ -275,7 +216,7 @@ function CareersContent() {
 
           <div className="flex items-center justify-between type-caption text-muted-foreground mb-8 pb-4 border-b border-dashed border-border-strong/70">
             <p className="tabular-figures">
-              Showing {filteredCareers.length} of {careersData.length} open opportunities
+              Showing {filteredCareers.length} of {careers.length} open opportunities
             </p>
             {hasActiveFilters && (
               <Button type="button" variant="ghost" size="sm" onClick={resetFilters} className="min-h-[44px] text-xs">
