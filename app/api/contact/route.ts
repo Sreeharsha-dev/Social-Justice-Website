@@ -29,6 +29,9 @@ export async function POST(request: Request) {
       )
     }
 
+    // Save first so the message always appears in the admin inbox, even if the
+    // SMTP notification fails. Never reject the submission after it is stored,
+    // otherwise visitors resubmit and create duplicates.
     const submission = await saveContactSubmission({
       name,
       email,
@@ -37,24 +40,30 @@ export async function POST(request: Request) {
       message,
     })
 
-    await sendContactEmails({
-      name,
-      email,
-      phone: phone || undefined,
-      subject,
-      message,
-    })
-
-    return NextResponse.json({ success: true, emailSent: true, data: submission }, { status: 201 })
-  } catch (error) {
-    if (error instanceof SmtpConfigError) {
-      return NextResponse.json({ error: error.message }, { status: 503 })
+    let emailSent = true
+    try {
+      await sendContactEmails({
+        name,
+        email,
+        phone: phone || undefined,
+        subject,
+        message,
+      })
+    } catch (emailError) {
+      emailSent = false
+      if (emailError instanceof SmtpConfigError) {
+        console.warn("Contact message saved, but SMTP is not configured:", emailError.message)
+      } else {
+        console.error("Contact message saved, but the email notification failed:", emailError)
+      }
     }
 
+    return NextResponse.json({ success: true, emailSent, data: submission }, { status: 201 })
+  } catch (error) {
     console.error("Error processing contact submission:", error)
     return NextResponse.json(
-      { error: "Unable to send email right now. Please verify your SMTP configuration and try again." },
-      { status: 502 },
+      { error: "Unable to save your message right now. Please try again in a moment." },
+      { status: 500 },
     )
   }
 }

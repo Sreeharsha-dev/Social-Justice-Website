@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { createContext, useContext } from "react"
 import {
   defaultCareers,
   defaultEvents,
@@ -23,67 +23,12 @@ export const fallbackSiteData: SiteData = {
   statistics: defaultStatistics,
 }
 
-let cachedSiteData: SiteData = fallbackSiteData
-let inFlightRequest: Promise<SiteData> | null = null
-const subscribers = new Set<(data: SiteData) => void>()
-
-function isSiteData(value: unknown): value is SiteData {
-  if (!value || typeof value !== "object") return false
-  const candidate = value as Partial<SiteData>
-  return (
-    Array.isArray(candidate.events) &&
-    Array.isArray(candidate.galleryItems) &&
-    Array.isArray(candidate.careers) &&
-    Array.isArray(candidate.statistics)
-  )
-}
-
-function loadSiteData(): Promise<SiteData> {
-  if (inFlightRequest) return inFlightRequest
-
-  inFlightRequest = fetch("/api/site-data", { cache: "no-store" })
-    .then(async (response) => {
-      if (!response.ok) return cachedSiteData
-      const payload: unknown = await response.json()
-      if (!isSiteData(payload)) return cachedSiteData
-
-      cachedSiteData = {
-        events: payload.events,
-        galleryItems: payload.galleryItems,
-        careers: payload.careers,
-        statistics: payload.statistics,
-      }
-      subscribers.forEach((subscriber) => subscriber(cachedSiteData))
-      return cachedSiteData
-    })
-    .catch(() => cachedSiteData)
-    .finally(() => {
-      inFlightRequest = null
-    })
-
-  return inFlightRequest
-}
-
 /**
- * Loads content managed by the admin portal. Every mounted consumer also
- * requests a fresh snapshot, so changes appear as soon as the page loads.
+ * Populated in the root layout with server-loaded content, then refreshed by
+ * the provider whenever the visitor navigates to another page.
  */
+export const SiteDataContext = createContext<SiteData>(fallbackSiteData)
+
 export function useSiteData(): SiteData {
-  const [data, setData] = useState<SiteData>(cachedSiteData)
-
-  useEffect(() => {
-    let isMounted = true
-    subscribers.add(setData)
-
-    loadSiteData().then((next) => {
-      if (isMounted) setData(next)
-    })
-
-    return () => {
-      isMounted = false
-      subscribers.delete(setData)
-    }
-  }, [])
-
-  return data
+  return useContext(SiteDataContext)
 }

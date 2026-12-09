@@ -4,6 +4,10 @@ import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { AppShell } from "@/components/app-shell"
 import { Toaster } from "@/components/ui/toaster"
+import { SiteDataProvider } from "@/components/site-data-provider"
+import { getCareers, getEvents, getGalleryItems, getStatistics } from "@/lib/db"
+
+export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
   title: "Social Justice & Legal Rights Forum",
@@ -17,11 +21,18 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const [events, galleryItems, careers, statistics] = await Promise.all([
+    getEvents(),
+    getGalleryItems(),
+    getCareers(),
+    getStatistics(),
+  ])
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -42,7 +53,9 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <AppShell>{children}</AppShell>
+          <SiteDataProvider initialData={{ events, galleryItems, careers, statistics }}>
+            <AppShell>{children}</AppShell>
+          </SiteDataProvider>
           <Toaster />
         </ThemeProvider>
       </body>
