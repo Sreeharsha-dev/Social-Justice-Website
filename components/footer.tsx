@@ -49,12 +49,12 @@ const socialLinks = [
 export default function Footer() {
   return (
     <footer className="surface-footer khadi-ruled border-t-2 border-border-strong text-foreground">
-      <div className="container mx-auto pt-10 pb-12 md:pt-14 md:pb-16">
-        <div className="flex justify-center mb-8 md:mb-10">
+      <div className="container mx-auto pt-8 pb-2 md:pt-12 md:pb-4">
+        <div className="flex justify-center mb-6 md:mb-8">
           <HandDivider />
         </div>
 
-        <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-x-8 lg:grid-cols-12 lg:gap-8">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-7 sm:gap-x-8 lg:grid-cols-12 lg:gap-8">
           {/* Column 1: Institutional Identity */}
           <Reveal delayMs={0} durationMs={410} className="col-span-2 lg:col-span-4 space-y-3">
             <Link href="/" className="group inline-flex items-center gap-3 min-h-[44px] rounded-organic-sm">
@@ -101,12 +101,12 @@ export default function Footer() {
           {/* Column 2: Quick Links */}
           <Reveal delayMs={65} durationMs={445} className="col-span-1 lg:col-span-2">
             <h2 className="font-serif text-base font-bold text-foreground mb-3">Quick Links</h2>
-            <ul className="space-y-0.5">
+            <ul className="grid grid-rows-4 grid-flow-col gap-x-3 gap-y-0.5 sm:grid-flow-row sm:grid-cols-1 sm:grid-rows-none">
               {quickLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex min-h-[44px] items-center text-sm text-muted-foreground hover:text-primary transition-colors duration-fast"
+                    className="inline-flex min-h-[36px] items-center text-sm text-muted-foreground hover:text-primary transition-colors duration-fast"
                   >
                     {item.label}
                   </Link>
@@ -123,7 +123,7 @@ export default function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className={`inline-flex min-h-[44px] items-center text-sm transition-colors duration-fast ${
+                    className={`inline-flex min-h-[36px] items-center text-sm transition-colors duration-fast ${
                       item.href === "/donate"
                         ? "font-semibold text-cta-text hover:underline"
                         : "text-muted-foreground hover:text-primary"
@@ -139,12 +139,12 @@ export default function Footer() {
           {/* Column 4: Contact Details */}
           <Reveal delayMs={200} durationMs={460} className="col-span-2 lg:col-span-3">
             <h2 className="font-serif text-base font-bold text-foreground mb-3">Contact</h2>
-            <ul className="space-y-3 text-sm text-muted-foreground">
+            <ul className="space-y-1.5 text-sm text-muted-foreground">
               <li className="flex items-start gap-2.5">
                 <Mail className="h-4 w-4 mt-1 shrink-0 text-secondary-brand" aria-hidden="true" />
                 <a
                   href="mailto:contact@socialjusticeandlegalrightsforum.com"
-                  className="break-all hover:text-primary transition-colors duration-fast min-h-[44px] inline-flex items-center"
+                  className="break-all text-[13px] hover:text-primary transition-colors duration-fast min-h-[36px] inline-flex items-center"
                 >
                   contact@socialjusticeandlegalrightsforum.com
                 </a>
@@ -153,7 +153,7 @@ export default function Footer() {
                 <Phone className="h-4 w-4 mt-1 shrink-0 text-secondary-brand" aria-hidden="true" />
                 <a
                   href="tel:+918711966999"
-                  className="tabular-figures hover:text-primary transition-colors duration-fast min-h-[44px] inline-flex items-center"
+                  className="tabular-figures hover:text-primary transition-colors duration-fast min-h-[36px] inline-flex items-center"
                 >
                   (+91) 87119 66999
                 </a>
@@ -166,14 +166,14 @@ export default function Footer() {
           </Reveal>
         </div>
 
-        <div className="mt-8 pt-5 border-t border-dashed border-border-strong/75 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4">
+        <div className="mt-5 pt-3 md:mt-6 md:pt-4 border-t border-dashed border-border-strong/75 flex flex-col sm:flex-row items-center justify-between gap-0.5 sm:gap-4">
           <p className="type-caption text-muted-foreground text-center sm:text-left">
             &copy; {new Date().getFullYear()} Social Justice &amp; Legal Rights Forum. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 type-caption">
             <Link
               href="/privacy-policy"
-              className="inline-flex min-h-[44px] items-center text-muted-foreground hover:text-primary transition-colors duration-fast"
+              className="inline-flex min-h-[28px] sm:min-h-[36px] items-center text-muted-foreground hover:text-primary transition-colors duration-fast"
             >
               Privacy &amp; Policy
             </Link>
@@ -182,7 +182,7 @@ export default function Footer() {
             </span>
             <Link
               href="/contact"
-              className="inline-flex min-h-[44px] items-center text-muted-foreground hover:text-primary transition-colors duration-fast"
+              className="inline-flex min-h-[28px] sm:min-h-[36px] items-center text-muted-foreground hover:text-primary transition-colors duration-fast"
             >
               Get Support
             </Link>
